@@ -1,0 +1,9 @@
+design/
+docs/
+pnpm-lock.yaml
+supabase/migrations/
+apps/mobile/
+packages/cz_ui/
+**/*.gen.*
+apps/api/openapi.json
+packages/domain/fixtures/golden.json

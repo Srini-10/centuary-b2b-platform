@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790498667263,
+      "tag": "20260927084427_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790540602550,
+      "tag": "20260927202322_phase2_masters",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790546881100,
+      "tag": "20260927220801_phase3_ordering",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790578173400,
+      "tag": "20260928064933_phase4_fulfilment_finance",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790595929765,
+      "tag": "20260928114529_phase5_tally",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790616081752,
+      "tag": "20260928172121_phase6_companies",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790616183584,
+      "tag": "20260928172303_phase6_company_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1791275994082,
+      "tag": "20261006083954_illegal_devos",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1791730808310,
+      "tag": "20261011150008_tally_fields_and_delivery_place",
+      "breakpoints": true
+    }
+  ]
+}

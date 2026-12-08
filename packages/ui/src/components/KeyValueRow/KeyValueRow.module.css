@@ -1,0 +1,32 @@
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--cz-color-border);
+}
+
+.plain {
+  border-bottom: none;
+}
+
+.label {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--cz-color-text-soft);
+}
+
+.value {
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: var(--cz-weight-semi);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--cz-color-text);
+}
+
+.long {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

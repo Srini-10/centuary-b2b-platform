@@ -1,0 +1,14 @@
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 200px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-input);
+}
+
+.item {
+  padding: 4px 0;
+}

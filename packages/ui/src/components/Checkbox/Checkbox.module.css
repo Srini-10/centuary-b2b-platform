@@ -1,0 +1,67 @@
+.row {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--cz-font-family);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.row:focus-visible {
+  outline: none;
+}
+
+.srOnly:focus-visible ~ .box,
+.row:focus-visible .box {
+  box-shadow: 0 0 0 3px var(--cz-color-primary-tint);
+}
+
+.box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid var(--cz-color-border-strong);
+  border-radius: 5px;
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-extra-white);
+}
+
+.on {
+  border-color: var(--cz-color-primary);
+  background: var(--cz-color-primary);
+}
+
+.label {
+  font-size: 13px;
+  color: var(--cz-color-text);
+}
+
+@media (width < 1024px) {
+  .row {
+    min-height: 40px;
+  }
+
+  .box {
+    width: 22px;
+    height: 22px;
+  }
+}

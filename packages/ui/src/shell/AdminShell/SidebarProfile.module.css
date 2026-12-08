@@ -1,0 +1,80 @@
+.profile {
+  --cz-avatar-size: 34px;
+
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 10px 8px;
+  padding: 11px 12px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-subtle);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.greeting {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 10.5px;
+  font-weight: var(--cz-weight-med);
+  color: var(--cz-color-text-soft);
+}
+
+.name,
+.role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.role {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-primary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.clock {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 9.5px;
+  white-space: nowrap;
+  color: var(--cz-color-text-faint);
+}
+
+@media (height < 820px) {
+  .profile {
+    --cz-avatar-size: 30px;
+
+    padding: 9px 10px;
+  }
+
+  .greeting,
+  .actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.clock {
+    display: none;
+  }
+}

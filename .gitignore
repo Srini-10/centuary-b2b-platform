@@ -1,0 +1,78 @@
+# Dependencies and caches
+node_modules/
+.pnpm-store/
+.turbo/
+.eslintcache
+*.tsbuildinfo
+
+# Build output
+dist/
+build/
+releases/
+*.apk
+*.zip
+*.pdf
+*.html
+.next/
+out/
+next-env.d.ts
+coverage/
+apps/tally-connector/release/
+
+# Generators and scripts
+scripts/generate_prd_pdf.py
+generate_prd_pdf.py
+
+# Environment
+.env
+.env.*
+!.env.example
+connector.json
+
+# Logs
+*.log
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+*.iml
+.widget_preview/
+**/ios/Flutter/.last_build_id
+app.*.symbols
+app.*.map.json
+# CocoaPods files Flutter writes on every Mac build; they have never been committed.
+apps/mobile/ios/Podfile
+apps/mobile/ios/Podfile.lock
+# A failed golden run draws these diff pictures; they belong to the run, not to the repo.
+apps/mobile/test/failures/
+
+# Platform tooling
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# Database dumps and backups hold real users' data; never commit them.
+/*.sql
+*.dump
+backups/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Vercel CLI project links
+.vercel
+.env*
+Centuary-Tally-Connector-1.0.0/
+.scannerwork/
+
+# Diagnostic outputs and local reports
+/reports/
+diagnostics-*/
+*verify-report.json
+*verify-report.txt

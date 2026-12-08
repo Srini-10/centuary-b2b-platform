@@ -1,0 +1,13 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 0 10px;
+}
+
+.title {
+  font-size: var(--cz-type-h3-size);
+  font-weight: var(--cz-type-h3-weight);
+  color: var(--cz-color-text);
+}

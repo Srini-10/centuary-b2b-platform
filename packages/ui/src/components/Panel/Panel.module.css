@@ -1,0 +1,15 @@
+.panel {
+  padding: 11px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-input);
+}
+
+.roomy {
+  padding: 12px;
+  border-radius: calc(var(--cz-radius-input) + 2px);
+}
+
+.shaded {
+  padding: 10px 13px;
+  background: var(--cz-color-bg-subtle);
+}

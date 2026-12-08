@@ -1,0 +1,33 @@
+<service>
+  <!-- Centuary Tally Prime Connector - Windows Service Configuration (WinSW) -->
+  <id>CentuaryTallyConnector</id>
+  <name>Centuary Tally Prime Connector</name>
+  <description>Continuously synchronizes sales orders, master cache, and reconciliation between Centuary CPM and local Tally Prime.</description>
+  
+  <!-- Executable: node.exe (bundled or from system PATH) -->
+  <executable>node.exe</executable>
+  <arguments>--use-system-ca "%BASE%\centuary-tally-connector.cjs" run-v2 --config "%BASE%\connector.json"</arguments>
+  
+  <!-- Working Directory -->
+  <workingdirectory>%BASE%</workingdirectory>
+  
+  <!-- Startup Mode: Automatic (runs at boot with nobody logged in) -->
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  
+  <!-- Logging: Roll by size at 10MB, keep 5 rotated files -->
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>5</keepFiles>
+    <logpath>%BASE%\logs</logpath>
+  </log>
+  
+  <!-- Service Recovery / Restart on failure -->
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <onfailure action="restart" delay="1 min"/>
+  <resetfailure>1 hour</resetfailure>
+  
+  <!-- Graceful shutdown timeout (in ms) allowing connector to finish current order push and release lock -->
+  <stoptimeout>15000</stoptimeout>
+</service>

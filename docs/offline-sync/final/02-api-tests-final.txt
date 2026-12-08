@@ -1,0 +1,1003 @@
+
+ RUN  v4.1.11 /Users/srini/Desktop/cpm_application/apps/api
+
+ ❯ test/order-flow.e2e-spec.ts (47 tests | 2 failed) 3640ms
+     ✓ merges the same fabric and cut, turns a stepped tan line into metres and removes a line at 0 35ms
+     ✓ starts with full checkout defaults and no longer asks for a colour, size or GSM 23ms
+     ✓ stores the documented totals: ₹1,72,466, or ₹1,63,843 with the proforma offer 57ms
+     ✓ answers a retried placement with the order it already made 18ms
+     ✓ needs a dispatch date from today on for a scheduled order 13ms
+     ✓ lets an agent order only for their own customers, in the agent's name 21ms
+     × gives a salesperson's order the best proforma offer and the chosen size and GSM 24ms
+     ✓ approves, part-approves with restated totals, and refuses a stale screen 72ms
+     ✓ rejects an order whose every line is rejected, and holds, resumes and rejects with reasons 101ms
+     ✓ keeps rejected requests on their own list and re-requests one whole 80ms
+     ✓ tags only after approval, restates edited lines, and closes only a dispatched order 52ms
+     ✓ withdraws an order into the cart, places it again under the same number, and cancels it 150ms
+     ✓ fills a slip from the order, completes packing and prices an office copy from the slip 168ms
+     ✓ restates an office copy when its slip changes, unless the office corrected the copy  427ms
+     ✓ raises a proforma against a packed slip, confirms the advance and credits it to the office copy 86ms
+     ✓ dispatches an invoiced order by its LR number and settles it through payments 113ms
+     ✓ takes requests from both apps and lets the office work them one step at a time 55ms
+     ✓ keeps proforma offers and the credit period 20ms
+     ✓ reads the documented figures from the invoice book 23ms
+     ✓ match the figures read for the whole company 38ms
+     ✓ total packing slips in SQL exactly as slipTotals does 16ms
+     ✓ pulls a Tally invoice onto its order once, dispatches the order on its LR, and leaves other parties alone 75ms
+     ✓ holds a proforma invoice until its advance is confirmed and logs vouchers it cannot place 106ms
+     ✓ records receipts as payments without doubling one the office typed in 132ms
+     ✓ merges an invoice typed in from its PDF when Tally sends it 72ms
+     ✓ queues Sync now for the connector and follows the run it starts 121ms
+     ✓ sets stock from Tally's closing quantity against each product's benchmark 25ms
+     ✓ imports the years of Sales Orders, invoices and payments a company's books already hold 100ms
+     ✓ files a customer's cart as one order per company, each seen only in its own company 51ms
+     ✓ keeps an agent's cart and parties to the company they work in 24ms
+     ✓ pulls each company's vouchers apart: numbers repeat safely and receipts settle only their own company 163ms
+     ✓ queues platform changes for Tally, folds edits together and keeps what Tally made of them 59ms
+     ✓ takes Tally's masters: parties by GUID or GSTIN, unknown ones staged, stock items by alias, new ones switched off 48ms
+     × sweeps a company switched on before its whole book was read, then reads from its cursor again 8ms
+     ✓ asks for a company's whole book to be read again, queuing nothing for Tally 6ms
+     ✓ learns companies from the connector and syncs only those switched on 14ms
+     ✓ sends an approved order to Tally with its dispatch details and a narration of the fulfilment details and discount 269ms
+     ✓ takes an Order No. renumbered in Tally onto the order's own number, beside the voucher number 117ms
+     ✓ takes the party's own address when no delivery place was typed, and leaves a pickup or no-preference transporter blank 53ms
+     ✓ lets the office type a delivery place when placing for a party, with no colour needed 15ms
+     ✓ answers a retried office placement with its first order, notifying the office once 19ms
+     ✓ writes a payment recorded in the app to Tally as a receipt against its invoice, and never twice 103ms
+     ✓ keeps the ledgers Tally reported and reads its stock categories as masters a rename can follow 56ms
+     ✓ keeps the ledger group each party is filed under and lets the office filter its customers and agents by it 71ms
+     ✓ keeps a product's Sort no., Tally category and batch switch, and sends them to Tally without the Short number 28ms
+     ✓ writes a Tally stock category the office adds, then a rename of it, with Tally's own identity kept 25ms
+     ✓ prints the order's fulfilment details and discounts as the invoice narration 72ms
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 1 Smoke Test: real order -> real API -> connector child process -> synced
+
+=== [OUTBOX ROWS: Smoke Test (Before Start)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'b0edb111-dd4a-430b-a8ee-3f7fa0ee1d47' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0001' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96087 OUT] 2026-11-23T04:59:21.562Z [INFO] Starting Centuary Tally Connector v2 (PID 96087) for company fe25dfca-df7c-4691-a3a8-c7c16bc99850
+[PID 96087 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96087 OUT] 2026-11-23T04:59:21.598Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96087 OUT] 2026-11-23T04:59:21.609Z [INFO] [SyncV2] Successfully pushed order b0edb111-dd4a-430b-a8ee-3f7fa0ee1d47 seq 1 (APP/26-27/D01-0001)
+[PID 96087 OUT] 2026-11-23T04:59:21.609Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96087 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 1 Smoke Test: real order -> real API -> connector child process -> synced
+
+=== [OUTBOX ROWS: Smoke Test (After Sync)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'b0edb111-dd4a-430b-a8ee-3f7fa0ee1d47' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0001' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - Before Connector Start] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '2aed42c6-66ce-4580-8c49-79f76a48863a' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96110 OUT] 2026-11-23T04:59:24.115Z [INFO] Starting Centuary Tally Connector v2 (PID 96110) for company f041cb38-dced-46d6-b50e-547d4bd93324
+[PID 96110 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96110 OUT] 2026-11-23T04:59:24.172Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - After SIGKILL (Mid-Flight)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬─────────────────────────┬──────────────────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by              │ claimed_until            │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼─────────────────────────┼──────────────────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '2aed42c6-66ce-4580-8c49-79f76a48863a' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenarioa-f041cb' │ 2026-11-23T05:04:24.165Z │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴─────────────────────────┴──────────────────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+[SCENARIO (a)] Simulating time passing ONLY by moving row claimed_until into the past via single SQL UPDATE
+
+[PID 96114 OUT] 2026-11-23T04:59:25.272Z [INFO] Starting Centuary Tally Connector v2 (PID 96114) for company f041cb38-dced-46d6-b50e-547d4bd93324
+[PID 96114 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96114 OUT] 2026-11-23T04:59:25.305Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96114 OUT] 2026-11-23T04:59:25.305Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0003...
+[PID 96114 OUT] 2026-11-23T04:59:25.307Z [INFO] [SyncV2] Voucher APP/26-27/D01-0003 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 96114 OUT] 2026-11-23T04:59:25.315Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96114 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '2aed42c6-66ce-4580-8c49-79f76a48863a' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [TIMELINE: Scenario (a)] ===
+┌─────────┬────────────────────────────┬────────────────────┬───────┬────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ time                       │ src                │ pid   │ msg                                                                                │
+├─────────┼────────────────────────────┼────────────────────┼───────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '2026-11-23T04:59:21.526Z' │ 'TEST'             │ 96087 │ 'Spawned connector child process PID 96087'                                        │
+│ 1       │ '2026-11-23T04:59:21.563Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '2026-11-23T04:59:21.562Z [INFO] Starting Centuary Tally Connector v2 (PID 96087)' │
+│ 2       │ '2026-11-23T04:59:21.564Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 3       │ '2026-11-23T04:59:21.598Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '2026-11-23T04:59:21.598Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 4       │ '2026-11-23T04:59:21.609Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '2026-11-23T04:59:21.609Z [INFO] [SyncV2] Successfully pushed order b0edb111-dd4a' │
+│ 5       │ '2026-11-23T04:59:21.609Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '2026-11-23T04:59:21.609Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claime' │
+│ 6       │ '2026-11-23T04:59:21.911Z' │ 'CONNECTOR_STDOUT' │ 96087 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 7       │ '2026-11-23T04:59:21.928Z' │ 'TEST'             │ 96087 │ 'Sending SIGKILL to PID 96087'                                                     │
+│ 8       │ '2026-11-23T04:59:21.934Z' │ 'TEST'             │ 96087 │ 'PID 96087 confirmed terminated (ESRCH)'                                           │
+│ 9       │ '2026-11-23T04:59:21.937Z' │ 'TEST'             │ 96087 │ 'Sending SIGKILL to PID 96087'                                                     │
+│ 10      │ '2026-11-23T04:59:23.939Z' │ 'TEST'             │ 96087 │ 'PID 96087 confirmed terminated (ESRCH)'                                           │
+│ 11      │ '2026-11-23T04:59:23.997Z' │ 'API'              │ '-'   │ 'Calling real /v1/connector/tally/outbox/claim HTTP endpoint'                      │
+│ 12      │ '2026-11-23T04:59:24.057Z' │ 'TEST'             │ 96110 │ 'Spawned connector child process PID 96110'                                        │
+│ 13      │ '2026-11-23T04:59:24.121Z' │ 'CONNECTOR_STDOUT' │ 96110 │ '2026-11-23T04:59:24.115Z [INFO] Starting Centuary Tally Connector v2 (PID 96110)' │
+│ 14      │ '2026-11-23T04:59:24.123Z' │ 'CONNECTOR_STDOUT' │ 96110 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 15      │ '2026-11-23T04:59:24.172Z' │ 'CONNECTOR_STDOUT' │ 96110 │ '2026-11-23T04:59:24.172Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 16      │ '2026-11-23T04:59:24.187Z' │ 'TEST'             │ 96110 │ 'Sending SIGKILL to PID 96110'                                                     │
+│ 17      │ '2026-11-23T04:59:24.190Z' │ 'TEST'             │ 96110 │ 'PID 96110 confirmed terminated (ESRCH)'                                           │
+│ 18      │ '2026-11-23T04:59:25.191Z' │ 'TEST'             │ '-'   │ 'Verified 1000ms post-kill silence: 0 requests arrived'                            │
+│ 19      │ '2026-11-23T04:59:25.201Z' │ 'TEST'             │ 96114 │ 'Spawned connector child process PID 96114'                                        │
+│ 20      │ '2026-11-23T04:59:25.273Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '2026-11-23T04:59:25.272Z [INFO] Starting Centuary Tally Connector v2 (PID 96114)' │
+│ 21      │ '2026-11-23T04:59:25.274Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 22      │ '2026-11-23T04:59:25.305Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '2026-11-23T04:59:25.305Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 23      │ '2026-11-23T04:59:25.305Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '2026-11-23T04:59:25.305Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Run' │
+│ 24      │ '2026-11-23T04:59:25.307Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '2026-11-23T04:59:25.307Z [INFO] [SyncV2] Voucher APP/26-27/D01-0003 already exis' │
+│ 25      │ '2026-11-23T04:59:25.315Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '2026-11-23T04:59:25.315Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claime' │
+│ 26      │ '2026-11-23T04:59:25.617Z' │ 'CONNECTOR_STDOUT' │ 96114 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 27      │ '2026-11-23T04:59:25.712Z' │ 'TEST'             │ 96114 │ 'Sending SIGKILL to PID 96114'                                                     │
+│ 28      │ '2026-11-23T04:59:25.715Z' │ 'TEST'             │ 96114 │ 'PID 96114 confirmed terminated (ESRCH)'                                           │
+└─────────┴────────────────────────────┴────────────────────┴───────┴────────────────────────────────────────────────────────────────────────────────────┘
+
+[PID 96143 OUT] 2026-11-23T04:59:29.834Z [INFO] Starting Centuary Tally Connector v2 (PID 96143) for company 7b8ebcce-66a7-4bf1-a261-f6ce597a81bc
+[PID 96143 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96143 OUT] 2026-11-23T04:59:29.869Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96164 OUT] 2026-11-23T04:59:30.959Z [INFO] Starting Centuary Tally Connector v2 (PID 96164) for company 7b8ebcce-66a7-4bf1-a261-f6ce597a81bc
+[PID 96164 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96164 OUT] 2026-11-23T04:59:30.997Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96164 OUT] 2026-11-23T04:59:30.997Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0004...
+[PID 96164 OUT] 2026-11-23T04:59:30.999Z [INFO] [SyncV2] Voucher APP/26-27/D01-0004 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 96164 OUT] 2026-11-23T04:59:31.018Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96164 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 3. Scenario (a2): duplicate-number rejection DISABLED in mock Tally -> restart still results in exactly 1 voucher
+
+=== [OUTBOX ROWS: Scenario (a2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bcb3f517-4035-4a08-8d0b-36b7329d8fef' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0004' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96193 OUT] 2026-11-23T04:59:35.518Z [INFO] Starting Centuary Tally Connector v2 (PID 96193) for company 7a5198f1-d1aa-4858-8484-1be02993c61d
+[PID 96193 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96193 OUT] 2026-11-23T04:59:35.550Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96193 OUT] 2026-11-23T04:59:35.558Z [INFO] [SyncV2] Successfully pushed order 755f674c-2e29-46f8-aba9-1faa63bf0ad8 seq 1 (APP/26-27/D01-0005)
+[PID 96193 OUT] 2026-11-23T04:59:35.558Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96193 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96194 OUT] 2026-11-23T04:59:35.903Z [INFO] Starting Centuary Tally Connector v2 (PID 96194) for company 7a5198f1-d1aa-4858-8484-1be02993c61d
+[PID 96194 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96194 OUT] 2026-11-23T04:59:35.930Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96199 OUT] 2026-11-23T04:59:37.001Z [INFO] Starting Centuary Tally Connector v2 (PID 96199) for company 7a5198f1-d1aa-4858-8484-1be02993c61d
+[PID 96199 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96199 OUT] 2026-11-23T04:59:37.029Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96199 OUT] 2026-11-23T04:59:37.030Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0005...
+[PID 96199 OUT] 2026-11-23T04:59:37.031Z [INFO] [SyncV2] Voucher APP/26-27/D01-0005 already cancelled in Tally. Treating as synced without re-cancelling.
+[PID 96199 OUT] 2026-11-23T04:59:37.039Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96199 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 3. Scenario (a3): kill after CANCEL was stored in mock Tally before result reached API -> restart syncs without needs_review
+
+=== [OUTBOX ROWS: Scenario (a3) - Cancel Event Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '755f674c-2e29-46f8-aba9-1faa63bf0ad8' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0005' │ ''     │
+│ 1       │ '755f674c-2e29-46f8-aba9-1faa63bf0ad8' │ 2         │ 'cancel'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0005' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Before Connector Start] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bf976e12-54ec-47ab-a6c8-0e357f57ab72' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ca7029b1-fef5-4c17-b679-a8fd1174c005' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '19bd195c-72a4-4b76-820c-2e75d32c3e69' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96248 OUT] 2026-11-23T04:59:43.510Z [INFO] Starting Centuary Tally Connector v2 (PID 96248) for company c5bf2309-f1d7-4ee9-933a-04f7b473fc77
+[PID 96248 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96248 OUT] 2026-11-23T04:59:43.557Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Mid-Batch After SIGKILL] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬─────────────────────────┬──────────────────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by              │ claimed_until            │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼─────────────────────────┼──────────────────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bf976e12-54ec-47ab-a6c8-0e357f57ab72' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-c5bf23' │ 2026-11-23T05:04:43.535Z │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ca7029b1-fef5-4c17-b679-a8fd1174c005' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-c5bf23' │ 2026-11-23T05:04:43.535Z │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '19bd195c-72a4-4b76-820c-2e75d32c3e69' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-c5bf23' │ 2026-11-23T05:04:43.535Z │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴─────────────────────────┴──────────────────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+[SCENARIO (b)] Simulating time passing ONLY by moving row claimed_until into the past via single SQL UPDATE
+
+[PID 96251 OUT] 2026-11-23T04:59:44.639Z [INFO] Starting Centuary Tally Connector v2 (PID 96251) for company c5bf2309-f1d7-4ee9-933a-04f7b473fc77
+[PID 96251 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96251 OUT] 2026-11-23T04:59:44.683Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PID 96251 OUT] 2026-11-23T04:59:44.683Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0006...
+[PID 96251 OUT] 2026-11-23T04:59:44.684Z [INFO] [SyncV2] Voucher APP/26-27/D01-0006 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 96251 OUT] 2026-11-23T04:59:44.691Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0007...
+[PID 96251 OUT] 2026-11-23T04:59:44.698Z [INFO] [SyncV2] Successfully pushed order ca7029b1-fef5-4c17-b679-a8fd1174c005 seq 1 (APP/26-27/D01-0007)
+[PID 96251 OUT] 2026-11-23T04:59:44.698Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0008...
+[PID 96251 OUT] 2026-11-23T04:59:44.704Z [INFO] [SyncV2] Successfully pushed order 19bd195c-72a4-4b76-820c-2e75d32c3e69 seq 1 (APP/26-27/D01-0008)
+[PID 96251 OUT] 2026-11-23T04:59:44.704Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 3 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bf976e12-54ec-47ab-a6c8-0e357f57ab72' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ca7029b1-fef5-4c17-b679-a8fd1174c005' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '19bd195c-72a4-4b76-820c-2e75d32c3e69' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96277 OUT] 2026-11-23T04:59:49.030Z [INFO] Starting Centuary Tally Connector v2 (PID 96277) for company 1ad0860d-cdc3-49d8-9602-8a90ef0ada53
+[PID 96277 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96277 OUT] 2026-11-23T04:59:49.089Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96277 ERR] 2026-11-23T04:59:49.093Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 1: The platform answered 503). Retrying in 526ms...
+[PID 96277 ERR] 2026-11-23T04:59:52.072Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 2: The platform answered 503). Retrying in 1135ms...
+[PID 96277 ERR] 2026-11-23T04:59:55.075Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 3: The platform answered 503). Retrying in 1762ms...
+[PID 96277 OUT] 2026-11-23T04:59:58.096Z [INFO] [SyncV2] Successfully pushed order df66bff5-c3ad-4c31-9fcc-8d8623613678 seq 1 (APP/26-27/D01-0009)
+[PID 96277 OUT] 2026-11-23T04:59:58.097Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs
+
+=== [SCENARIO (d1) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ '2026-11-23T04:59:49.093Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ '2026-11-23T04:59:52.072Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 503    │ '2026-11-23T04:59:55.074Z' │
+│ 3       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 4       │ 200    │ '2026-11-23T04:59:58.095Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴────────────────────────────┘
+
+=== [SCENARIO (d1) CONNECTOR RETRY LOG LINES] ===
+2026-11-23T04:59:49.093Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 1: The platform answered 503). Retrying in 526ms...
+2026-11-23T04:59:52.072Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 2: The platform answered 503). Retrying in 1135ms...
+2026-11-23T04:59:55.075Z [WARN] [ApiClient] Transient error reporting result for outbox 47f373f0-0733-4a05-9fd6-9293aad486dd (attempt 3: The platform answered 503). Retrying in 1762ms...
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs
+
+=== [OUTBOX ROWS: Scenario (d1) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'df66bff5-c3ad-4c31-9fcc-8d8623613678' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0009' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96399 OUT] 2026-11-23T05:00:00.239Z [INFO] Starting Centuary Tally Connector v2 (PID 96399) for company 7b3771f0-8252-43cf-a209-aed174917912
+[PID 96399 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96399 OUT] 2026-11-23T05:00:00.271Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96399 ERR] 2026-11-23T05:00:00.273Z [WARN] [ApiClient] Transient error reporting result for outbox f2a1b077-1c2e-451e-acdc-d09b6d31ba6a (attempt 1: The platform answered 503). Retrying in 543ms...
+[PID 96399 ERR] 2026-11-23T05:00:03.261Z [WARN] [ApiClient] Transient error reporting result for outbox f2a1b077-1c2e-451e-acdc-d09b6d31ba6a (attempt 2: The platform answered 503). Retrying in 1162ms...
+[PID 96399 OUT] 2026-11-23T05:00:06.279Z [INFO] [SyncV2] Successfully pushed order 11dc11a3-035e-4383-80f8-a7c9211333f9 seq 1 (APP/26-27/D01-0010)
+[PID 96399 OUT] 2026-11-23T05:00:06.280Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs
+
+=== [SCENARIO (d-5s) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬───────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ elapsedMs │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼───────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ 99        │ '2026-11-23T05:00:00.273Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ 3087      │ '2026-11-23T05:00:03.261Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 200    │ 6104      │ '2026-11-23T05:00:06.278Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴───────────┴────────────────────────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs
+
+=== [OUTBOX ROWS: Scenario (d-5s) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '11dc11a3-035e-4383-80f8-a7c9211333f9' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0010' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96456 OUT] 2026-11-23T05:00:08.449Z [INFO] Starting Centuary Tally Connector v2 (PID 96456) for company 3eb167ed-f857-411a-8cbf-0f9e17444ce1
+[PID 96456 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96456 OUT] 2026-11-23T05:00:08.481Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96456 ERR] 2026-11-23T05:00:08.484Z [WARN] [ApiClient] Transient error reporting result for outbox 92494831-479e-47b3-98c5-1bcb56abad23 (attempt 1: The platform answered 503). Retrying in 556ms...
+[PID 96456 ERR] 2026-11-23T05:00:11.474Z [WARN] [ApiClient] Result report failed for outbox 92494831-479e-47b3-98c5-1bcb56abad23 (attempt 2: The platform answered 503). Retry budget (3000ms) exhausted (elapsed 2990ms). Queued for next cycle.
+[PID 96456 ERR] 2026-11-23T05:00:11.474Z [ERROR] [SyncV2] Error in sync cycle #1: The platform answered 503
+[PID 96456 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96456 OUT] 2026-11-23T05:00:11.975Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 96456 ERR] 2026-11-23T05:00:14.477Z [WARN] [ApiClient] Transient error reporting result for outbox 92494831-479e-47b3-98c5-1bcb56abad23 (attempt 1: The platform answered 503). Retrying in 425ms...
+[PID 96456 ERR] 2026-11-23T05:00:14.979Z [WARN] [ApiClient] Result report failed for outbox 92494831-479e-47b3-98c5-1bcb56abad23 (attempt 2: The platform answered 503). Retry budget (3000ms) exhausted (elapsed 3003ms). Queued for next cycle.
+[PID 96456 ERR] 2026-11-23T05:00:14.979Z [WARN] [ApiClient] Could not flush pending result for 92494831-479e-47b3-98c5-1bcb56abad23: The platform answered 503
+[PID 96456 OUT] 2026-11-23T05:00:14.998Z [INFO] [Heartbeat] Cycle #2 | Status: Tally OK | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 96456 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96456 OUT] 2026-11-23T05:00:15.499Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 96456 OUT] 2026-11-23T05:00:17.494Z [INFO] [ApiClient] Successfully flushed pending result for outbox 92494831-479e-47b3-98c5-1bcb56abad23 (status=synced)
+[PID 96456 OUT] 2026-11-23T05:00:17.501Z [INFO] [Heartbeat] Cycle #3 | Status: Tally OK | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)
+
+=== [SCENARIO (d2) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬───────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ elapsedMs │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼───────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ 103       │ '2026-11-23T05:00:08.483Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ 3092      │ '2026-11-23T05:00:11.472Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 503    │ 6096      │ '2026-11-23T05:00:14.476Z' │
+│ 3       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 4       │ 503    │ 6597      │ '2026-11-23T05:00:14.977Z' │
+│ 4       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 5       │ 200    │ 9113      │ '2026-11-23T05:00:17.493Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴───────────┴────────────────────────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (d2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '9dc05731-2b70-46b0-b3a2-5b27b0563c08' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0011' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96518 OUT] 2026-11-23T05:00:19.713Z [INFO] Starting Centuary Tally Connector v2 (PID 96518) for company 5d9b0458-0fdf-4309-a58a-ad745fe9373e
+[PID 96518 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96518 OUT] 2026-11-23T05:00:19.751Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96518 ERR] 2026-11-23T05:00:19.753Z [WARN] [ApiClient] Transient error reporting result for outbox 687ee8cc-4f0f-4e15-9858-63d6d8604e90 (attempt 1: The platform answered 503). Retrying in 431ms...
+[PID 96518 ERR] 2026-11-23T05:00:20.234Z [WARN] [ApiClient] Transient error reporting result for outbox 687ee8cc-4f0f-4e15-9858-63d6d8604e90 (attempt 2: The platform answered 503). Retrying in 980ms...
+[PID 96518 ERR] 2026-11-23T05:00:22.745Z [WARN] [ApiClient] Result report failed for outbox 687ee8cc-4f0f-4e15-9858-63d6d8604e90 (attempt 3: The platform answered 503). Retry budget (1500ms) exhausted (elapsed 2992ms). Queued for next cycle.
+[PID 96518 ERR] 2026-11-23T05:00:22.745Z [ERROR] [SyncV2] Error in sync cycle #1: The platform answered 503
+[PID 96546 OUT] 2026-11-23T05:00:23.821Z [INFO] Starting Centuary Tally Connector v2 (PID 96546) for company 5d9b0458-0fdf-4309-a58a-ad745fe9373e
+[PID 96546 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96546 OUT] 2026-11-23T05:00:23.824Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 96546 OUT] 2026-11-23T05:00:23.854Z [INFO] [ApiClient] Successfully flushed pending result for outbox 687ee8cc-4f0f-4e15-9858-63d6d8604e90 (status=synced)
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 2. Disk Persistence Test: kill connector while result is pending -> restart -> result delivered from JSON
+
+=== [OUTBOX ROWS: Disk Persistence Test - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '753741e0-5de1-4f68-96a4-b77064e058b1' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0012' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96573 OUT] 2026-11-23T05:00:27.982Z [INFO] Starting Centuary Tally Connector v2 (PID 96573) for company dd31f012-8b7d-4773-8be0-89cb1b6f6698
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 ERR] 2026-11-23T05:00:28.006Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 96573 OUT] 2026-11-23T05:00:28.006Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 ERR] 2026-11-23T05:00:28.501Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 96573 OUT] 2026-11-23T05:00:28.502Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 ERR] 2026-11-23T05:00:29.004Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 96573 OUT] 2026-11-23T05:00:29.004Z [INFO] [Heartbeat] Cycle #3 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 ERR] 2026-11-23T05:00:29.503Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 96573 OUT] 2026-11-23T05:00:29.504Z [INFO] [Heartbeat] Cycle #4 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 ERR] 2026-11-23T05:00:30.005Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 96573 OUT] 2026-11-23T05:00:30.006Z [INFO] [Heartbeat] Cycle #5 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [OUTBOX ROWS: Scenario (e2) - Rows Over >= 5 No-Company Cycles] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '3a6600e5-5825-43c7-98c4-d46ebd30e1ae' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+│ 1       │ '91e2fd15-6073-474f-9675-5626c55a2d62' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0021' │ ''     │
+│ 2       │ '3a6600e5-5825-43c7-98c4-d46ebd30e1ae' │ 2         │ 'alter'    │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [HEARTBEAT LINES: Scenario (e2)] ===
+2026-11-23T05:00:28.006Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-23T05:00:28.502Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-23T05:00:29.004Z [INFO] [Heartbeat] Cycle #3 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-23T05:00:29.504Z [INFO] [Heartbeat] Cycle #4 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-23T05:00:30.006Z [INFO] [Heartbeat] Cycle #5 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 OUT] 2026-11-23T05:00:30.542Z [INFO] [SyncV2] Claimed 2 outbox event(s). Processing...
+[PID 96573 OUT] 2026-11-23T05:00:30.561Z [INFO] [SyncV2] Successfully pushed order 3a6600e5-5825-43c7-98c4-d46ebd30e1ae seq 1 (APP/26-27/D01-0020)
+[PID 96573 OUT] 2026-11-23T05:00:30.575Z [INFO] [SyncV2] Successfully pushed order 91e2fd15-6073-474f-9675-5626c55a2d62 seq 1 (APP/26-27/D01-0021)
+[PID 96573 OUT] 2026-11-23T05:00:30.575Z [INFO] [Heartbeat] Cycle #6 | Status: Tally OK | Claimed: 2 | Synced: 2 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96573 OUT] 2026-11-23T05:00:31.019Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96573 OUT] 2026-11-23T05:00:31.026Z [INFO] [SyncV2] Successfully pushed order 3a6600e5-5825-43c7-98c4-d46ebd30e1ae seq 2 (APP/26-27/D01-0020)
+[PID 96573 OUT] 2026-11-23T05:00:31.027Z [INFO] [Heartbeat] Cycle #7 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96573 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [OUTBOX ROWS: Scenario (e2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '3a6600e5-5825-43c7-98c4-d46ebd30e1ae' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+│ 1       │ '91e2fd15-6073-474f-9675-5626c55a2d62' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0021' │ ''     │
+│ 2       │ '3a6600e5-5825-43c7-98c4-d46ebd30e1ae' │ 2         │ 'alter'    │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 96624 OUT] 2026-11-23T05:00:33.474Z [INFO] Starting Centuary Tally Connector v2 (PID 96624) for company 6998479f-79a9-4e15-b70e-edfb05869997
+[PID 96624 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96624 OUT] 2026-11-23T05:00:33.511Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PID 96624 OUT] 2026-11-23T05:00:33.531Z [INFO] [SyncV2] Successfully pushed order aea0f9ff-9753-40ce-b849-227ebc3ecb2b seq 1 (APP/26-27/D01-0014)
+[PID 96624 ERR] 2026-11-23T05:00:33.534Z [WARN] [SyncV2] Tally error for order e8f0d4a3-9cb0-4bb3-ab5d-d57add52aa42 seq 1: [ITEM_MISSING] Stock Item 'Unknown Silk Fabric' does not exist
+[PID 96624 OUT] 2026-11-23T05:00:33.544Z [INFO] [SyncV2] Successfully pushed order 1f6b2e88-2ba1-4ab6-8890-28371d1d294d seq 1 (APP/26-27/D01-0016)
+[PID 96624 OUT] 2026-11-23T05:00:33.544Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 2 | NeedsReview: 1 | Retryable: 0
+[PID 96624 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 6 Scenario (c): order 2 fails (missing item) and later alter stays held while others complete
+
+=== [OUTBOX ROWS: Scenario (c) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬────────────────┬──────────┬─────────────┬────────────┬───────────────┬────────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status         │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code     │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼────────────────┼──────────┼─────────────┼────────────┼───────────────┼────────────────┼──────────────────────┼────────┤
+│ 0       │ 'aea0f9ff-9753-40ce-b849-227ebc3ecb2b' │ 1         │ 'create'   │ 'synced'       │ 1        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0014' │ ''     │
+│ 1       │ 'e8f0d4a3-9cb0-4bb3-ab5d-d57add52aa42' │ 1         │ 'create'   │ 'needs_review' │ 1        │ 0           │ null       │ null          │ 'ITEM_MISSING' │ 'APP/26-27/D01-0015' │ ''     │
+│ 2       │ '1f6b2e88-2ba1-4ab6-8890-28371d1d294d' │ 1         │ 'create'   │ 'synced'       │ 1        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0016' │ ''     │
+│ 3       │ 'e8f0d4a3-9cb0-4bb3-ab5d-d57add52aa42' │ 2         │ 'alter'    │ 'pending'      │ 0        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0015' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴────────────────┴──────────┴─────────────┴────────────┴───────────────┴────────────────┴──────────────────────┴────────┘
+
+[PID 96629 OUT] 2026-11-23T05:00:36.053Z [INFO] Starting Centuary Tally Connector v2 (PID 96629) for company c6bb2f9f-64a7-43d0-8570-86fd251385ad
+[PID 96629 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+[PID 96629 OUT] 2026-11-23T05:00:36.085Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 96629 OUT] 2026-11-23T05:00:36.091Z [INFO] [SyncV2] Successfully pushed order ec712b6e-2ee2-46f7-a923-cfd80c808550 seq 1 (APP/26-27/D01-0017)
+[PID 96629 OUT] 2026-11-23T05:00:36.092Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 96629 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-zvzofv/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 6 Scenario (f): a web-admin-assigned voucher number flows through claim, XML and result
+
+=== [OUTBOX ROWS: Scenario (f) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'ec712b6e-2ee2-46f7-a923-cfd80c808550' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0017' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+ ✓ test/connector-crash-recovery.e2e-spec.ts (13 tests) 77179ms
+     ✓ Step 1 Smoke Test: real order -> real API -> connector child process -> synced  2465ms
+     ✓ Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release  5684ms
+     ✓ 3. Scenario (a2): duplicate-number rejection DISABLED in mock Tally -> restart still results in exactly 1 voucher  5701ms
+     ✓ 3. Scenario (a3): kill after CANCEL was stored in mock Tally before result reached API -> restart syncs without needs_review  7948ms
+     ✓ Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)  5448ms
+     ✓ Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs  11313ms
+     ✓ Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs  8209ms
+     ✓ Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)  11260ms
+     ✓ 2. Disk Persistence Test: kill connector while result is pending -> restart -> result delivered from JSON  8267ms
+     ✓ Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart  5501ms
+     ✓ Step 6 Scenario (c): order 2 fails (missing item) and later alter stays held while others complete  2579ms
+     ✓ Step 6 Scenario (f): a web-admin-assigned voucher number flows through claim, XML and result  2547ms
+ ✓ test/access.e2e-spec.ts (26 tests) 618ms
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Sequential claimOutbox returns full rich JSON for create, alter and cancel of the same order
+--- JSON: CLAIM_OUTBOX CREATE EVENT ---
+{
+  "outboxId": "92734127-56df-4dbc-82b2-bb1c56e8e36d",
+  "orderId": "91919191-9191-9191-9191-919191919191",
+  "eventSeq": 1,
+  "eventType": "create",
+  "tallyGuid": "91919191-9191-9191-9191-919191919191",
+  "voucherNo": "APP/26-27/D01-0919",
+  "payload": {
+    "voucherType": "App Sales Order",
+    "voucherNo": "APP/26-27/D01-0919",
+    "tallyGuid": "91919191-9191-9191-9191-919191919191",
+    "date": "2026-11-23",
+    "party": "Acme Cottons",
+    "address": [
+      "123 Mill Rd"
+    ],
+    "state": "Tamil Nadu",
+    "gstin": "",
+    "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Create event order",
+    "transporter": "Customer's own transporter",
+    "deliveryPlace": "123 Mill Rd",
+    "agent": "",
+    "salesLedger": "Domestic Sales",
+    "discountLedger": "",
+    "cgstLedger": "Output CGST A/C",
+    "sgstLedger": "Output SGST A/C",
+    "igstLedger": "",
+    "discount": 0,
+    "cgst": 313,
+    "sgst": 312,
+    "igst": 0,
+    "total": 13125,
+    "lines": [
+      {
+        "item": "Premium Poplin",
+        "qty": 50,
+        "unit": "Mtr",
+        "rate": 250,
+        "amount": 12500
+      }
+    ]
+  },
+  "retryCount": 0,
+  "attempts": 1
+}
+--- ONE-LINE V2 XML: CREATE ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER VCHTYPE="App Sales Order" ACTION="Create" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>91919191-9191-9191-9191-919191919191</GUID><REMOTEID>91919191-9191-9191-9191-919191919191</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-0919</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-0919</REFERENCE><BASICORDERREF>APP/26-27/D01-0919</BASICORDERREF><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><PARTYNAME>Acme Cottons</PARTYNAME><BASICBUYERNAME>Acme Cottons</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>123 Mill Rd</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>123 Mill Rd</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Acme Cottons</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>123 Mill Rd</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Tamil Nadu</CONSIGNEESTATENAME><CONSIGNEEGSTREGISTRATIONTYPE>Unregistered</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Tamil Nadu</STATENAME><PLACEOFSUPPLY>Tamil Nadu</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Unregistered</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>123 Mill Rd</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Create event order</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Acme Cottons</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-13125</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output CGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>313</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output SGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>312</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Premium Poplin</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>250/Mtr</RATE><AMOUNT>12500</AMOUNT><ACTUALQTY>50 Mtr</ACTUALQTY><BILLEDQTY>50 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-0919</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>12500</AMOUNT><ACTUALQTY>50 Mtr</ACTUALQTY><BILLEDQTY>50 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>12500</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Sequential claimOutbox returns full rich JSON for create, alter and cancel of the same order
+--- JSON: CLAIM_OUTBOX ALTER EVENT ---
+{
+  "outboxId": "bd37d06f-83d6-4b3c-abc8-cd9bf5b9924e",
+  "orderId": "91919191-9191-9191-9191-919191919191",
+  "eventSeq": 2,
+  "eventType": "alter",
+  "tallyGuid": "91919191-9191-9191-9191-919191919191",
+  "voucherNo": "APP/26-27/D01-0919",
+  "payload": {
+    "voucherType": "App Sales Order",
+    "voucherNo": "APP/26-27/D01-0919",
+    "tallyGuid": "91919191-9191-9191-9191-919191919191",
+    "date": "2026-11-23",
+    "party": "Acme Cottons",
+    "address": [
+      "123 Mill Rd"
+    ],
+    "state": "Tamil Nadu",
+    "gstin": "",
+    "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Create event order",
+    "transporter": "Customer's own transporter",
+    "deliveryPlace": "123 Mill Rd",
+    "agent": "",
+    "salesLedger": "Domestic Sales",
+    "discountLedger": "",
+    "cgstLedger": "Output CGST A/C",
+    "sgstLedger": "Output SGST A/C",
+    "igstLedger": "",
+    "discount": 0,
+    "cgst": 625,
+    "sgst": 625,
+    "igst": 0,
+    "total": 26250,
+    "lines": [
+      {
+        "item": "Premium Poplin",
+        "qty": 100,
+        "unit": "Mtr",
+        "rate": 250,
+        "amount": 25000
+      }
+    ]
+  },
+  "retryCount": 0,
+  "attempts": 1
+}
+--- ONE-LINE V2 XML: ALTER ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-0919" VCHTYPE="App Sales Order" ACTION="Alter" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>91919191-9191-9191-9191-919191919191</GUID><REMOTEID>91919191-9191-9191-9191-919191919191</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-0919</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-0919</REFERENCE><BASICORDERREF>APP/26-27/D01-0919</BASICORDERREF><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><PARTYNAME>Acme Cottons</PARTYNAME><BASICBUYERNAME>Acme Cottons</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>123 Mill Rd</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>123 Mill Rd</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Acme Cottons</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>123 Mill Rd</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Tamil Nadu</CONSIGNEESTATENAME><CONSIGNEEGSTREGISTRATIONTYPE>Unregistered</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Tamil Nadu</STATENAME><PLACEOFSUPPLY>Tamil Nadu</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Unregistered</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>123 Mill Rd</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Create event order</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Acme Cottons</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-26250</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output CGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>625</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output SGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>625</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Premium Poplin</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>250/Mtr</RATE><AMOUNT>25000</AMOUNT><ACTUALQTY>100 Mtr</ACTUALQTY><BILLEDQTY>100 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-0919</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>25000</AMOUNT><ACTUALQTY>100 Mtr</ACTUALQTY><BILLEDQTY>100 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>25000</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Sequential claimOutbox returns full rich JSON for create, alter and cancel of the same order
+--- JSON: CLAIM_OUTBOX CANCEL EVENT ---
+{
+  "outboxId": "94d79deb-252f-4a39-85d9-3a0f3bbf39d3",
+  "orderId": "91919191-9191-9191-9191-919191919191",
+  "eventSeq": 3,
+  "eventType": "cancel",
+  "tallyGuid": "91919191-9191-9191-9191-919191919191",
+  "voucherNo": "APP/26-27/D01-0919",
+  "payload": {
+    "voucherType": "App Sales Order",
+    "voucherNo": "APP/26-27/D01-0919",
+    "tallyGuid": "91919191-9191-9191-9191-919191919191",
+    "action": "cancel",
+    "party": "Acme Cottons",
+    "reason": "Customer cancelled order"
+  },
+  "retryCount": 0,
+  "attempts": 1
+}
+--- ONE-LINE V2 XML: CANCEL ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-0919" VCHTYPE="App Sales Order" ACTION="Cancel" OBJVIEW="Invoice Voucher View"><GUID>91919191-9191-9191-9191-919191919191</GUID><REMOTEID>91919191-9191-9191-9191-919191919191</REMOTEID><DATE>20261123</DATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-0919</VOUCHERNUMBER><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><NARRATION>Customer cancelled order</NARRATION></VOUCHER>
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Item 7: tests CGST+SGST order, IGST order, and missing-ledger transition to needs_review with LEDGER_MISSING
+--- JSON: CLAIM_OUTBOX CGST+SGST (INTRA-STATE) ---
+{
+  "outboxId": "e977e9e1-ad01-4f7c-97fb-3369e2536796",
+  "orderId": "b329c658-4110-49ad-82d3-60480f7c729d",
+  "eventSeq": 1,
+  "eventType": "create",
+  "tallyGuid": "b329c658-4110-49ad-82d3-60480f7c729d",
+  "voucherNo": "APP/26-27/D01-9505",
+  "payload": {
+    "voucherType": "App Sales Order",
+    "voucherNo": "APP/26-27/D01-9505",
+    "tallyGuid": "b329c658-4110-49ad-82d3-60480f7c729d",
+    "date": "2026-11-23",
+    "party": "Acme Cottons",
+    "address": [
+      "123 Mill Rd"
+    ],
+    "state": "Tamil Nadu",
+    "gstin": "",
+    "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Intra-state GST order",
+    "transporter": "Customer's own transporter",
+    "deliveryPlace": "123 Mill Rd",
+    "agent": "",
+    "salesLedger": "Domestic Sales",
+    "discountLedger": "",
+    "cgstLedger": "Output CGST A/C",
+    "sgstLedger": "Output SGST A/C",
+    "igstLedger": "",
+    "discount": 0,
+    "cgst": 125,
+    "sgst": 125,
+    "igst": 0,
+    "total": 5250,
+    "lines": [
+      {
+        "item": "Premium Poplin",
+        "qty": 20,
+        "unit": "Mtr",
+        "rate": 250,
+        "amount": 5000
+      }
+    ]
+  },
+  "retryCount": 0,
+  "attempts": 1
+}
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Item 7: tests CGST+SGST order, IGST order, and missing-ledger transition to needs_review with LEDGER_MISSING
+--- JSON: CLAIM_OUTBOX IGST (INTER-STATE) ---
+{
+  "outboxId": "fabd0a8d-dffd-4479-85f9-ecf2aa122560",
+  "orderId": "b8379ee3-4561-4cd3-9af5-4b99b4b6e61a",
+  "eventSeq": 1,
+  "eventType": "create",
+  "tallyGuid": "b8379ee3-4561-4cd3-9af5-4b99b4b6e61a",
+  "voucherNo": "APP/26-27/D01-5714",
+  "payload": {
+    "voucherType": "App Sales Order",
+    "voucherNo": "APP/26-27/D01-5714",
+    "tallyGuid": "b8379ee3-4561-4cd3-9af5-4b99b4b6e61a",
+    "date": "2026-11-23",
+    "party": "Cochin Traders",
+    "address": [
+      "100 Marine Dr",
+      "Kochi",
+      "Kerala"
+    ],
+    "state": "Kerala",
+    "gstin": "32ABCDE1234F1Z5",
+    "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter | Customer remarks: Inter-state IGST order",
+    "transporter": "Customer's own transporter",
+    "deliveryPlace": "Kochi, Kerala",
+    "agent": "",
+    "salesLedger": "Interstate Sales A/C",
+    "discountLedger": "",
+    "cgstLedger": "",
+    "sgstLedger": "",
+    "igstLedger": "IGST Output A/C",
+    "discount": 0,
+    "cgst": 0,
+    "sgst": 0,
+    "igst": 500,
+    "total": 10500,
+    "lines": [
+      {
+        "item": "Premium Poplin",
+        "qty": 40,
+        "unit": "Mtr",
+        "rate": 250,
+        "amount": 10000
+      }
+    ]
+  },
+  "retryCount": 0,
+  "attempts": 1
+}
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 5: Sequential Order Lifecycle (Create, Edit, Cancel via Real OrdersService) > Item 7: tests CGST+SGST order, IGST order, and missing-ledger transition to needs_review with LEDGER_MISSING
+--- OUTBOX ROW FOR MISSING LEDGER ORDER ---
+{
+  "status": "needs_review",
+  "error_code": "LEDGER_MISSING",
+  "error_message": "Missing configured Tally ledger: sales, cgst, sgst",
+  "claimed_by": null,
+  "claimed_until": null
+}
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 15: Tax Calculation & Tally XML Ledger Sum (Item A1) > A1 Intra-state: asserts CGST+SGST, total and rounding in claim payload, and XML ledger entries sum to zero
+--- A1 INTRA-STATE CLAIM PAYLOAD JSON ---
+{
+  "voucherType": "App Sales Order",
+  "voucherNo": "APP/26-27/D01-8801",
+  "tallyGuid": "6f9f41cf-ef60-4bd5-8238-a19729c33b62",
+  "date": "2026-11-23",
+  "party": "Acme Cottons",
+  "address": [
+    "123 Mill Rd"
+  ],
+  "state": "Tamil Nadu",
+  "gstin": "",
+  "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter",
+  "transporter": "Customer's own transporter",
+  "deliveryPlace": "Coimbatore",
+  "agent": "",
+  "salesLedger": "Domestic Sales",
+  "discountLedger": "",
+  "cgstLedger": "Output CGST A/C",
+  "sgstLedger": "Output SGST A/C",
+  "igstLedger": "",
+  "discount": 0,
+  "cgst": 125,
+  "sgst": 125,
+  "igst": 0,
+  "total": 5250,
+  "lines": [
+    {
+      "item": "Premium Poplin",
+      "qty": 20,
+      "unit": "Mtr",
+      "rate": 250,
+      "amount": 5000
+    }
+  ]
+}
+--- A1 INTRA-STATE VOUCHER XML ---
+<VOUCHER VCHTYPE="Sales Order" ACTION="Create" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>Sales Order</VOUCHERTYPENAME><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><PARTYNAME>Acme Cottons</PARTYNAME><BASICBUYERNAME>Acme Cottons</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>123 Mill Rd</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>123 Mill Rd</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Acme Cottons</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>123 Mill Rd</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Tamil Nadu</CONSIGNEESTATENAME><CONSIGNEEGSTREGISTRATIONTYPE>Unregistered</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Tamil Nadu</STATENAME><PLACEOFSUPPLY>Tamil Nadu</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Unregistered</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><REFERENCE>APP/26-27/D01-8801</REFERENCE><BASICORDERREF>APP/26-27/D01-8801</BASICORDERREF><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Coimbatore</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Acme Cottons</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-5250</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output CGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>125</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output SGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>125</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Premium Poplin</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>250/Mtr</RATE><AMOUNT>5000</AMOUNT><ACTUALQTY>20 Mtr</ACTUALQTY><BILLEDQTY>20 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8801</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>5000</AMOUNT><ACTUALQTY>20 Mtr</ACTUALQTY><BILLEDQTY>20 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>5000</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 INTRA-STATE LEDGER AMOUNTS --- [ -5250, 125, 125, 5000 ]
+--- A1 INTRA-STATE LEDGER SUM --- 0
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 15: Tax Calculation & Tally XML Ledger Sum (Item A1) > A1 Inter-state: asserts IGST in claim payload, and XML ledger entries sum to zero
+--- A1 INTER-STATE CLAIM PAYLOAD JSON ---
+{
+  "voucherType": "App Sales Order",
+  "voucherNo": "APP/26-27/D01-8802",
+  "tallyGuid": "d6440ba7-36ad-4bdd-8bdc-3d60c30bc424",
+  "date": "2026-11-23",
+  "party": "Kerala Textiles",
+  "address": [
+    "456 MG Road",
+    "Ernakulam"
+  ],
+  "state": "Kerala",
+  "gstin": "32AABCB1234D1Z1",
+  "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter",
+  "transporter": "Customer's own transporter",
+  "deliveryPlace": "Kochi",
+  "agent": "",
+  "salesLedger": "Interstate Sales A/C",
+  "discountLedger": "",
+  "cgstLedger": "",
+  "sgstLedger": "",
+  "igstLedger": "IGST Output A/C",
+  "discount": 0,
+  "cgst": 0,
+  "sgst": 0,
+  "igst": 250,
+  "total": 5250,
+  "lines": [
+    {
+      "item": "Premium Poplin",
+      "qty": 20,
+      "unit": "Mtr",
+      "rate": 250,
+      "amount": 5000
+    }
+  ]
+}
+--- A1 INTER-STATE VOUCHER XML ---
+<VOUCHER VCHTYPE="Sales Order" ACTION="Create" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>Sales Order</VOUCHERTYPENAME><PARTYLEDGERNAME>Kerala Textiles</PARTYLEDGERNAME><PARTYNAME>Kerala Textiles</PARTYNAME><BASICBUYERNAME>Kerala Textiles</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>456 MG Road</BASICBUYERADDRESS><BASICBUYERADDRESS>Ernakulam</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>456 MG Road</ADDRESS><ADDRESS>Ernakulam</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Kerala Textiles</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>456 MG Road</CONSIGNEEADDRESS><CONSIGNEEADDRESS>Ernakulam</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Kerala</CONSIGNEESTATENAME><CONSIGNEEGSTIN>32AABCB1234D1Z1</CONSIGNEEGSTIN><CONSIGNEEPARTYGSTIN>32AABCB1234D1Z1</CONSIGNEEPARTYGSTIN><CONSIGNEEGSTREGISTRATIONTYPE>Regular</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Kerala</STATENAME><PARTYGSTIN>32AABCB1234D1Z1</PARTYGSTIN><PLACEOFSUPPLY>Kerala</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><REFERENCE>APP/26-27/D01-8802</REFERENCE><BASICORDERREF>APP/26-27/D01-8802</BASICORDERREF><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Kochi</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Kerala Textiles</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-5250</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>IGST Output A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>250</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Premium Poplin</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>250/Mtr</RATE><AMOUNT>5000</AMOUNT><ACTUALQTY>20 Mtr</ACTUALQTY><BILLEDQTY>20 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8802</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>5000</AMOUNT><ACTUALQTY>20 Mtr</ACTUALQTY><BILLEDQTY>20 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Interstate Sales A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>5000</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 INTER-STATE LEDGER AMOUNTS --- [ -5250, 250, 5000 ]
+--- A1 INTER-STATE LEDGER SUM --- 0
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 15: Tax Calculation & Tally XML Ledger Sum (Item A1) > A1 Odd-paise: odd-paise amounts (qty 7, price 133.33, 5% and 12% GST) assert tax amounts, rounding, cgst + sgst == total tax, total == taxable + tax
+--- A1 ODD-PAISE INTRA-STATE CLAIM PAYLOAD JSON ---
+{
+  "voucherType": "App Sales Order",
+  "voucherNo": "APP/26-27/D01-8805",
+  "tallyGuid": "e7b692d7-2888-4208-b799-22231afe1a93",
+  "date": "2026-11-23",
+  "party": "Acme Cottons",
+  "address": [
+    "123 Mill Rd"
+  ],
+  "state": "Tamil Nadu",
+  "gstin": "",
+  "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter",
+  "transporter": "Customer's own transporter",
+  "deliveryPlace": "Coimbatore",
+  "agent": "",
+  "salesLedger": "Domestic Sales",
+  "discountLedger": "",
+  "cgstLedger": "Output CGST A/C",
+  "sgstLedger": "Output SGST A/C",
+  "igstLedger": "",
+  "discount": 0,
+  "cgst": 80,
+  "sgst": 79,
+  "igst": 0,
+  "total": 2025.62,
+  "lines": [
+    {
+      "item": "Odd Paise 5% Product",
+      "qty": 7,
+      "unit": "Mtr",
+      "rate": 133.33,
+      "amount": 933.31
+    },
+    {
+      "item": "Odd Paise 12% Product",
+      "qty": 7,
+      "unit": "Mtr",
+      "rate": 133.33,
+      "amount": 933.31
+    }
+  ]
+}
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 15: Tax Calculation & Tally XML Ledger Sum (Item A1) > A1 Odd-paise: odd-paise amounts (qty 7, price 133.33, 5% and 12% GST) assert tax amounts, rounding, cgst + sgst == total tax, total == taxable + tax
+--- A1 REAL V2 BUILDER ONE-LINE CREATE XML (INTRA-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER VCHTYPE="App Sales Order" ACTION="Create" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>e7b692d7-2888-4208-b799-22231afe1a93</GUID><REMOTEID>e7b692d7-2888-4208-b799-22231afe1a93</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8805</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-8805</REFERENCE><BASICORDERREF>APP/26-27/D01-8805</BASICORDERREF><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><PARTYNAME>Acme Cottons</PARTYNAME><BASICBUYERNAME>Acme Cottons</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>123 Mill Rd</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>123 Mill Rd</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Acme Cottons</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>123 Mill Rd</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Tamil Nadu</CONSIGNEESTATENAME><CONSIGNEEGSTREGISTRATIONTYPE>Unregistered</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Tamil Nadu</STATENAME><PLACEOFSUPPLY>Tamil Nadu</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Unregistered</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Coimbatore</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Acme Cottons</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-2025.62</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output CGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>80</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output SGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>79</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 5% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8805</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 12% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8805</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 REAL V2 BUILDER ONE-LINE ALTER XML (INTRA-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-8805" VCHTYPE="App Sales Order" ACTION="Alter" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>e7b692d7-2888-4208-b799-22231afe1a93</GUID><REMOTEID>e7b692d7-2888-4208-b799-22231afe1a93</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8805</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-8805</REFERENCE><BASICORDERREF>APP/26-27/D01-8805</BASICORDERREF><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><PARTYNAME>Acme Cottons</PARTYNAME><BASICBUYERNAME>Acme Cottons</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>123 Mill Rd</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>123 Mill Rd</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Acme Cottons</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>123 Mill Rd</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Tamil Nadu</CONSIGNEESTATENAME><CONSIGNEEGSTREGISTRATIONTYPE>Unregistered</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Tamil Nadu</STATENAME><PLACEOFSUPPLY>Tamil Nadu</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Unregistered</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Coimbatore</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Acme Cottons</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-2025.62</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output CGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>80</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>Output SGST A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>79</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 5% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8805</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 12% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8805</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Domestic Sales</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 REAL V2 BUILDER ONE-LINE CANCEL XML (INTRA-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-8805" VCHTYPE="App Sales Order" ACTION="Cancel" OBJVIEW="Invoice Voucher View"><GUID>e7b692d7-2888-4208-b799-22231afe1a93</GUID><REMOTEID>e7b692d7-2888-4208-b799-22231afe1a93</REMOTEID><DATE>20261123</DATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8805</VOUCHERNUMBER><PARTYLEDGERNAME>Acme Cottons</PARTYLEDGERNAME><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION></VOUCHER>
+
+stdout | test/phase1b-real-services.e2e-spec.ts > Phase 1b Comprehensive Suite: Real NestJS Services & Controllers > Group 15: Tax Calculation & Tally XML Ledger Sum (Item A1) > A1 Odd-paise: odd-paise amounts (qty 7, price 133.33, 5% and 12% GST) assert tax amounts, rounding, cgst + sgst == total tax, total == taxable + tax
+--- A1 ODD-PAISE INTER-STATE CLAIM PAYLOAD JSON ---
+{
+  "voucherType": "App Sales Order",
+  "voucherNo": "APP/26-27/D01-8806",
+  "tallyGuid": "10fb5d9f-816e-41a4-beed-91e6a6f6cb44",
+  "date": "2026-11-23",
+  "party": "Kerala Textiles",
+  "address": [
+    "456 MG Road",
+    "Ernakulam"
+  ],
+  "state": "Kerala",
+  "gstin": "32AABCB1234D1Z1",
+  "narration": "Delivery: Ready Delivery | Transport: Customer's own transporter",
+  "transporter": "Customer's own transporter",
+  "deliveryPlace": "Kochi",
+  "agent": "",
+  "salesLedger": "Interstate Sales A/C",
+  "discountLedger": "",
+  "cgstLedger": "",
+  "sgstLedger": "",
+  "igstLedger": "IGST Output A/C",
+  "discount": 0,
+  "cgst": 0,
+  "sgst": 0,
+  "igst": 159,
+  "total": 2025.62,
+  "lines": [
+    {
+      "item": "Odd Paise 5% Product",
+      "qty": 7,
+      "unit": "Mtr",
+      "rate": 133.33,
+      "amount": 933.31
+    },
+    {
+      "item": "Odd Paise 12% Product",
+      "qty": 7,
+      "unit": "Mtr",
+      "rate": 133.33,
+      "amount": 933.31
+    }
+  ]
+}
+--- A1 REAL V2 BUILDER ONE-LINE CREATE XML (INTER-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER VCHTYPE="App Sales Order" ACTION="Create" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</GUID><REMOTEID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8806</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-8806</REFERENCE><BASICORDERREF>APP/26-27/D01-8806</BASICORDERREF><PARTYLEDGERNAME>Kerala Textiles</PARTYLEDGERNAME><PARTYNAME>Kerala Textiles</PARTYNAME><BASICBUYERNAME>Kerala Textiles</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>456 MG Road</BASICBUYERADDRESS><BASICBUYERADDRESS>Ernakulam</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>456 MG Road</ADDRESS><ADDRESS>Ernakulam</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Kerala Textiles</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>456 MG Road</CONSIGNEEADDRESS><CONSIGNEEADDRESS>Ernakulam</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Kerala</CONSIGNEESTATENAME><CONSIGNEEGSTIN>32AABCB1234D1Z1</CONSIGNEEGSTIN><CONSIGNEEPARTYGSTIN>32AABCB1234D1Z1</CONSIGNEEPARTYGSTIN><CONSIGNEEGSTREGISTRATIONTYPE>Regular</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Kerala</STATENAME><PARTYGSTIN>32AABCB1234D1Z1</PARTYGSTIN><PLACEOFSUPPLY>Kerala</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Kochi</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Kerala Textiles</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-2025.62</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>IGST Output A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>159</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 5% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8806</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Interstate Sales A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 12% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8806</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Interstate Sales A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 REAL V2 BUILDER ONE-LINE ALTER XML (INTER-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-8806" VCHTYPE="App Sales Order" ACTION="Alter" OBJVIEW="Invoice Voucher View"><ALLOWZEROVALUEDENTRIES>Yes</ALLOWZEROVALUEDENTRIES><GUID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</GUID><REMOTEID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</REMOTEID><DATE>20261123</DATE><EFFECTIVEDATE>20261123</EFFECTIVEDATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8806</VOUCHERNUMBER><REFERENCE>APP/26-27/D01-8806</REFERENCE><BASICORDERREF>APP/26-27/D01-8806</BASICORDERREF><PARTYLEDGERNAME>Kerala Textiles</PARTYLEDGERNAME><PARTYNAME>Kerala Textiles</PARTYNAME><BASICBUYERNAME>Kerala Textiles</BASICBUYERNAME><BASICBUYERADDRESS.LIST TYPE="String"><BASICBUYERADDRESS>456 MG Road</BASICBUYERADDRESS><BASICBUYERADDRESS>Ernakulam</BASICBUYERADDRESS></BASICBUYERADDRESS.LIST><ADDRESS.LIST TYPE="String"><ADDRESS>456 MG Road</ADDRESS><ADDRESS>Ernakulam</ADDRESS></ADDRESS.LIST><CONSIGNEEMAILINGNAME>Kerala Textiles</CONSIGNEEMAILINGNAME><CONSIGNEEADDRESS.LIST TYPE="String"><CONSIGNEEADDRESS>456 MG Road</CONSIGNEEADDRESS><CONSIGNEEADDRESS>Ernakulam</CONSIGNEEADDRESS></CONSIGNEEADDRESS.LIST><CONSIGNEESTATENAME>Kerala</CONSIGNEESTATENAME><CONSIGNEEGSTIN>32AABCB1234D1Z1</CONSIGNEEGSTIN><CONSIGNEEPARTYGSTIN>32AABCB1234D1Z1</CONSIGNEEPARTYGSTIN><CONSIGNEEGSTREGISTRATIONTYPE>Regular</CONSIGNEEGSTREGISTRATIONTYPE><CONSIGNEECOUNTRYNAME>India</CONSIGNEECOUNTRYNAME><STATENAME>Kerala</STATENAME><PARTYGSTIN>32AABCB1234D1Z1</PARTYGSTIN><PLACEOFSUPPLY>Kerala</PLACEOFSUPPLY><GSTREGISTRATIONTYPE>Regular</GSTREGISTRATIONTYPE><COUNTRYOFRESIDENCE>India</COUNTRYOFRESIDENCE><BASICSHIPPEDBY>Customer's own transporter</BASICSHIPPEDBY><BASICFINALDESTINATION>Kochi</BASICFINALDESTINATION><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION><PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW><ISINVOICE>Yes</ISINVOICE><LEDGERENTRIES.LIST><LEDGERNAME>Kerala Textiles</LEDGERNAME><ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE><ISPARTYLEDGER>Yes</ISPARTYLEDGER><AMOUNT>-2025.62</AMOUNT></LEDGERENTRIES.LIST><LEDGERENTRIES.LIST><LEDGERNAME>IGST Output A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>159</AMOUNT></LEDGERENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 5% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8806</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Interstate Sales A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST><ALLINVENTORYENTRIES.LIST><STOCKITEMNAME>Odd Paise 12% Product</STOCKITEMNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><RATE>133.33/Mtr</RATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY><BATCHALLOCATIONS.LIST><BATCHNAME>Any</BATCHNAME><ORDERNO>APP/26-27/D01-8806</ORDERNO><ORDERDUEDATE P="23-Nov-2026">23-Nov-2026</ORDERDUEDATE><AMOUNT>933.31</AMOUNT><ACTUALQTY>7 Mtr</ACTUALQTY><BILLEDQTY>7 Mtr</BILLEDQTY></BATCHALLOCATIONS.LIST><ACCOUNTINGALLOCATIONS.LIST><LEDGERNAME>Interstate Sales A/C</LEDGERNAME><ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE><AMOUNT>933.31</AMOUNT></ACCOUNTINGALLOCATIONS.LIST></ALLINVENTORYENTRIES.LIST></VOUCHER>
+--- A1 REAL V2 BUILDER ONE-LINE CANCEL XML (INTER-STATE) ---
+<?xml version="1.0" encoding="utf-8"?><VOUCHER DATE="23-Nov-2026" TAGNAME="Voucher Number" TAGVALUE="APP/26-27/D01-8806" VCHTYPE="App Sales Order" ACTION="Cancel" OBJVIEW="Invoice Voucher View"><GUID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</GUID><REMOTEID>10fb5d9f-816e-41a4-beed-91e6a6f6cb44</REMOTEID><DATE>20261123</DATE><VOUCHERTYPENAME>App Sales Order</VOUCHERTYPENAME><VOUCHERNUMBER>APP/26-27/D01-8806</VOUCHERNUMBER><PARTYLEDGERNAME>Kerala Textiles</PARTYLEDGERNAME><NARRATION>Delivery: Ready Delivery | Transport: Customer's own transporter</NARRATION></VOUCHER>
+
+ ✓ test/phase1b-real-services.e2e-spec.ts (62 tests) 528ms
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 1. Real legacy connector picks and acks create against local API
+[STEP 1] Running pushOnce for CREATE...
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 1. Real legacy connector picks and acks create against local API
+[CONNECTOR LOG] Legacy Mill Real: 1 changes written into Tally
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 1. Real legacy connector picks and acks create against local API
+[STEP 1 SUCCESS] Create outbox row marked status: done
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 2. Real legacy connector picks and acks edit (upsert) against local API
+[STEP 2] Running pushOnce for EDIT (UPSERT)...
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 2. Real legacy connector picks and acks edit (upsert) against local API
+[CONNECTOR LOG] Legacy Mill Real: 1 changes written into Tally
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 2. Real legacy connector picks and acks edit (upsert) against local API
+[STEP 2 SUCCESS] Edit outbox row marked status: done
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 3. Real legacy connector picks and acks cancel against local API
+[STEP 3] Running pushOnce for CANCEL...
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 3. Real legacy connector picks and acks cancel against local API
+[CONNECTOR LOG] Legacy Mill Real: 1 changes written into Tally
+
+stdout | test/real-legacy-connector.e2e-spec.ts > Real Legacy Connector Integration (apps/tally-connector) > 3. Real legacy connector picks and acks cancel against local API
+[STEP 3 SUCCESS] Cancel outbox row marked status: done
+
+ ✓ test/real-legacy-connector.e2e-spec.ts (5 tests) 238ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts (7 tests) 234ms
+ ✓ src/modules/orders/approve-order.test.ts (5 tests) 109ms
+ ✓ src/modules/tally/tally-present-safer.test.ts (7 tests) 8ms
+ ✓ src/modules/tally/tally-brake-confirm.test.ts (8 tests) 4ms
+ ✓ src/modules/tally/tally-masters-party-fields.test.ts (7 tests) 3ms
+ ✓ src/modules/tally/tally-push-null-orderno.test.ts (2 tests) 3ms
+ ✓ src/modules/tally/item-fields.test.ts (12 tests) 2ms
+ ✓ src/modules/orders/direct-order-lines.test.ts (4 tests) 2ms
+ ✓ test/present-real-postgres.e2e-spec.ts (6 tests | 1 skipped) 2ms
+ ✓ src/modules/tally/connector-release.test.ts (2 tests) 2ms
+ ✓ src/modules/tally/tally-refusal.test.ts (6 tests) 1ms
+ ✓ src/modules/orders/order-ref.test.ts (5 tests) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/order-flow.e2e-spec.ts > placing orders > gives a salesperson's order the best proforma offer and the chosen size and GSM
+AssertionError: expected { …(15) } to match object { qty: 1000, tan: 10, …(3) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "cutPiece": 100,
++   "cutPiece": 10,
+    "gsm": 105,
+    "qty": 1000,
+    "size": "58\"",
+-   "tan": 10,
++   "tan": 100,
+  }
+
+ ❯ test/order-flow.e2e-spec.ts:383:28
+    381|       proforma: { pct: 5 },
+    382|     });
+    383|     expect(order.lines[0]).toMatchObject({
+       |                            ^
+    384|       qty: 1000,
+    385|       tan: 10,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/order-flow.e2e-spec.ts > companies > sweeps a company switched on before its whole book was read, then reads from its cursor again
+AssertionError: expected { …(8) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,8 @@
+  {
+-   "Centuary Processing Mills:ledger": 0,
++   "Centuary Processing Mills:ledger": 3,
++   "Centuary Processing Mills:ledger@2": 0,
+    "Centuary Processing Mills:receipt@2": 0,
+    "Centuary Processing Mills:sales@2": 0,
+    "Centuary Processing Mills:sales_order@4": 0,
+    "Centuary Processing Mills:stockcategory": 0,
+    "Centuary Processing Mills:stockgroup": 0,
+
+ ❯ test/order-flow.e2e-spec.ts:1759:36
+    1757|     // categories, Sales Orders, invoices and payments, under the keys…
+    1758|     // because this company was last read under an older list of item …
+    1759|     expect((await beat()).cursors).toEqual({
+       |                                    ^
+    1760|       [`${name}:ledger`]: 0,
+    1761|       [`${name}:stockgroup`]: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 16 passed (17)
+      Tests  2 failed | 221 passed | 1 skipped (224)
+   Start at  10:29:16
+   Duration  89.63s (transform 574ms, setup 0ms, import 5.95s, tests 82.58s, environment 1ms)
+
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /Users/srini/Desktop/cpm_application/apps/
+  │ api
+

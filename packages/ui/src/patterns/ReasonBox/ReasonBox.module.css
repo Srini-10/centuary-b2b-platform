@@ -1,0 +1,16 @@
+.box {
+  padding: 8px 12px;
+  border-radius: var(--cz-radius-input);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.rejected {
+  background: var(--cz-color-error-bg);
+  color: var(--cz-color-error);
+}
+
+.hold {
+  background: var(--cz-status-order-on-hold-bg);
+  color: var(--cz-status-order-on-hold-fg);
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.centuary.in/tally-connector-v2.json",
+  "apiUrl": "https://api.centuary.in",
+  "key": "cz_conn_your_bearer_token_here",
+  "companyId": "00000000-0000-0000-0000-000000000000",
+  "mode": "v2",
+  "tallyUrl": "http://127.0.0.1:9000",
+  "expectedCompany": "Centuary Processing Mills Pvt Ltd",
+  "mappingPath": "tally-mapping.json",
+  "batchSize": 20,
+  "pollIntervalMs": 5000,
+  "logDir": "logs",
+  "ledgers": {
+    "cgst": "cgst",
+    "sgst": "sgst|utgst",
+    "igst": "igst",
+    "discount": "discount",
+    "roundOff": "round"
+  },
+  "orderRef": "(?:\\b\\d+\\/\\d{2}-\\d{2}\\b|ORD-?\\d+)"
+}

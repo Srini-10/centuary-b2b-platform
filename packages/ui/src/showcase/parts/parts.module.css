@@ -1,0 +1,95 @@
+.spec {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--cz-color-bg-inset);
+  color: var(--cz-color-text-soft);
+  font-family: ui-monospace, monospace;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.specWrap {
+  white-space: normal;
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  width: 92px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--cz-font-family);
+  text-align: left;
+  cursor: pointer;
+}
+
+.big {
+  width: 120px;
+}
+
+.chip {
+  display: flex;
+  align-items: flex-end;
+  height: 48px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--cz-radius-input);
+  color: var(--cz-extra-on-dark-text);
+}
+
+.big .chip {
+  height: 64px;
+}
+
+.lightChip {
+  border-color: var(--cz-color-border);
+  color: var(--cz-color-text-faint);
+}
+
+.swatchName {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.hex {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: var(--cz-color-text-soft);
+}
+
+.section {
+  scroll-margin-top: 70px;
+}
+
+.heading {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.number {
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--cz-color-primary);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--cz-font-display);
+  font-size: var(--cz-type-h1-size);
+  font-weight: var(--cz-type-h1-weight);
+  color: var(--cz-color-text);
+}
+
+.sub {
+  max-width: 640px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-soft);
+}

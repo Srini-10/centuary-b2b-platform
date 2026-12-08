@@ -1,0 +1,168 @@
+=== ls -1 supabase/migrations ===
+20260927000000_app_api_role.sql
+20260927084427_init.sql
+20260927084428_app_api_grants.sql
+20260927202322_phase2_masters.sql
+20260927202323_audit_append_only.sql
+20260927202324_product_images_bucket.sql
+20260927220801_phase3_ordering.sql
+20260928064933_phase4_fulfilment_finance.sql
+20260928064934_settings_row.sql
+20260928114529_phase5_tally.sql
+20260928114530_tally_settings_row.sql
+20260928114531_invoice_pdfs_bucket.sql
+20260928172121_phase6_companies.sql
+20260928172122_phase6_company_backfill.sql
+20260928172303_phase6_company_constraints.sql
+20261001000000_expand_units_and_category_gst.sql
+20261001010000_add_igst_to_invoices_and_orders.sql
+20261005010000_product_multiple_images.sql
+20261006083954_illegal_devos.sql
+20261011150008_tally_fields_and_delivery_place.sql
+20261024130000_order_tally_narration.sql
+20261029090000_stock_category_masters.sql
+20261029110000_ledger_group_on_parties.sql
+20261029130000_tally_order_ref.sql
+20261030100000_company_history_sweep.sql
+20261031120000_order_number.sql
+20261031180000_product_tally_prices.sql
+20261105120000_order_date_and_party_snapshot.sql
+20261106221500_agent_companies_tally_ledger_group.sql
+20261117120000_party_delivery_place_transport.sql
+20261119120000_tally_missing_vouchers.sql
+20261120100000_devices_and_order_offline_fields.sql
+20261120110000_tally_outbox_offline_upgrade.sql
+20261120120000_master_cache_reconciliation_audit.sql
+20261120130000_claim_outbox_and_lease_functions.sql
+20261120140000_app_api_offline_policies.sql
+20261120150000_tally_outbox_pending_index_fix.sql
+20261120160000_restrict_realtime_orders_columns.sql
+20261120170000_claim_outbox_legacy_compatibility.sql
+20261120180000_companies_offline_sync_v2.sql
+20261120190000_drop_orders_from_realtime_publication.sql
+20261120200000_connectors_and_claim_outbox_flag_check.sql
+20261120210000_connector_rotation_and_last_seen.sql
+20261120220000_orders_number_company_unique.sql
+20261120230000_tally_outbox_pending_status_idx_compat.sql
+meta
+
+=== git log --oneline origin/main..HEAD ===
+a556676 fix(offline-sync): incident reproduction, compatibility migration and alignment plans
+6171595 test(orders): add regression test verifying order approval end-to-end under both offlineSyncV2 flag states
+6e64bc9 docs(offline-sync): update constraints checklist for completed Phase 3 connector deliverables
+e7c3ca9 feat(connector): add service packaging, lifecycle guards, install guide, and e2e crash recovery test
+2f95f98 feat(connector): add verify-tally pre-flight verification tool and reports
+a73d39e docs(offline-sync): expand client Tally verification checklist with detailed behavioral checks
+2c5b07f test(api): output one-line v2 XML for create, alter and cancel on real order
+1c3df1e feat(tally-connector): implement targeted conflict lookup, master pre-flight validation, and reconciliation with tests
+18afcac test(safety): add host and db name safety guard asserting local test database
+b93e719 fix(tests): add parity tests, GST rate validation tests, and split legacy connector tests into 3 steps
+f213e95 test(legacy-connector): ensure test loads .env for directClient DB connection
+8f24e0d docs(runbook): regenerate verification queries and restore operational sections
+a6d463c feat(connector): add outbox v2 poll loop, App Sales Order XML builders, and mapping config
+59e3a33 fix(orders): align uploadOffline pricing with placeDirect, reject missing gstRate, and test tax rounding
+b0f2033 docs: add offline sync constraints and checklist
+53fc25e changes
+7e57827 fix(migrations): idempotency guards for stock_category_masters and order_number
+
+=== git diff --stat origin/main...HEAD ===
+ apps/api/src/app.module.ts                         |    2 +
+ apps/api/src/common/auth/auth.guard.ts             |    6 +-
+ apps/api/src/common/auth/connector-auth.service.ts |   89 +-
+ apps/api/src/common/auth/decorators.ts             |   10 +
+ apps/api/src/common/auth/tokens.service.ts         |   31 +
+ apps/api/src/common/tally-outbox/tally-outbox.ts   |   58 +-
+ apps/api/src/database/schema/audit.ts              |   12 +-
+ apps/api/src/database/schema/companies.ts          |    1 +
+ apps/api/src/database/schema/devices.ts            |   42 +
+ apps/api/src/database/schema/index.ts              |    1 +
+ apps/api/src/database/schema/ordering.ts           |   16 +
+ apps/api/src/database/schema/tally.ts              |  105 +-
+ .../src/modules/companies/companies.controller.ts  |    8 +-
+ apps/api/src/modules/companies/companies.dto.ts    |    7 +
+ .../api/src/modules/companies/companies.service.ts |   48 +-
+ apps/api/src/modules/devices/devices.controller.ts |   26 +
+ apps/api/src/modules/devices/devices.dto.ts        |   15 +
+ apps/api/src/modules/devices/devices.module.ts     |   10 +
+ apps/api/src/modules/devices/devices.service.ts    |   77 +
+ apps/api/src/modules/orders/approve-order.test.ts  |  306 ++
+ .../src/modules/orders/order-review.controller.ts  |   43 +
+ apps/api/src/modules/orders/order-review.dto.ts    |   20 +
+ .../api/src/modules/orders/order-review.service.ts |  305 ++
+ apps/api/src/modules/orders/orders.controller.ts   |    9 +
+ apps/api/src/modules/orders/orders.dto.ts          |   10 +
+ apps/api/src/modules/orders/orders.module.ts       |   10 +-
+ apps/api/src/modules/orders/orders.service.ts      |  290 +-
+ apps/api/src/modules/tally/connector.controller.ts |   51 +-
+ .../src/modules/tally/tally-brake-confirm.test.ts  |   16 +-
+ .../api/src/modules/tally/tally-masters.service.ts |   38 +
+ apps/api/src/modules/tally/tally-push.service.ts   |  382 ++-
+ apps/api/src/modules/tally/tally.controller.ts     |   35 +
+ apps/api/src/modules/tally/tally.dto.ts            |   64 +
+ apps/api/src/modules/tally/tally.service.ts        |  194 +-
+ apps/api/test/assert-safe-db.ts                    |   24 +
+ apps/api/test/order-flow.e2e-spec.ts               |    8 +-
+ apps/api/test/phase1b-real-services.e2e-spec.ts    | 2416 +++++++++++++++
+ apps/api/test/present-real-postgres.e2e-spec.ts    |   27 +-
+ apps/api/test/real-legacy-connector.e2e-spec.ts    |  328 ++
+ apps/api/vitest.config.ts                          |    2 +
+ apps/tally-connector/config/connector.sample.json  |   21 +
+ apps/tally-connector/config/tally-mapping.json     |   31 +
+ .../config/tally-mapping.sample.json               |   31 +
+ apps/tally-connector/config/tally-mapping.ts       |  106 +
+ .../deliverable/centuary-tally-connector.cjs       | 3194 ++++++++++++++++++++
+ .../deliverable/centuary-tally-connector.cmd       |    5 +
+ .../deliverable/connector.sample.json              |   21 +
+ .../deliverable/install-service.cmd                |   46 +
+ apps/tally-connector/deliverable/start-service.cmd |   25 +
+ apps/tally-connector/deliverable/stop-service.cmd  |   25 +
+ .../tally-connector/deliverable/tally-mapping.json |   31 +
+ .../deliverable/tally-mapping.sample.json          |   31 +
+ .../deliverable/uninstall-service.cmd              |   29 +
+ apps/tally-connector/deliverable/verify.cmd        |   35 +
+ apps/tally-connector/scripts/install-service.cmd   |   46 +
+ apps/tally-connector/scripts/start-service.cmd     |   25 +
+ apps/tally-connector/scripts/stop-service.cmd      |   25 +
+ apps/tally-connector/scripts/uninstall-service.cmd |   29 +
+ apps/tally-connector/scripts/verify.cmd            |   35 +
+ apps/tally-connector/src/api-client.ts             |   83 +-
+ apps/tally-connector/src/config.ts                 |   29 +-
+ .../tally-connector/src/e2e-crash-recovery.test.ts |  338 +++
+ apps/tally-connector/src/lifecycle.ts              |   56 +
+ apps/tally-connector/src/lock.ts                   |   61 +
+ apps/tally-connector/src/logger.ts                 |   79 +
+ apps/tally-connector/src/main.ts                   |  123 +-
+ apps/tally-connector/src/mock-tally.ts             |  277 ++
+ apps/tally-connector/src/readiness.test.ts         |   99 +
+ apps/tally-connector/src/sync-v2.test.ts           |  877 ++++++
+ apps/tally-connector/src/sync-v2.ts                |  508 ++++
+ apps/tally-connector/src/tally-client.ts           |  119 +
+ apps/tally-connector/src/v2-xml.ts                 |  210 ++
+ apps/tally-connector/src/verify-tally.test.ts      |  121 +
+ apps/tally-connector/src/verify-tally.ts           |  459 +++
+ docs/offline-sync/CONSTRAINTS.md                   |   69 +
+ docs/offline-sync/DATABASE_ALIGNMENT_PLANS.md      |  143 +
+ docs/offline-sync/INSTALL_GUIDE.md                 |  140 +
+ docs/offline-sync/PROMOTION_RUNBOOK.md             |  252 ++
+ docs/offline-sync/VERIFY_ON_CLIENT_TALLY.md        |  142 +
+ .../evidence/01-incident-reproduction.txt          |   66 +
+ scripts/setup-incident-db.cjs                      |   62 +
+ scripts/validate-rollback.cjs                      |  129 +
+ supabase/down_migrations/20261120_phase1_down.sql  |  121 +
+ .../20261029090000_stock_category_masters.sql      |   13 +-
+ .../migrations/20261031120000_order_number.sql     |    5 +-
+ ...1120100000_devices_and_order_offline_fields.sql |  145 +
+ ...20261120110000_tally_outbox_offline_upgrade.sql |  124 +
+ ...120120000_master_cache_reconciliation_audit.sql |  125 +
+ ...1120130000_claim_outbox_and_lease_functions.sql |   97 +
+ .../20261120140000_app_api_offline_policies.sql    |   19 +
+ ...261120150000_tally_outbox_pending_index_fix.sql |    6 +
+ ...1120160000_restrict_realtime_orders_columns.sql |   23 +
+ ...120170000_claim_outbox_legacy_compatibility.sql |   77 +
+ .../20261120180000_companies_offline_sync_v2.sql   |    4 +
+ ...90000_drop_orders_from_realtime_publication.sql |   14 +
+ ...0000_connectors_and_claim_outbox_flag_check.sql |  110 +
+ ...1120210000_connector_rotation_and_last_seen.sql |    6 +
+ ...20261120220000_orders_number_company_unique.sql |    4 +
+ ...0000_tally_outbox_pending_status_idx_compat.sql |   15 +
+ 99 files changed, 14178 insertions(+), 105 deletions(-)

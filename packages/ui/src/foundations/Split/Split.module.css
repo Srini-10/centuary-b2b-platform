@@ -1,0 +1,15 @@
+.split {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: var(--gap);
+}
+
+.start {
+  align-items: start;
+}
+
+@media (width < 1024px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}

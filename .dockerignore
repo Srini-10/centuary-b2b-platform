@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/.env
+**/.env.*
+.git
+apps/mobile
+packages/cz_ui
+design
+docs
+supabase

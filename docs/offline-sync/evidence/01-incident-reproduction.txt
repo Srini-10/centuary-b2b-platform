@@ -1,0 +1,66 @@
+
+ RUN  v4.1.11 /private/tmp/cpm-origin-main/apps/api
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 1: place order succeeds on main
+[EVIDENCE][PHASE 1] Flow 1 (place order): SUCCESS, id = 9b3e42c6-535f-4b5f-bcc3-f3d714e930b4
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 2: approve order FAILS with 500 (ON CONFLICT error caught by ProblemFilter)
+[EVIDENCE][PHASE 1] Flow 2 (approve order): statusCode = 500 body = {"type":"about:blank","title":"Internal Server Error","status":500,"code":"internal_error","detail":"Something went wrong.","instance":"/v1/orders/9b3e42c6-535f-4b5f-bcc3-f3d714e930b4/approve","requestId":"req-8"}
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 6: delete order FAILS due to trg_prevent_order_delete
+[EVIDENCE][PHASE 1] Flow 6 (delete order): BLOCKED by trigger: Hard delete is forbidden on app.orders. Transition the status to Cancelled instead.
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 7: read order detail Tally status succeeds
+[EVIDENCE][PHASE 1] Flow 7 (order detail tally status): null
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 8: read company outbox counts succeeds
+[EVIDENCE][PHASE 1] Flow 8 (company outbox counts): undefined
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 9: read Tally dashboard status succeeds
+[EVIDENCE][PHASE 1] Flow 9 (tally dashboard): status = 200, syncUser = sync_bot
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 10: legacy connector pick/ack succeeds when no un-enqueued orders exist
+[EVIDENCE][PHASE 1] Flow 10 (legacy pick): statusCode = 200 items = 0
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added
+Adding hand-made index tally_outbox_pending_status_idx...
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 2 (retest): approve order SUCCEEDS with hand-made index
+[EVIDENCE][PHASE 2] Flow 2 (approve order with index): statusCode = 200
+[EVIDENCE][PHASE 2] Order successfully approved! ref = 793829/26-27
+
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 1: place order succeeds on main 40ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 2: approve order FAILS with 500 (ON CONFLICT error caught by ProblemFilter) 13ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 6: delete order FAILS due to trg_prevent_order_delete 1ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 7: read order detail Tally status succeeds 11ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 8: read company outbox counts succeeds 4ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 9: read Tally dashboard status succeeds 5ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 1: WITHOUT hand-made index (state of staging when incident occurred) > Flow 10: legacy connector pick/ack succeeds when no un-enqueued orders exist 6ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 2 (retest): approve order SUCCEEDS with hand-made index 19ms
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 10 (retest): legacy connector picks the approved order outbox event
+[EVIDENCE][PHASE 2] Flow 10 (legacy pick): picked items count = 3
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 10 (retest): legacy connector picks the approved order outbox event
+[EVIDENCE][PHASE 2] Flow 10 (legacy ack): SUCCESS, item done
+
+stdout | test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 7 (retest): read order detail after push shows queued or in_tally
+[EVIDENCE][PHASE 2] Flow 7 (order detail tally status after pick/ack): {
+  state: 'queued',
+  voucherNo: '',
+  orderNo: '793829/26-27',
+  transporterName: 'Self',
+  deliveryPlace: 'Salem',
+  lineAgentName: 'Ramesh Kumar',
+  narration: 'Delivery: Ready Delivery | Transport: Self | Customer remarks: Incident repro order',
+  sentAt: null,
+  message: ''
+}
+
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 10 (retest): legacy connector picks the approved order outbox event 19ms
+ ✓ test/incident-repro.e2e-spec.ts > Incident Reproduction: origin/main code against branch schema > PHASE 2: WITH hand-made index added > Flow 7 (retest): read order detail after push shows queued or in_tally 2ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  22:15:43
+   Duration  1.40s (transform 389ms, setup 0ms, import 1.04s, tests 282ms, environment 0ms)
+

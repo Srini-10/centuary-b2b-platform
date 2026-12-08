@@ -1,0 +1,42 @@
+.row {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--cz-color-kpi-icon-bg);
+  color: var(--cz-color-kpi-icon-fg);
+  flex-shrink: 0;
+}
+
+:global([data-theme='modern']) .tile {
+  border-radius: 13px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: var(--cz-weight-bold);
+}
+
+.description {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--cz-color-text-soft);
+}
+
+.actions {
+  display: flex;
+}

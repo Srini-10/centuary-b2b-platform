@@ -1,0 +1,65 @@
+.banner {
+  position: relative;
+  flex-shrink: 0;
+  padding: 16px 18px;
+  overflow: hidden;
+  border-radius: var(--cz-radius-card);
+  background: linear-gradient(105deg, var(--cz-color-primary), var(--cz-brand-900));
+  box-shadow: var(--cz-shadow-card-hover);
+  color: var(--cz-extra-white);
+}
+
+.bubble {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 110px;
+  height: 110px;
+  border-radius: 999px;
+  background: var(--cz-extra-on-dark-bubble);
+}
+
+.eyebrow {
+  position: relative;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.title {
+  position: relative;
+  margin-top: 3px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.body {
+  position: relative;
+  margin-top: 3px;
+  font-size: 11.5px;
+  opacity: 0.9;
+}
+
+.compact {
+  padding: 13px 15px;
+  box-shadow: none;
+}
+
+.compact .bubble {
+  top: -14px;
+  right: -14px;
+  width: 80px;
+  height: 80px;
+}
+
+.compact .eyebrow {
+  font-size: 10px;
+  opacity: 1;
+}
+
+.compact .title {
+  margin-top: 2px;
+  font-size: 14.5px;
+}

@@ -1,0 +1,113 @@
+2026-11-23T05:33:28.326Z [WARN] [TOKEN EXPIRY WARNING] Connector token expires in 2 day(s) on 2026-11-25T05:33:28.000Z. Please generate and rotate a new token in CPM Admin to avoid sync disruption.
+[TallyMapping] No custom mapping configured, using built-in defaults
+▶ TASK 1: Secret-Logging Audit (apps/tally-connector)
+  ✔ 1. Token-expiry warning does not leak token string (1.76275ms)
+  ✔ 2. Normal sync cycle does not leak token string (10.8275ms)
+[MUTATION LEAK] token: eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJraW5kIjoiY29ubmVjdG9yIiwiY29ubmVjdG9ySWQiOiJhdWRpdC1jb25uLTEiLCJjb21wYW55SWQiOiJhdWRpdC1jb21wLTEiLCJzZWNyZXRDbGFpbSI6IkNaLVRFU1QtU0VDUkVULTlmM2ExYyIsImV4cCI6MTc5NTU4NDgwOH0.CZ-TEST-SECRET-9f3a1c
+2026-11-23T05:33:28.340Z [ERROR] Claim caught expected 401:
+  Error: Authentication failed (401 Unauthorized): The connector token is invalid or expired. Please request a new connector token from CPM Admin. (The connector key is invalid or has expired.)
+Error: Authentication failed (401 Unauthorized): The connector token is invalid or expired. Please request a new connector token from CPM Admin. (The connector key is invalid or has expired.)
+    at ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:422:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:171:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ✖ 3. 401 Unauthorized response does not leak token string (2.058916ms)
+2026-11-23T05:33:28.341Z [ERROR] Claim caught expected 500:
+  Error: Internal server error
+Error: Internal server error
+    at ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:427:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:192:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ✖ 4. 500 Server Error response does not leak token string (1.57525ms)
+2026-11-23T05:33:28.343Z [ERROR] Claim caught expected network failure:
+  Error: the connection was refused
+Error: the connection was refused
+    at file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:416:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:410:22)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:213:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+2026-11-23T05:33:28.344Z [ERROR] Startup validation failed:
+  Error: [Startup Error] "companyId" is required in connector configuration for v2 sync.
+Error: [Startup Error] "companyId" is required in connector configuration for v2 sync.
+    at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:243:17)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1397:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+[ApiClient] Pending results file at /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-secret-audit-65a1sL/corrupt-pending.json is invalid/truncated (Expected ',' or '}' after property value in JSON at position 69 (line 1 column 70)). Renaming to .corrupt and starting clean.
+  ✖ 5. Network failure / connection refused does not leak token string (1.687458ms)
+  ✔ 6. Startup with bad/custom config containing secret does not leak token string (0.607667ms)
+  ✔ 7. Corrupt pending-results file recovery does not leak token string (0.355125ms)
+✖ TASK 1: Secret-Logging Audit (apps/tally-connector) (24.498209ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.53325
+
+✖ failing tests:
+
+test at apps/tally-connector/src/secret-logging-audit.test.ts:163:3
+✖ 3. 401 Unauthorized response does not leak token string (2.058916ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in 401 Response] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:180:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/tally-connector/src/secret-logging-audit.test.ts:184:3
+✖ 4. 500 Server Error response does not leak token string (1.57525ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in 500 Response] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:201:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at apps/tally-connector/src/secret-logging-audit.test.ts:205:3
+✖ 5. Network failure / connection refused does not leak token string (1.687458ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in Network Failure] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:221:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

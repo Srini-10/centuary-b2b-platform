@@ -1,0 +1,165 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--cz-radius-button);
+  font-family: var(--cz-font-family);
+  font-weight: var(--cz-weight-semi);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.button:focus {
+  box-shadow: 0 0 0 3px var(--cz-color-primary-tint);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.full {
+  width: 100%;
+}
+
+.sm {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.md {
+  height: var(--cz-space-control-h);
+  padding: 0 var(--cz-space-control-pad-x);
+  font-size: 13px;
+}
+
+.lg {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 14.5px;
+}
+
+.sm.iconOnly {
+  padding: 0 7px;
+}
+
+.md.iconOnly {
+  padding: 0 calc((var(--cz-space-control-h) - 16px) / 2);
+}
+
+.lg.iconOnly {
+  padding: 0 14px;
+}
+
+@media (width < 1024px) {
+  .sm {
+    height: 38px;
+    padding: 0 12px;
+  }
+
+  .md {
+    height: max(var(--cz-space-control-h), 44px);
+    padding: 0 calc(var(--cz-space-control-pad-x) + 2px);
+  }
+
+  .lg {
+    padding: 0 24px;
+  }
+
+  .sm.iconOnly {
+    padding: 0 12px;
+  }
+
+  .md.iconOnly,
+  .lg.iconOnly {
+    padding: 0 14px;
+  }
+}
+
+.primary {
+  background: var(--cz-color-primary);
+  color: var(--cz-color-on-primary);
+}
+
+.primary:hover {
+  background: var(--cz-color-primary-hover);
+}
+
+:global([data-theme='modern']) .primary:active {
+  background: var(--cz-color-primary-down);
+}
+
+.secondary {
+  background: var(--cz-color-primary-soft);
+  color: var(--cz-brand-700);
+  border-color: var(--cz-color-primary-soft-border);
+}
+
+.secondary:hover {
+  background: var(--cz-color-primary-tint);
+}
+
+:global([data-theme='modern']) .secondary {
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-color-primary);
+  border-color: var(--cz-color-primary);
+}
+
+:global([data-theme='modern']) .secondary:hover {
+  background: var(--cz-color-primary-soft);
+}
+
+.outline {
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-color-text);
+  border-color: var(--cz-color-border-strong);
+}
+
+.outline:hover {
+  background: var(--cz-color-bg-subtle);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--cz-color-text-mid);
+}
+
+.ghost:hover {
+  background: var(--cz-color-bg-inset);
+}
+
+.destructive {
+  background: var(--cz-color-error);
+  color: var(--cz-extra-white);
+}
+
+.destructive:hover {
+  background: var(--cz-extra-destructive-hover);
+}
+
+.dangerGhost {
+  background: transparent;
+  color: var(--cz-color-error);
+}
+
+.dangerGhost:hover {
+  background: var(--cz-color-error-bg);
+}
+
+.spin {
+  display: inline-flex;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

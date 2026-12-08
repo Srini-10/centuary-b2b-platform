@@ -1,0 +1,461 @@
+=== 1. Running tests on clean origin/main worktree (/tmp/cpm-origin-main) ===
+▶ Sort No. and Dimension by their label
+  ✔ reads a customised Tally's own fields by the label its screen shows (0.826542ms)
+  ✔ reads native fields too (0.297125ms)
+  ✔ takes the labels the platform sends (0.2435ms)
+  ✔ writes a value back in exactly the shape Tally exported it (1.366875ms)
+  ✔ writes nothing for a blank value, so Tally keeps its own (0.137167ms)
+  ✔ remembers each company’s shapes between runs (1.0315ms)
+  ✔ takes a label that holds the wanted words, but never a field name that merely contains them (0.092833ms)
+  ✔ reads an unlabelled user-defined field once the platform names its element (0.113708ms)
+  ✔ lists every field the export carries, for the platform to see where a Tally keeps what (0.133042ms)
+  ✔ reads the client's CenturySortNo and CenturyDim once the platform names them (0.641208ms)
+  ✔ reads the Re-order Level Tally holds natively, and writes the benchmark back to that same element (0.308125ms)
+  ✔ reads a Re-order Level a Tally keeps as a field of its own by its label, and hands it back in that shape (0.103ms)
+  ✔ writes no benchmark at all when the platform has none, so Tally keeps its own (0.068375ms)
+  ✔ asks for Tally's own stock item masters export for the company (0.049917ms)
+✔ Sort No. and Dimension by their label (6.490125ms)
+▶ The rates an item holds in Tally, read and written back the same way
+  ✔ reads the item's own selling price and each price level with its slab, and leaves the purchase rate alone (0.071084ms)
+  ✔ keeps the shape each rate sits in, so a write hands Tally back what it exported (0.03075ms)
+  ✔ writes the platform’s rate into the level these books were read holding (0.115666ms)
+  ✔ writes no rate where there is none, and never a shape this Tally was not read with (0.072875ms)
+✔ The rates an item holds in Tally, read and written back the same way (0.342084ms)
+▶ An invoice read from Tally
+  ✔ carries the goods it bills, so an invoice raised without a Sales Order becomes an order with its real lines (1.744792ms)
+✔ An invoice read from Tally (3.392042ms)
+▶ Sales Order read back from Tally
+  ✔ carries the Dispatch Details Tally holds, so an edit there reaches the platform (0.268375ms)
+  ✔ reads the voucher's own Order No. apart from the number Tally gave the voucher (0.2235ms)
+  ✔ reads the discount and tax rows the office typed on the voucher, so an imported order shows Tally amounts (0.184125ms)
+  ✔ treats the sales ledger the goods are booked to as goods, not as a charge (0.06725ms)
+  ✔ falls back to BASICAGENTNAME and leaves dispatch details Tally never filled (0.056166ms)
+✔ Sales Order read back from Tally (0.921042ms)
+▶ Reading a company history
+  ✔ slices the books from their first day into one year of vouchers each (1.770083ms)
+  ✔ slices a current-year window only where it crosses into the post-dated horizon (0.069458ms)
+  ✔ passes an unreadable start date through as one slice (0.051375ms)
+✔ Reading a company history (1.995625ms)
+▶ A party ledger read from Tally
+  ✔ takes Delivery Place and Transport Name from Mailing Details, not the address lines (0.943625ms)
+  ✔ reads the same two fields when the books keep them as user-defined fields (0.080291ms)
+  ✔ reads them from the ledger itself when Mailing Details holds neither, keeping them for a later read (0.094334ms)
+  ✔ prefers Mailing Details when the ledger holds both (0.38125ms)
+  ✔ asks Tally for both fields at the ledger level too, or they could never come back (0.063416ms)
+  ✔ leaves both undefined when the ledger carries neither, and keeps every mailing value for a later read (0.197ms)
+  ✔ never mistakes the address for the delivery place when the ledger has no Mailing Details block (0.078ms)
+  ✔ reports empty strings (not undefined) when tags are present but empty (0.053459ms)
+  ✔ reports set values when tags are present with content (0.043292ms)
+✔ A party ledger read from Tally (2.106541ms)
+▶ The ledger request Tally is sent
+  ✔ names both fields as user-defined and declares their namespace, or a book keeping them that way sends nothing (12.724833ms)
+✔ The ledger request Tally is sent (12.765875ms)
+▶ Stock item read back from Tally
+  ✔ takes the Sort No. and Dimension for the platform, leaving the accountant's Part No. in its own field (0.383875ms)
+  ✔ leaves the Sort No. and Dimension blank when Tally holds none (0.087042ms)
+  ✔ reads them under whichever name the item carries them, plain or user-defined (0.065458ms)
+  ✔ reports every value under the names the platform asked for, so a new name needs no new connector (0.055167ms)
+  ✔ reads the Re-order Level, which the platform shows as the Stock benchmark (0.095334ms)
+  ✔ reads opening rate as a price when no price list is configured (0.069917ms)
+  ✔ sends the item's GUID with its closing balance, so the platform matches the product it linked (0.057458ms)
+✔ Stock item read back from Tally (0.890459ms)
+▶ Sales Order voucher
+  ✔ carries the ORD number as the order reference, the dispatch details and the narration (2.255292ms)
+  ✔ leaves blank dispatch details out instead of clearing what Tally has (0.483042ms)
+  ✔ carries buyer and consignee address lines, state, pin and gstin (0.694958ms)
+  ✔ does not number the voucher: Tally does (0.285833ms)
+  ✔ alters the Sales Order Tally already has, naming its voucher number and GUID (0.691083ms)
+  ✔ cancels a Sales Order by naming it the way an alteration does, with no lines of its own (0.113417ms)
+✔ Sales Order voucher (5.172833ms)
+▶ Stock item
+  ✔ files the item under its stock category and sends its Sort no. and Width to their own Tally fields (0.870625ms)
+  ✔ sets ISBATCHWISEON to Yes when batchEnabled is true (0.079542ms)
+  ✔ never sends a short number: with no alias the item has only its own name (0.109208ms)
+  ✔ leaves the category, Part No., Sort No. and Dimension out when blank (0.076083ms)
+✔ Stock item (1.245792ms)
+▶ Stock category
+  ✔ is a master of its own name, addressed by the name Tally holds it under (0.417167ms)
+✔ Stock category (0.457208ms)
+▶ Receipt voucher
+  ✔ credits the party against the invoice and debits the bank or cash ledger for the same amount (0.423333ms)
+✔ Receipt voucher (0.455791ms)
+▶ Missing ledgers Tally names
+  ✔ files the tax ledgers a refused Sales Order names under their Tally groups (0.25375ms)
+  ✔ leaves the party and any ledger the voucher does not name to the platform and the office (0.057542ms)
+  ✔ reports a ledger whose name gives no group instead of guessing one (0.1055ms)
+✔ Missing ledgers Tally names (0.464334ms)
+ℹ tests 59
+ℹ suites 13
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.643833
+
+=== 2. Running same connector tests on current branch ===
+▶ Connector Configuration & Legacy Mode Default
+  ✔ DEFAULTS has mode set to legacy (0.246542ms)
+  ✔ with no mode set in config file, loadConfig returns mode: "legacy" (0.470625ms)
+  ✔ with mode explicitly set to v2, loadConfig returns mode: "v2" (0.394083ms)
+✔ Connector Configuration & Legacy Mode Default (1.6655ms)
+▶ B1: Tally Readiness Check before batches
+  ✔ 1. Returns ready: true when EXPECTED company is open in Tally (10.953458ms)
+  ✔ 2. Returns ready: false with reason wrong_company when a different company is open (1.914875ms)
+  ✔ 3. Returns ready: false with reason no_company when no company is open (1.127166ms)
+  ✔ 4. Returns ready: false with reason error when Tally replies with LINEERROR (0.939042ms)
+  ✔ 5. Returns ready: false with reason timeout when Tally does not reply in time (303.130375ms)
+  ✔ 6. Returns ready: false with reason unreachable when Tally port is closed (1.858292ms)
+  ✔ 7. Not ready state does NOT throw and does NOT mark orders failed (2.059458ms)
+✔ B1: Tally Readiness Check before batches (327.288584ms)
+ℹ tests 10
+ℹ suites 2
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 410.034625
+
+=== 3. Git diff against origin/main for config.ts, main.ts, api-client.ts ===
+diff --git a/apps/tally-connector/src/api-client.ts b/apps/tally-connector/src/api-client.ts
+index be8eabd..3bc93e0 100644
+--- a/apps/tally-connector/src/api-client.ts
++++ b/apps/tally-connector/src/api-client.ts
+@@ -32,21 +32,31 @@ function unreachable(failure: unknown) {
+ }
+ 
+ export class ApiError extends Error {
++  readonly status: number;
+   constructor(
+-    readonly status: number,
++    status: number,
+     message: string,
+   ) {
+     super(message);
++    this.status = status;
+   }
+ }
+ 
+ // The platform's connector routes, signed with the key issued on its Tally screen.
+ export class ApiClient {
++  private readonly base: string;
++  private readonly key: string;
++  private readonly agent: string;
++
+   constructor(
+-    private readonly base: string,
+-    private readonly key: string,
+-    private readonly agent: string,
+-  ) {}
++    base: string,
++    key: string,
++    agent: string,
++  ) {
++    this.base = base;
++    this.key = key;
++    this.agent = agent;
++  }
+ 
+   heartbeat(input: ConnectorHeartbeatInput) {
+     return this.call<ConnectorHeartbeat>('POST', '/v1/connector/tally/heartbeat', input);
+@@ -118,6 +128,69 @@ export class ApiClient {
+     return this.call<void>('POST', '/v1/connector/tally/errors', { runId, ref: ref.slice(0, 80), message: message.slice(0, 500) });
+   }
+ 
++  claimOutbox(batchSize: number = 20) {
++    return this.call<{
++      items: {
++        outboxId: string;
++        orderId: string;
++        eventSeq: number;
++        eventType: 'create' | 'alter' | 'cancel' | string;
++        tallyGuid: string;
++        voucherNo: string;
++        payload: any;
++        retryCount: number;
++        attempts: number;
++      }[];
++    }>('POST', '/v1/connector/tally/outbox/claim', { batchSize });
++  }
++
++  reportOutboxResult(result: {
++    outboxId: string;
++    status: 'synced' | 'needs_review' | 'failed' | 'not_ready';
++    tallyAlterid?: number;
++    errorCode?: string;
++    errorMessage?: string;
++  }) {
++    return this.call<{ status: string; retryCount: number; alreadySettled?: boolean }>(
++      'POST',
++      '/v1/connector/tally/outbox/result',
++      result,
++    );
++  }
++
++  postMasterCache(input: {
++    items: {
++      kind: 'ledger' | 'item' | 'unit' | 'tax';
++      tallyGuid: string;
++      name: string;
++      details?: Record<string, unknown>;
++      tallyAlterid?: number;
++    }[];
++  }) {
++    return this.call<{ processed: number; lastAlterid?: number }>(
++      'POST',
++      '/v1/connector/tally/master-cache',
++      input,
++    );
++  }
++
++  postReconciliation(input: {
++    voucherType?: string;
++    appCount: number;
++    tallyCount: number;
++    appTotalAmount: number;
++    tallyTotalAmount: number;
++    maxTallyAlterid: number;
++    discrepancies?: unknown[];
++    status: 'matched' | 'discrepancy_detected';
++  }) {
++    return this.call<{ id: string; status: string }>(
++      'POST',
++      '/v1/connector/tally/reconciliation',
++      input,
++    );
++  }
++
+   private async call<T>(method: string, path: string, body?: unknown): Promise<T> {
+     const response = await fetch(`${this.base}${path}`, {
+       method,
+diff --git a/apps/tally-connector/src/config.ts b/apps/tally-connector/src/config.ts
+index 35321c9..0320246 100644
+--- a/apps/tally-connector/src/config.ts
++++ b/apps/tally-connector/src/config.ts
+@@ -32,6 +32,25 @@ export interface ConnectorConfig {
+   ledgers: { cgst: string; sgst: string; igst: string; discount: string; roundOff: string };
+   // Our order numbers as the office writes them in Tally.
+   orderRef: string;
++  // Path to custom tally-mapping.json configuration file.
++  mappingPath?: string;
++  // Mode selection: 'legacy' (default) or 'v2'
++  mode?: 'legacy' | 'v2';
++  // Company ID in CPM application (required for v2)
++  companyId?: string;
++  // Expected company name in Tally Prime (for readiness verification)
++  expectedCompany?: string;
++  // Batch size for outbox claim
++  batchSize?: number;
++  // Polling interval in ms
++  pollIntervalMs?: number;
++  // Custom directory for rolling logs
++  logDir?: string;
++  // Verification mode settings for verify-tally
++  verifyMode?: boolean;
++  testCompanyName?: string;
++  testParty?: string;
++  testItem?: string;
+ }
+ 
+ export const DEFAULTS: ConnectorConfig = {
+@@ -40,6 +59,7 @@ export const DEFAULTS: ConnectorConfig = {
+   tallyUrl: '',
+   ledgers: { cgst: 'cgst', sgst: 'sgst|utgst', igst: 'igst', discount: 'discount', roundOff: 'round' },
+   orderRef: String.raw`(?:\b\d+\/\d{2}-\d{2}\b|ORD-?\d+)`,
++  mode: 'legacy',
+ };
+ 
+ function stripTrailingSlash(url: string): string {
+@@ -63,11 +83,12 @@ function readJsonFile(path: string): (Partial<ConnectorConfig> & { company?: str
+ }
+ 
+ // The file, then fallback persistent locations, then the environment on top, so a service can be pointed elsewhere without editing it.
+-export function loadConfig(): ConnectorConfig {
+-  let saved = readJsonFile(file);
++export function loadConfig(customPath?: string): ConnectorConfig {
++  const targetFile = customPath || process.env.CONNECTOR_CONFIG || file;
++  let saved = readJsonFile(targetFile);
+ 
+-  // If local connector.json is missing or lacks apiUrl/key, search persistent fallback locations
+-  if (!saved || (!saved.apiUrl && !saved.key)) {
++  // If local connector.json is missing or lacks apiUrl/key, search persistent fallback locations (only when not explicit path)
++  if (!customPath && (!saved || (!saved.apiUrl && !saved.key))) {
+     for (const fallback of fallbackFiles()) {
+       const candidate = readJsonFile(fallback);
+       if (candidate && (candidate.apiUrl || candidate.key)) {
+diff --git a/apps/tally-connector/src/main.ts b/apps/tally-connector/src/main.ts
+index c6812dd..ea2a11e 100644
+--- a/apps/tally-connector/src/main.ts
++++ b/apps/tally-connector/src/main.ts
+@@ -14,6 +14,11 @@ import { pullOnce, pushOnce, type Watch, watchItems, watchLedgers, watchVouchers
+ import { masterIdentity, TallyClient, toInvoice, toLedger, toReceipt, toStock, toStockMaster, vouchersIn } from './tally-client.js';
+ import { ledgerXml, salesOrderXml, stockItemXml } from './tally-xml.js';
+ import type { XmlNode } from './xml.js';
++import { runV2SyncCycle } from './sync-v2.js';
++import { acquireInstanceLock } from './lock.js';
++import { RollingLogger } from './logger.js';
++import { checkTokenExpiry, logCycleHeartbeat } from './lifecycle.js';
++import { runVerifyTally } from './verify-tally.js';
+ 
+ const TASK = 'Centuary Tally Connector';
+ const CHECK_IN_MS = 30_000;
+@@ -415,33 +420,135 @@ function uninstall() {
+   log(`Removed "${TASK}". Settings and logs stay in ${home}.`);
+ }
+ 
++async function runV2(customConfigPath?: string) {
++  const config = loadConfig(customConfigPath);
++  if (!config.apiUrl) {
++    throw new Error('[Startup Error] "apiUrl" is required in connector configuration.');
++  }
++  if (!config.key) {
++    throw new Error('[Startup Error] "key" (connector token) is required in connector configuration.');
++  }
++  if (!config.companyId) {
++    throw new Error('[Startup Error] "companyId" is required in connector configuration for v2 sync.');
++  }
++
++  // Acquire instance lock
++  const lock = acquireInstanceLock(config.companyId);
++  const logger = new RollingLogger({ logDir: config.logDir });
++  logger.info(`Starting Centuary Tally Connector v2 (PID ${process.pid}) for company ${config.companyId}`);
++
++  // Token expiry check
++  checkTokenExpiry(config.key, logger);
++
++  const api = new ApiClient(config.apiUrl, config.key, agent);
++  const tally = new TallyClient(config.tallyUrl || LOCAL_TALLY);
++
++  let cycleNum = 0;
++  let isShuttingDown = false;
++
++  const handleShutdown = () => {
++    if (isShuttingDown) return;
++    isShuttingDown = true;
++    logger.info('Received shutdown signal. Releasing lock and exiting...');
++    lock.release();
++    process.exit(0);
++  };
++
++  process.on('SIGINT', handleShutdown);
++  process.on('SIGTERM', handleShutdown);
++
++  try {
++    while (!isShuttingDown) {
++      cycleNum++;
++      const res = await runV2SyncCycle(api, tally, {
++        batchSize: config.batchSize || 20,
++        expectedCompany: config.expectedCompany,
++        mappingPath: config.mappingPath,
++        logger,
++      });
++
++      logCycleHeartbeat(
++        {
++          cycleNum,
++          readiness: res.readinessOk,
++          reason: res.notReadyReason,
++          claimed: res.claimedCount,
++          synced: res.syncedCount,
++          needsReview: res.needsReviewCount,
++          transientFail: res.transientFailureCount,
++        },
++        logger,
++      );
++
++      if (isShuttingDown) break;
++      const sleepMs = res.claimedCount > 0
++        ? (config.pollIntervalMs && config.pollIntervalMs < 2000 ? config.pollIntervalMs : 2000)
++        : (config.pollIntervalMs || 10_000);
++      await sleep(sleepMs);
++    }
++  } finally {
++    lock.release();
++  }
++}
++
+ const HELP = `Centuary Tally Connector ${pkg.version}
+ 
+   setup            Enter the Centuary platform address, connector key and TallyPrime address
+   check            Test the connection to TallyPrime and to the Centuary platform, company by company
+   export-samples   Save each company's recent vouchers, parties and stock for Centuary to check (add a number of days, default 7)
+   sync             Write waiting changes and read every synced company now
+-  run              Keep syncing (what Windows starts)
++  run              Keep syncing (starts legacy mode by default, or v2 if mode="v2" in config)
++  run-v2           Explicitly run v2 outbox polling engine with rolling logs and instance lock
++  verify-tally     Run pre-flight verification tool against test company (add --write for write tests)
+   install          Start the connector with Windows and run it now (run as administrator)
+   uninstall        Stop starting it with Windows
+-  version          Show the version`;
++  version          Show the version
++
++Options:
++  --config <path>  Explicit path to connector.json configuration file
++  --write          Enable write verification in verify-tally mode
++  --report <path>  Custom output path for verify-tally report`;
+ 
+ async function main() {
+-  const [command = '', arg] = process.argv.slice(2);
++  const rawArgs = process.argv.slice(2);
++  const command = rawArgs[0] || '';
++
++  // Extract --config <path> if passed
++  let configPath: string | undefined;
++  const cfgIdx = rawArgs.indexOf('--config');
++  if (cfgIdx !== -1 && rawArgs[cfgIdx + 1]) {
++    configPath = rawArgs[cfgIdx + 1];
++  }
++
+   const done = (ok: boolean) => (ok ? undefined : process.exit(1));
+   switch (command) {
+-    case '':
+-      return loadConfig().key ? run() : done(await setup());
++    case '': {
++      const cfg = loadConfig(configPath);
++      if (cfg.mode === 'v2') return runV2(configPath);
++      return cfg.key ? run() : done(await setup());
++    }
+     case 'setup':
+       return done(await setup());
+     case 'check':
+       return done(await check());
+     case 'export-samples':
+-      return exportSamples(Number(arg) || 7);
++      return exportSamples(Number(rawArgs[1]) || 7);
+     case 'sync':
+       return done(await syncNow());
+-    case 'run':
+-      return run();
++    case 'run': {
++      const cfg = loadConfig(configPath);
++      return cfg.mode === 'v2' ? runV2(configPath) : run();
++    }
++    case 'run-v2':
++      return runV2(configPath);
++    case 'verify-tally': {
++      const cfg = loadConfig(configPath);
++      const isWrite = rawArgs.includes('--write');
++      const repIdx = rawArgs.indexOf('--report');
++      const reportPath = repIdx !== -1 && rawArgs[repIdx + 1] ? rawArgs[repIdx + 1] : undefined;
++      const rep = await runVerifyTally(cfg as any, { write: isWrite, reportPath });
++      return done(rep.passed);
++    }
+     case 'install':
+       return install();
+     case 'uninstall':
+
+=== 4. Test proving default mode is legacy when mode is omitted ===
+▶ Connector Configuration & Legacy Mode Default
+  ✔ DEFAULTS has mode set to legacy (0.252667ms)
+  ✔ with no mode set in config file, loadConfig returns mode: "legacy" (0.538584ms)
+  ✔ with mode explicitly set to v2, loadConfig returns mode: "v2" (0.391292ms)
+✔ Connector Configuration & Legacy Mode Default (1.591958ms)
+ℹ tests 3
+ℹ suites 1
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.350667

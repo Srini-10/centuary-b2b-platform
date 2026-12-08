@@ -1,0 +1,13 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y)) scale(0.995);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 0.7, 0.3, 1) var(--reveal-delay),
+    transform 0.55s cubic-bezier(0.22, 0.7, 0.3, 1) var(--reveal-delay);
+  will-change: opacity, transform;
+}
+
+.seen {
+  opacity: 1;
+  transform: none;
+}

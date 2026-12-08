@@ -1,0 +1,110 @@
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+}
+
+.mill {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 13px;
+  border: 1px dashed var(--cz-color-primary-soft-border);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-bg-subtle);
+}
+
+.millIcon {
+  display: flex;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--cz-color-primary);
+}
+
+.millText {
+  min-width: 0;
+}
+
+.millTitle {
+  font-size: 11.5px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.millBody {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--cz-color-text-mid);
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+}
+
+.noCut {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-faint);
+}
+
+.total {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--cz-color-primary-soft-border);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-primary-soft);
+}
+
+.totalLabel {
+  font-size: 12px;
+  color: var(--cz-color-text-mid);
+}
+
+.totalValue {
+  font-size: 19px;
+  font-weight: var(--cz-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--cz-color-primary);
+}
+
+.error {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--cz-color-error);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 11px;
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.lineLabel {
+  font-size: 12.5px;
+  color: var(--cz-color-text-mid);
+}
+
+.lineValue {
+  font-size: 16px;
+  font-weight: var(--cz-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.intro {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-mid);
+}

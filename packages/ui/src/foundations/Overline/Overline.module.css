@@ -1,0 +1,7 @@
+.overline {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: var(--cz-weight-bold);
+  letter-spacing: 0.06em;
+  color: var(--cz-color-text-faint);
+}

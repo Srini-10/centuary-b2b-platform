@@ -1,0 +1,2570 @@
+{
+  "seller": {
+    "name": "CENTUARY PROCESSIING MILL (INDIA) PVT. LTD.",
+    "office": "Regd. Office \"CENTUARY BHAVAN\"",
+    "addr": "19, Thirunagar Colony, 4th Street, Erode – 638 003 (TN)",
+    "gstin": "33AACCC6966G1ZM",
+    "phone": "0424 - 2211943, 2211963",
+    "mobile": "94433 63369, 98940 11196",
+    "offMobile": "86678 88296",
+    "email": "centuaryprocessingmills@gmail.com",
+    "jurisdiction": "Subject to Erode Jurisdiction"
+  },
+  "flows": {
+    "order": [
+      "Pending Approval",
+      "Approved",
+      "Packed",
+      "Invoice Generated",
+      "Dispatched",
+      "Closed"
+    ],
+    "proforma": [
+      "Pending Approval",
+      "Approved",
+      "Packed",
+      "Proforma Invoice",
+      "Payment Confirmed",
+      "Invoice Generated",
+      "Dispatched",
+      "Closed"
+    ],
+    "branches": [
+      "Rejected",
+      "On Hold",
+      "Cancelled"
+    ],
+    "pay": [
+      "Pending Payment",
+      "Partially Paid",
+      "Fully Paid",
+      "Verified",
+      "Closed"
+    ],
+    "sample": [
+      "Requested",
+      "Approved",
+      "Dispatched",
+      "Closed",
+      "Rejected"
+    ],
+    "pricelist": [
+      "Requested",
+      "Sent",
+      "Closed",
+      "Rejected"
+    ]
+  },
+  "products": [
+    {
+      "id": "P1",
+      "name": "Premium Cotton Poplin 40s",
+      "shortNo": "CP-40-PRM",
+      "gstRate": 5
+    },
+    {
+      "id": "P2",
+      "name": "Cotton Poplin 60s Fine",
+      "shortNo": "CP-60-FIN",
+      "gstRate": 5
+    },
+    {
+      "id": "P3",
+      "name": "Cotton Voile 80s",
+      "shortNo": "VL-80",
+      "gstRate": 5
+    },
+    {
+      "id": "P4",
+      "name": "Dyed Voile Prints",
+      "shortNo": "VL-DP",
+      "gstRate": 5
+    },
+    {
+      "id": "P5",
+      "name": "Linen Blend 25 Lea",
+      "shortNo": "LB-25",
+      "gstRate": 5
+    },
+    {
+      "id": "P6",
+      "name": "Linen Cotton 40 Lea",
+      "shortNo": "LB-40",
+      "gstRate": 5
+    },
+    {
+      "id": "P7",
+      "name": "Rayon Challis 140 GSM",
+      "shortNo": "RY-140",
+      "gstRate": 5
+    },
+    {
+      "id": "P8",
+      "name": "Rayon Slub Dyed",
+      "shortNo": "RY-SLB",
+      "gstRate": 5
+    },
+    {
+      "id": "P9",
+      "name": "Grey Fabric 63\" PC",
+      "shortNo": "GF-63",
+      "gstRate": 5
+    },
+    {
+      "id": "P10",
+      "name": "Grey Sheeting 96\"",
+      "shortNo": "GF-96",
+      "gstRate": 5
+    },
+    {
+      "id": "P11",
+      "name": "Oxford Shirting",
+      "shortNo": "SH-OXF",
+      "gstRate": 5
+    },
+    {
+      "id": "P12",
+      "name": "Yarn Dyed Checks Shirting",
+      "shortNo": "SH-YDC",
+      "gstRate": 5
+    },
+    {
+      "id": "P13",
+      "name": "Poly Viscose Suiting",
+      "shortNo": "ST-PV",
+      "gstRate": 12
+    },
+    {
+      "id": "P14",
+      "name": "Premium Wool Blend Suiting",
+      "shortNo": "ST-WB",
+      "gstRate": 12
+    }
+  ],
+  "offers": [
+    {
+      "id": "PO1",
+      "label": "Proforma advance — 5% off",
+      "minAmount": 100000,
+      "pct": 5,
+      "active": true,
+      "note": "On full advance against proforma invoice"
+    },
+    {
+      "id": "PO2",
+      "label": "Bulk proforma — 7% off",
+      "minAmount": 300000,
+      "pct": 7,
+      "active": true,
+      "note": "Orders above ₹3,00,000 paid in advance"
+    },
+    {
+      "id": "PO3",
+      "label": "Festive proforma — 9% off",
+      "minAmount": 600000,
+      "pct": 9,
+      "active": false,
+      "note": "Seasonal campaign, currently paused"
+    }
+  ],
+  "carts": [
+    {
+      "items": [
+        {
+          "productId": "P1",
+          "variant": {
+            "color": "White",
+            "size": "58\"",
+            "gsm": 105
+          },
+          "qty": 600,
+          "price": 118,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P3",
+          "variant": {
+            "color": "Cream",
+            "size": "44\"",
+            "gsm": 74
+          },
+          "qty": 400,
+          "price": 96,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 109200,
+        "discountPct": 2,
+        "discount": 2184,
+        "taxable": 107016,
+        "cgst": 2676,
+        "sgst": 2675,
+        "gst": 5351,
+        "total": 112367
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 109200,
+            "discountPct": 2,
+            "discount": 2184,
+            "taxable": 101665,
+            "cgst": 2542,
+            "sgst": 2541,
+            "gst": 5083,
+            "total": 106748,
+            "proformaPct": 5,
+            "proformaDiscount": 5351
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 109200,
+            "discountPct": 2,
+            "discount": 2184,
+            "taxable": 99525,
+            "cgst": 2488,
+            "sgst": 2488,
+            "gst": 4976,
+            "total": 104501,
+            "proformaPct": 7,
+            "proformaDiscount": 7491
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 109200,
+            "discountPct": 2,
+            "discount": 2184,
+            "taxable": 97385,
+            "cgst": 2435,
+            "sgst": 2434,
+            "gst": 4869,
+            "total": 102254,
+            "proformaPct": 9,
+            "proformaDiscount": 9631
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P7",
+          "variant": {
+            "color": "Teal",
+            "size": "44\"",
+            "gsm": 140
+          },
+          "qty": 900,
+          "price": 88,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 79200,
+        "discountPct": 2,
+        "discount": 1584,
+        "taxable": 77616,
+        "cgst": 1941,
+        "sgst": 1940,
+        "gst": 3881,
+        "total": 81497
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 79200,
+            "discountPct": 2,
+            "discount": 1584,
+            "taxable": 73735,
+            "cgst": 1844,
+            "sgst": 1843,
+            "gst": 3687,
+            "total": 77422,
+            "proformaPct": 5,
+            "proformaDiscount": 3881
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 79200,
+            "discountPct": 2,
+            "discount": 1584,
+            "taxable": 72183,
+            "cgst": 1805,
+            "sgst": 1804,
+            "gst": 3609,
+            "total": 75792,
+            "proformaPct": 7,
+            "proformaDiscount": 5433
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 79200,
+            "discountPct": 2,
+            "discount": 1584,
+            "taxable": 70631,
+            "cgst": 1766,
+            "sgst": 1766,
+            "gst": 3532,
+            "total": 74163,
+            "proformaPct": 9,
+            "proformaDiscount": 6985
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P2",
+          "variant": {
+            "color": "Ivory",
+            "size": "44\"",
+            "gsm": 96
+          },
+          "qty": 700,
+          "price": 142,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P4",
+          "variant": {
+            "color": "Rust",
+            "size": "44\"",
+            "gsm": 72
+          },
+          "qty": 650,
+          "price": 124,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 180000,
+        "discountPct": 3,
+        "discount": 5400,
+        "taxable": 174600,
+        "cgst": 4365,
+        "sgst": 4365,
+        "gst": 8730,
+        "total": 183330
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 180000,
+            "discountPct": 3,
+            "discount": 5400,
+            "taxable": 165870,
+            "cgst": 4147,
+            "sgst": 4147,
+            "gst": 8294,
+            "total": 174164,
+            "proformaPct": 5,
+            "proformaDiscount": 8730
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 180000,
+            "discountPct": 3,
+            "discount": 5400,
+            "taxable": 162378,
+            "cgst": 4060,
+            "sgst": 4059,
+            "gst": 8119,
+            "total": 170497,
+            "proformaPct": 7,
+            "proformaDiscount": 12222
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 180000,
+            "discountPct": 3,
+            "discount": 5400,
+            "taxable": 158886,
+            "cgst": 3972,
+            "sgst": 3972,
+            "gst": 7944,
+            "total": 166830,
+            "proformaPct": 9,
+            "proformaDiscount": 15714
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P11",
+          "variant": {
+            "color": "Sky",
+            "size": "58\"",
+            "gsm": 130
+          },
+          "qty": 800,
+          "price": 156,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 124800,
+        "discountPct": 3,
+        "discount": 3744,
+        "taxable": 121056,
+        "cgst": 3027,
+        "sgst": 3026,
+        "gst": 6053,
+        "total": 127109
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 124800,
+            "discountPct": 3,
+            "discount": 3744,
+            "taxable": 115003,
+            "cgst": 2875,
+            "sgst": 2875,
+            "gst": 5750,
+            "total": 120753,
+            "proformaPct": 5,
+            "proformaDiscount": 6053
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 124800,
+            "discountPct": 3,
+            "discount": 3744,
+            "taxable": 112582,
+            "cgst": 2815,
+            "sgst": 2814,
+            "gst": 5629,
+            "total": 118211,
+            "proformaPct": 7,
+            "proformaDiscount": 8474
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 124800,
+            "discountPct": 3,
+            "discount": 3744,
+            "taxable": 110161,
+            "cgst": 2754,
+            "sgst": 2754,
+            "gst": 5508,
+            "total": 115669,
+            "proformaPct": 9,
+            "proformaDiscount": 10895
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P5",
+          "variant": {
+            "color": "Natural",
+            "size": "58\"",
+            "gsm": 135
+          },
+          "qty": 450,
+          "price": 210,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P4",
+          "variant": {
+            "color": "Olive",
+            "size": "44\"",
+            "gsm": 72
+          },
+          "qty": 600,
+          "price": 124,
+          "lineStatus": "approved",
+          "rejectReason": "Olive shade out of stock till 28 Aug",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P8",
+          "variant": {
+            "color": "Navy",
+            "size": "58\"",
+            "gsm": 150
+          },
+          "qty": 500,
+          "price": 104,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 220900,
+        "discountPct": 3,
+        "discount": 6627,
+        "taxable": 214273,
+        "cgst": 5357,
+        "sgst": 5357,
+        "gst": 10714,
+        "total": 224987
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 220900,
+            "discountPct": 3,
+            "discount": 6627,
+            "taxable": 203559,
+            "cgst": 5089,
+            "sgst": 5089,
+            "gst": 10178,
+            "total": 213737,
+            "proformaPct": 5,
+            "proformaDiscount": 10714
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 220900,
+            "discountPct": 3,
+            "discount": 6627,
+            "taxable": 199274,
+            "cgst": 4982,
+            "sgst": 4982,
+            "gst": 9964,
+            "total": 209238,
+            "proformaPct": 7,
+            "proformaDiscount": 14999
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 220900,
+            "discountPct": 3,
+            "discount": 6627,
+            "taxable": 194988,
+            "cgst": 4875,
+            "sgst": 4875,
+            "gst": 9750,
+            "total": 204738,
+            "proformaPct": 9,
+            "proformaDiscount": 19285
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P9",
+          "variant": {
+            "color": "Grey (loom state)",
+            "size": "63\"",
+            "gsm": 110
+          },
+          "qty": 1500,
+          "price": 72,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 108000,
+        "discountPct": 2,
+        "discount": 2160,
+        "taxable": 105840,
+        "cgst": 2646,
+        "sgst": 2646,
+        "gst": 5292,
+        "total": 111132
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 108000,
+            "discountPct": 2,
+            "discount": 2160,
+            "taxable": 100548,
+            "cgst": 2514,
+            "sgst": 2513,
+            "gst": 5027,
+            "total": 105575,
+            "proformaPct": 5,
+            "proformaDiscount": 5292
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 108000,
+            "discountPct": 2,
+            "discount": 2160,
+            "taxable": 98431,
+            "cgst": 2461,
+            "sgst": 2461,
+            "gst": 4922,
+            "total": 103353,
+            "proformaPct": 7,
+            "proformaDiscount": 7409
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 108000,
+            "discountPct": 2,
+            "discount": 2160,
+            "taxable": 96314,
+            "cgst": 2408,
+            "sgst": 2408,
+            "gst": 4816,
+            "total": 101130,
+            "proformaPct": 9,
+            "proformaDiscount": 9526
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P7",
+          "variant": {
+            "color": "Maroon",
+            "size": "44\"",
+            "gsm": 140
+          },
+          "qty": 1000,
+          "price": 88,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P8",
+          "variant": {
+            "color": "Wine",
+            "size": "44\"",
+            "gsm": 150
+          },
+          "qty": 700,
+          "price": 104,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 160800,
+        "discountPct": 3,
+        "discount": 4824,
+        "taxable": 155976,
+        "cgst": 3900,
+        "sgst": 3899,
+        "gst": 7799,
+        "total": 163775
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 160800,
+            "discountPct": 3,
+            "discount": 4824,
+            "taxable": 148177,
+            "cgst": 3705,
+            "sgst": 3704,
+            "gst": 7409,
+            "total": 155586,
+            "proformaPct": 5,
+            "proformaDiscount": 7799
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 160800,
+            "discountPct": 3,
+            "discount": 4824,
+            "taxable": 145058,
+            "cgst": 3627,
+            "sgst": 3626,
+            "gst": 7253,
+            "total": 152311,
+            "proformaPct": 7,
+            "proformaDiscount": 10918
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 160800,
+            "discountPct": 3,
+            "discount": 4824,
+            "taxable": 141938,
+            "cgst": 3549,
+            "sgst": 3548,
+            "gst": 7097,
+            "total": 149035,
+            "proformaPct": 9,
+            "proformaDiscount": 14038
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P13",
+          "variant": {
+            "color": "Navy",
+            "size": "58\"",
+            "gsm": 210
+          },
+          "qty": 350,
+          "price": 198,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 69300,
+        "discountPct": 2,
+        "discount": 1386,
+        "taxable": 67914,
+        "cgst": 4075,
+        "sgst": 4075,
+        "gst": 8150,
+        "total": 76064
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 69300,
+            "discountPct": 2,
+            "discount": 1386,
+            "taxable": 64518,
+            "cgst": 3871,
+            "sgst": 3871,
+            "gst": 7742,
+            "total": 72260,
+            "proformaPct": 5,
+            "proformaDiscount": 3396
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 69300,
+            "discountPct": 2,
+            "discount": 1386,
+            "taxable": 63160,
+            "cgst": 3790,
+            "sgst": 3789,
+            "gst": 7579,
+            "total": 70739,
+            "proformaPct": 7,
+            "proformaDiscount": 4754
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 69300,
+            "discountPct": 2,
+            "discount": 1386,
+            "taxable": 61802,
+            "cgst": 3709,
+            "sgst": 3708,
+            "gst": 7417,
+            "total": 69219,
+            "proformaPct": 9,
+            "proformaDiscount": 6112
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P6",
+          "variant": {
+            "color": "Natural",
+            "size": "58\"",
+            "gsm": 128
+          },
+          "qty": 420,
+          "price": 265,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 111300,
+        "discountPct": 2,
+        "discount": 2226,
+        "taxable": 109074,
+        "cgst": 2727,
+        "sgst": 2727,
+        "gst": 5454,
+        "total": 114528
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 111300,
+            "discountPct": 2,
+            "discount": 2226,
+            "taxable": 103620,
+            "cgst": 2591,
+            "sgst": 2590,
+            "gst": 5181,
+            "total": 108801,
+            "proformaPct": 5,
+            "proformaDiscount": 5454
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 111300,
+            "discountPct": 2,
+            "discount": 2226,
+            "taxable": 101439,
+            "cgst": 2536,
+            "sgst": 2536,
+            "gst": 5072,
+            "total": 106511,
+            "proformaPct": 7,
+            "proformaDiscount": 7635
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 111300,
+            "discountPct": 2,
+            "discount": 2226,
+            "taxable": 99257,
+            "cgst": 2482,
+            "sgst": 2481,
+            "gst": 4963,
+            "total": 104220,
+            "proformaPct": 9,
+            "proformaDiscount": 9817
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P1",
+          "variant": {
+            "color": "Sky Blue",
+            "size": "44\"",
+            "gsm": 95
+          },
+          "qty": 800,
+          "price": 118,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P10",
+          "variant": {
+            "color": "Grey (loom state)",
+            "size": "96\"",
+            "gsm": 125
+          },
+          "qty": 1100,
+          "price": 85,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 187900,
+        "discountPct": 3,
+        "discount": 5637,
+        "taxable": 182263,
+        "cgst": 4557,
+        "sgst": 4556,
+        "gst": 9113,
+        "total": 191376
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 187900,
+            "discountPct": 3,
+            "discount": 5637,
+            "taxable": 173150,
+            "cgst": 4329,
+            "sgst": 4328,
+            "gst": 8657,
+            "total": 181807,
+            "proformaPct": 5,
+            "proformaDiscount": 9113
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 187900,
+            "discountPct": 3,
+            "discount": 5637,
+            "taxable": 169505,
+            "cgst": 4238,
+            "sgst": 4237,
+            "gst": 8475,
+            "total": 177980,
+            "proformaPct": 7,
+            "proformaDiscount": 12758
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 187900,
+            "discountPct": 3,
+            "discount": 5637,
+            "taxable": 165859,
+            "cgst": 4147,
+            "sgst": 4146,
+            "gst": 8293,
+            "total": 174152,
+            "proformaPct": 9,
+            "proformaDiscount": 16404
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P2",
+          "variant": {
+            "color": "White",
+            "size": "58\"",
+            "gsm": 88
+          },
+          "qty": 650,
+          "price": 142,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P11",
+          "variant": {
+            "color": "Mint",
+            "size": "58\"",
+            "gsm": 130
+          },
+          "qty": 400,
+          "price": 156,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 154700,
+        "discountPct": 3,
+        "discount": 4641,
+        "taxable": 150059,
+        "cgst": 3752,
+        "sgst": 3751,
+        "gst": 7503,
+        "total": 157562
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 154700,
+            "discountPct": 3,
+            "discount": 4641,
+            "taxable": 142556,
+            "cgst": 3564,
+            "sgst": 3564,
+            "gst": 7128,
+            "total": 149684,
+            "proformaPct": 5,
+            "proformaDiscount": 7503
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 154700,
+            "discountPct": 3,
+            "discount": 4641,
+            "taxable": 139555,
+            "cgst": 3489,
+            "sgst": 3489,
+            "gst": 6978,
+            "total": 146533,
+            "proformaPct": 7,
+            "proformaDiscount": 10504
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 154700,
+            "discountPct": 3,
+            "discount": 4641,
+            "taxable": 136554,
+            "cgst": 3414,
+            "sgst": 3414,
+            "gst": 6828,
+            "total": 143382,
+            "proformaPct": 9,
+            "proformaDiscount": 13505
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P13",
+          "variant": {
+            "color": "Charcoal",
+            "size": "58\"",
+            "gsm": 210
+          },
+          "qty": 500,
+          "price": 198,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P5",
+          "variant": {
+            "color": "Charcoal",
+            "size": "58\"",
+            "gsm": 135
+          },
+          "qty": 300,
+          "price": 210,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 162000,
+        "discountPct": 3,
+        "discount": 4860,
+        "taxable": 157140,
+        "cgst": 7290,
+        "sgst": 7289,
+        "gst": 14579,
+        "total": 171719
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 162000,
+            "discountPct": 3,
+            "discount": 4860,
+            "taxable": 149283,
+            "cgst": 6925,
+            "sgst": 6925,
+            "gst": 13850,
+            "total": 163133,
+            "proformaPct": 5,
+            "proformaDiscount": 7857
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 162000,
+            "discountPct": 3,
+            "discount": 4860,
+            "taxable": 146140,
+            "cgst": 6779,
+            "sgst": 6779,
+            "gst": 13558,
+            "total": 159698,
+            "proformaPct": 7,
+            "proformaDiscount": 11000
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 162000,
+            "discountPct": 3,
+            "discount": 4860,
+            "taxable": 142997,
+            "cgst": 6634,
+            "sgst": 6633,
+            "gst": 13267,
+            "total": 156264,
+            "proformaPct": 9,
+            "proformaDiscount": 14143
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P12",
+          "variant": {
+            "color": "Blue Check",
+            "size": "58\"",
+            "gsm": 125
+          },
+          "qty": 600,
+          "price": 172,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 103200,
+        "discountPct": 2,
+        "discount": 2064,
+        "taxable": 101136,
+        "cgst": 2529,
+        "sgst": 2528,
+        "gst": 5057,
+        "total": 106193
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 103200,
+            "discountPct": 2,
+            "discount": 2064,
+            "taxable": 96079,
+            "cgst": 2402,
+            "sgst": 2402,
+            "gst": 4804,
+            "total": 100883,
+            "proformaPct": 5,
+            "proformaDiscount": 5057
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 103200,
+            "discountPct": 2,
+            "discount": 2064,
+            "taxable": 94056,
+            "cgst": 2352,
+            "sgst": 2351,
+            "gst": 4703,
+            "total": 98759,
+            "proformaPct": 7,
+            "proformaDiscount": 7080
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 103200,
+            "discountPct": 2,
+            "discount": 2064,
+            "taxable": 92034,
+            "cgst": 2301,
+            "sgst": 2301,
+            "gst": 4602,
+            "total": 96636,
+            "proformaPct": 9,
+            "proformaDiscount": 9102
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P3",
+          "variant": {
+            "color": "White",
+            "size": "44\"",
+            "gsm": 68
+          },
+          "qty": 900,
+          "price": 96,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 86400,
+        "discountPct": 2,
+        "discount": 1728,
+        "taxable": 84672,
+        "cgst": 2117,
+        "sgst": 2117,
+        "gst": 4234,
+        "total": 88906
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 86400,
+            "discountPct": 2,
+            "discount": 1728,
+            "taxable": 80438,
+            "cgst": 2011,
+            "sgst": 2011,
+            "gst": 4022,
+            "total": 84460,
+            "proformaPct": 5,
+            "proformaDiscount": 4234
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 86400,
+            "discountPct": 2,
+            "discount": 1728,
+            "taxable": 78745,
+            "cgst": 1969,
+            "sgst": 1969,
+            "gst": 3938,
+            "total": 82683,
+            "proformaPct": 7,
+            "proformaDiscount": 5927
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 86400,
+            "discountPct": 2,
+            "discount": 1728,
+            "taxable": 77052,
+            "cgst": 1927,
+            "sgst": 1926,
+            "gst": 3853,
+            "total": 80905,
+            "proformaPct": 9,
+            "proformaDiscount": 7620
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P7",
+          "variant": {
+            "color": "Black",
+            "size": "44\"",
+            "gsm": 140
+          },
+          "qty": 1200,
+          "price": 88,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P1",
+          "variant": {
+            "color": "Beige",
+            "size": "58\"",
+            "gsm": 105
+          },
+          "qty": 500,
+          "price": 118,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 164600,
+        "discountPct": 3,
+        "discount": 4938,
+        "taxable": 159662,
+        "cgst": 3992,
+        "sgst": 3991,
+        "gst": 7983,
+        "total": 167645
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 164600,
+            "discountPct": 3,
+            "discount": 4938,
+            "taxable": 151679,
+            "cgst": 3792,
+            "sgst": 3792,
+            "gst": 7584,
+            "total": 159263,
+            "proformaPct": 5,
+            "proformaDiscount": 7983
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 164600,
+            "discountPct": 3,
+            "discount": 4938,
+            "taxable": 148486,
+            "cgst": 3712,
+            "sgst": 3712,
+            "gst": 7424,
+            "total": 155910,
+            "proformaPct": 7,
+            "proformaDiscount": 11176
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 164600,
+            "discountPct": 3,
+            "discount": 4938,
+            "taxable": 145292,
+            "cgst": 3633,
+            "sgst": 3632,
+            "gst": 7265,
+            "total": 152557,
+            "proformaPct": 9,
+            "proformaDiscount": 14370
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P6",
+          "variant": {
+            "color": "White",
+            "size": "58\"",
+            "gsm": 128
+          },
+          "qty": 500,
+          "price": 265,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 132500,
+        "discountPct": 3,
+        "discount": 3975,
+        "taxable": 128525,
+        "cgst": 3213,
+        "sgst": 3213,
+        "gst": 6426,
+        "total": 134951
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 132500,
+            "discountPct": 3,
+            "discount": 3975,
+            "taxable": 122099,
+            "cgst": 3053,
+            "sgst": 3052,
+            "gst": 6105,
+            "total": 128204,
+            "proformaPct": 5,
+            "proformaDiscount": 6426
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 132500,
+            "discountPct": 3,
+            "discount": 3975,
+            "taxable": 119528,
+            "cgst": 2988,
+            "sgst": 2988,
+            "gst": 5976,
+            "total": 125504,
+            "proformaPct": 7,
+            "proformaDiscount": 8997
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 132500,
+            "discountPct": 3,
+            "discount": 3975,
+            "taxable": 116958,
+            "cgst": 2924,
+            "sgst": 2924,
+            "gst": 5848,
+            "total": 122806,
+            "proformaPct": 9,
+            "proformaDiscount": 11567
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P8",
+          "variant": {
+            "color": "Bottle Green",
+            "size": "58\"",
+            "gsm": 150
+          },
+          "qty": 800,
+          "price": 104,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 83200,
+        "discountPct": 2,
+        "discount": 1664,
+        "taxable": 81536,
+        "cgst": 2039,
+        "sgst": 2038,
+        "gst": 4077,
+        "total": 85613
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 83200,
+            "discountPct": 2,
+            "discount": 1664,
+            "taxable": 77459,
+            "cgst": 1937,
+            "sgst": 1936,
+            "gst": 3873,
+            "total": 81332,
+            "proformaPct": 5,
+            "proformaDiscount": 4077
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 83200,
+            "discountPct": 2,
+            "discount": 1664,
+            "taxable": 75828,
+            "cgst": 1896,
+            "sgst": 1896,
+            "gst": 3792,
+            "total": 79620,
+            "proformaPct": 7,
+            "proformaDiscount": 5708
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 83200,
+            "discountPct": 2,
+            "discount": 1664,
+            "taxable": 74198,
+            "cgst": 1855,
+            "sgst": 1855,
+            "gst": 3710,
+            "total": 77908,
+            "proformaPct": 9,
+            "proformaDiscount": 7338
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P11",
+          "variant": {
+            "color": "Lilac",
+            "size": "58\"",
+            "gsm": 130
+          },
+          "qty": 900,
+          "price": 156,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 140400,
+        "discountPct": 3,
+        "discount": 4212,
+        "taxable": 136188,
+        "cgst": 3405,
+        "sgst": 3404,
+        "gst": 6809,
+        "total": 142997
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 140400,
+            "discountPct": 3,
+            "discount": 4212,
+            "taxable": 129379,
+            "cgst": 3235,
+            "sgst": 3234,
+            "gst": 6469,
+            "total": 135848,
+            "proformaPct": 5,
+            "proformaDiscount": 6809
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 140400,
+            "discountPct": 3,
+            "discount": 4212,
+            "taxable": 126655,
+            "cgst": 3166,
+            "sgst": 3166,
+            "gst": 6332,
+            "total": 132987,
+            "proformaPct": 7,
+            "proformaDiscount": 9533
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 140400,
+            "discountPct": 3,
+            "discount": 4212,
+            "taxable": 123931,
+            "cgst": 3098,
+            "sgst": 3098,
+            "gst": 6196,
+            "total": 130127,
+            "proformaPct": 9,
+            "proformaDiscount": 12257
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P5",
+          "variant": {
+            "color": "Ecru",
+            "size": "58\"",
+            "gsm": 135
+          },
+          "qty": 600,
+          "price": 210,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 126000,
+        "discountPct": 3,
+        "discount": 3780,
+        "taxable": 122220,
+        "cgst": 3056,
+        "sgst": 3055,
+        "gst": 6111,
+        "total": 128331
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 126000,
+            "discountPct": 3,
+            "discount": 3780,
+            "taxable": 116109,
+            "cgst": 2903,
+            "sgst": 2902,
+            "gst": 5805,
+            "total": 121914,
+            "proformaPct": 5,
+            "proformaDiscount": 6111
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 126000,
+            "discountPct": 3,
+            "discount": 3780,
+            "taxable": 113665,
+            "cgst": 2842,
+            "sgst": 2841,
+            "gst": 5683,
+            "total": 119348,
+            "proformaPct": 7,
+            "proformaDiscount": 8555
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 126000,
+            "discountPct": 3,
+            "discount": 3780,
+            "taxable": 111220,
+            "cgst": 2781,
+            "sgst": 2780,
+            "gst": 5561,
+            "total": 116781,
+            "proformaPct": 9,
+            "proformaDiscount": 11000
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P13",
+          "variant": {
+            "color": "Steel Grey",
+            "size": "58\"",
+            "gsm": 210
+          },
+          "qty": 700,
+          "price": 198,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 138600,
+        "discountPct": 3,
+        "discount": 4158,
+        "taxable": 134442,
+        "cgst": 8067,
+        "sgst": 8066,
+        "gst": 16133,
+        "total": 150575
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 138600,
+            "discountPct": 3,
+            "discount": 4158,
+            "taxable": 127720,
+            "cgst": 7663,
+            "sgst": 7663,
+            "gst": 15326,
+            "total": 143046,
+            "proformaPct": 5,
+            "proformaDiscount": 6722
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 138600,
+            "discountPct": 3,
+            "discount": 4158,
+            "taxable": 125031,
+            "cgst": 7502,
+            "sgst": 7502,
+            "gst": 15004,
+            "total": 140035,
+            "proformaPct": 7,
+            "proformaDiscount": 9411
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 138600,
+            "discountPct": 3,
+            "discount": 4158,
+            "taxable": 122342,
+            "cgst": 7341,
+            "sgst": 7340,
+            "gst": 14681,
+            "total": 137023,
+            "proformaPct": 9,
+            "proformaDiscount": 12100
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P1",
+          "qty": 128.2,
+          "price": 100,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 12819.999999999998,
+        "discountPct": 0,
+        "discount": 0,
+        "taxable": 12819.999999999998,
+        "cgst": 321,
+        "sgst": 320,
+        "gst": 641,
+        "total": 13460.999999999998
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 12819.999999999998,
+            "discountPct": 0,
+            "discount": 0,
+            "taxable": 12178.999999999998,
+            "cgst": 305,
+            "sgst": 304,
+            "gst": 609,
+            "total": 12787.999999999998,
+            "proformaPct": 5,
+            "proformaDiscount": 641
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 12819.999999999998,
+            "discountPct": 0,
+            "discount": 0,
+            "taxable": 11922.999999999998,
+            "cgst": 298,
+            "sgst": 298,
+            "gst": 596,
+            "total": 12518.999999999998,
+            "proformaPct": 7,
+            "proformaDiscount": 897
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 12819.999999999998,
+            "discountPct": 0,
+            "discount": 0,
+            "taxable": 11665.999999999998,
+            "cgst": 292,
+            "sgst": 291,
+            "gst": 583,
+            "total": 12248.999999999998,
+            "proformaPct": 9,
+            "proformaDiscount": 1154
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P2",
+          "qty": 1234.5,
+          "price": 118.75,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P13",
+          "qty": 600.25,
+          "price": 198.5,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 265746.5,
+        "discountPct": 5,
+        "discount": 13287,
+        "taxable": 252459.5,
+        "cgst": 10273,
+        "sgst": 10273,
+        "gst": 20546,
+        "total": 273005.5
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 265746.5,
+            "discountPct": 5,
+            "discount": 13287,
+            "taxable": 239836.5,
+            "cgst": 9760,
+            "sgst": 9759,
+            "gst": 19519,
+            "total": 259355.5,
+            "proformaPct": 5,
+            "proformaDiscount": 12623
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 265746.5,
+            "discountPct": 5,
+            "discount": 13287,
+            "taxable": 234787.5,
+            "cgst": 9554,
+            "sgst": 9554,
+            "gst": 19108,
+            "total": 253895.5,
+            "proformaPct": 7,
+            "proformaDiscount": 17672
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 265746.5,
+            "discountPct": 5,
+            "discount": 13287,
+            "taxable": 229738.5,
+            "cgst": 9349,
+            "sgst": 9348,
+            "gst": 18697,
+            "total": 248435.5,
+            "proformaPct": 9,
+            "proformaDiscount": 22721
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P4",
+          "qty": 2000.5,
+          "price": 125.25,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 250562.625,
+        "discountPct": 5,
+        "discount": 12528,
+        "taxable": 238034.625,
+        "cgst": 5951,
+        "sgst": 5951,
+        "gst": 11902,
+        "total": 249936.625
+      },
+      "offerId": "PO1",
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 250562.625,
+            "discountPct": 5,
+            "discount": 12528,
+            "taxable": 226132.625,
+            "cgst": 5654,
+            "sgst": 5653,
+            "gst": 11307,
+            "total": 237439.625,
+            "proformaPct": 5,
+            "proformaDiscount": 11902
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 250562.625,
+            "discountPct": 5,
+            "discount": 12528,
+            "taxable": 221372.625,
+            "cgst": 5535,
+            "sgst": 5534,
+            "gst": 11069,
+            "total": 232441.625,
+            "proformaPct": 7,
+            "proformaDiscount": 16662
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 250562.625,
+            "discountPct": 5,
+            "discount": 12528,
+            "taxable": 216611.625,
+            "cgst": 5416,
+            "sgst": 5415,
+            "gst": 10831,
+            "total": 227442.625,
+            "proformaPct": 9,
+            "proformaDiscount": 21423
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "productId": "P5",
+          "qty": 499.99,
+          "price": 120.01,
+          "lineStatus": "approved",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        },
+        {
+          "productId": "P14",
+          "qty": 10,
+          "price": 99.99,
+          "lineStatus": "rejected",
+          "rejectReason": "",
+          "tan": null,
+          "cutPiece": null,
+          "cutLen": null
+        }
+      ],
+      "totals": {
+        "subtotal": 60003.799900000005,
+        "discountPct": 2,
+        "discount": 1200,
+        "taxable": 58803.799900000005,
+        "cgst": 1470,
+        "sgst": 1470,
+        "gst": 2940,
+        "total": 61743.799900000005
+      },
+      "offerId": null,
+      "proforma": [
+        {
+          "pct": 5,
+          "totals": {
+            "subtotal": 60003.799900000005,
+            "discountPct": 2,
+            "discount": 1200,
+            "taxable": 55863.799900000005,
+            "cgst": 1397,
+            "sgst": 1396,
+            "gst": 2793,
+            "total": 58656.799900000005,
+            "proformaPct": 5,
+            "proformaDiscount": 2940
+          }
+        },
+        {
+          "pct": 7,
+          "totals": {
+            "subtotal": 60003.799900000005,
+            "discountPct": 2,
+            "discount": 1200,
+            "taxable": 54687.799900000005,
+            "cgst": 1367,
+            "sgst": 1367,
+            "gst": 2734,
+            "total": 57421.799900000005,
+            "proformaPct": 7,
+            "proformaDiscount": 4116
+          }
+        },
+        {
+          "pct": 9,
+          "totals": {
+            "subtotal": 60003.799900000005,
+            "discountPct": 2,
+            "discount": 1200,
+            "taxable": 53511.799900000005,
+            "cgst": 1338,
+            "sgst": 1337,
+            "gst": 2675,
+            "total": 56186.799900000005,
+            "proformaPct": 9,
+            "proformaDiscount": 5292
+          }
+        }
+      ]
+    }
+  ],
+  "metres": [
+    [
+      4,
+      30,
+      120
+    ],
+    [
+      4,
+      32.5,
+      130
+    ],
+    [
+      0,
+      30,
+      0
+    ],
+    [
+      3,
+      null,
+      0
+    ],
+    [
+      2.5,
+      12.4,
+      31
+    ]
+  ],
+  "format": {
+    "INR": [
+      [
+        0,
+        "₹0"
+      ],
+      [
+        0.4,
+        "₹0"
+      ],
+      [
+        5,
+        "₹5"
+      ],
+      [
+        999,
+        "₹999"
+      ],
+      [
+        1000,
+        "₹1,000"
+      ],
+      [
+        12345,
+        "₹12,345"
+      ],
+      [
+        59999,
+        "₹59,999"
+      ],
+      [
+        99999,
+        "₹99,999"
+      ],
+      [
+        100000,
+        "₹1,00,000"
+      ],
+      [
+        150000,
+        "₹1,50,000"
+      ],
+      [
+        1245800,
+        "₹12,45,800"
+      ],
+      [
+        9999999,
+        "₹99,99,999"
+      ],
+      [
+        10000000,
+        "₹1,00,00,000"
+      ],
+      [
+        16005000,
+        "₹1,60,05,000"
+      ],
+      [
+        -52000.5,
+        "−₹52,001"
+      ]
+    ],
+    "INRc": [
+      [
+        0,
+        "₹0"
+      ],
+      [
+        0.4,
+        "₹0"
+      ],
+      [
+        5,
+        "₹5"
+      ],
+      [
+        999,
+        "₹999"
+      ],
+      [
+        1000,
+        "₹1,000"
+      ],
+      [
+        12345,
+        "₹12,345"
+      ],
+      [
+        59999,
+        "₹59,999"
+      ],
+      [
+        99999,
+        "₹99,999"
+      ],
+      [
+        100000,
+        "₹1.0 L"
+      ],
+      [
+        150000,
+        "₹1.5 L"
+      ],
+      [
+        1245800,
+        "₹12.5 L"
+      ],
+      [
+        9999999,
+        "₹100.0 L"
+      ],
+      [
+        10000000,
+        "₹1.00 Cr"
+      ],
+      [
+        16005000,
+        "₹1.60 Cr"
+      ]
+    ],
+    "lakh": [
+      [
+        0,
+        "₹0"
+      ],
+      [
+        0.4,
+        "₹0.4"
+      ],
+      [
+        5,
+        "₹5"
+      ],
+      [
+        999,
+        "₹999"
+      ],
+      [
+        1000,
+        "₹1k"
+      ],
+      [
+        12345,
+        "₹12k"
+      ],
+      [
+        59999,
+        "₹60k"
+      ],
+      [
+        99999,
+        "₹100k"
+      ],
+      [
+        100000,
+        "₹1L"
+      ],
+      [
+        150000,
+        "₹1.5L"
+      ],
+      [
+        1245800,
+        "₹12.5L"
+      ],
+      [
+        9999999,
+        "₹100.0L"
+      ],
+      [
+        10000000,
+        "₹100L"
+      ],
+      [
+        16005000,
+        "₹160.1L"
+      ]
+    ],
+    "fmtDate": [
+      [
+        "2026-09-27T06:30:00.000Z",
+        "27 Sept 2026"
+      ],
+      [
+        "2026-09-24T06:30:00.000Z",
+        "24 Sept 2026"
+      ],
+      [
+        "2026-01-01T18:29:59.000Z",
+        "1 Jan 2026"
+      ],
+      [
+        "2026-08-18T09:35:00.000Z",
+        "18 Aug 2026"
+      ],
+      [
+        "2026-12-31T20:00:00.000Z",
+        "1 Jan 2027"
+      ]
+    ],
+    "fmtDT": [
+      [
+        "2026-09-27T06:30:00.000Z",
+        "27 Sept, 12:00 pm"
+      ],
+      [
+        "2026-09-24T06:30:00.000Z",
+        "24 Sept, 12:00 pm"
+      ],
+      [
+        "2026-01-01T18:29:59.000Z",
+        "1 Jan, 11:59 pm"
+      ],
+      [
+        "2026-08-18T09:35:00.000Z",
+        "18 Aug, 3:05 pm"
+      ],
+      [
+        "2026-12-31T20:00:00.000Z",
+        "1 Jan, 1:30 am"
+      ]
+    ],
+    "fmtShortDate": [
+      [
+        "2026-09-27T06:30:00.000Z",
+        "27 Sept 26"
+      ],
+      [
+        "2026-09-24T06:30:00.000Z",
+        "24 Sept 26"
+      ],
+      [
+        "2026-01-01T18:29:59.000Z",
+        "1 Jan 26"
+      ],
+      [
+        "2026-08-18T09:35:00.000Z",
+        "18 Aug 26"
+      ],
+      [
+        "2026-12-31T20:00:00.000Z",
+        "1 Jan 27"
+      ]
+    ],
+    "istDate": [
+      [
+        "2026-09-27T06:30:00.000Z",
+        "2026-09-27"
+      ],
+      [
+        "2026-09-24T06:30:00.000Z",
+        "2026-09-24"
+      ],
+      [
+        "2026-01-01T18:29:59.000Z",
+        "2026-01-01"
+      ],
+      [
+        "2026-08-18T09:35:00.000Z",
+        "2026-08-18"
+      ],
+      [
+        "2026-12-31T20:00:00.000Z",
+        "2027-01-01"
+      ]
+    ],
+    "todayLine": [
+      [
+        "2026-09-27T06:30:00.000Z",
+        "Sunday, 27 September 2026"
+      ],
+      [
+        "2026-09-24T06:30:00.000Z",
+        "Thursday, 24 September 2026"
+      ],
+      [
+        "2026-01-01T18:29:59.000Z",
+        "Thursday, 1 January 2026"
+      ],
+      [
+        "2026-08-18T09:35:00.000Z",
+        "Tuesday, 18 August 2026"
+      ],
+      [
+        "2026-12-31T20:00:00.000Z",
+        "Friday, 1 January 2027"
+      ]
+    ],
+    "greeting": [
+      [
+        "2026-09-26T18:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-26T19:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-26T20:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-26T21:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-26T22:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-26T23:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T00:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T01:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T02:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T03:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T04:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T05:30:00.000Z",
+        "Good morning"
+      ],
+      [
+        "2026-09-27T06:30:00.000Z",
+        "Good afternoon"
+      ],
+      [
+        "2026-09-27T07:30:00.000Z",
+        "Good afternoon"
+      ],
+      [
+        "2026-09-27T08:30:00.000Z",
+        "Good afternoon"
+      ],
+      [
+        "2026-09-27T09:30:00.000Z",
+        "Good afternoon"
+      ],
+      [
+        "2026-09-27T10:30:00.000Z",
+        "Good afternoon"
+      ],
+      [
+        "2026-09-27T11:30:00.000Z",
+        "Good evening"
+      ],
+      [
+        "2026-09-27T12:30:00.000Z",
+        "Good evening"
+      ],
+      [
+        "2026-09-27T13:30:00.000Z",
+        "Good evening"
+      ],
+      [
+        "2026-09-27T14:30:00.000Z",
+        "Good evening"
+      ],
+      [
+        "2026-09-27T15:30:00.000Z",
+        "Working late"
+      ],
+      [
+        "2026-09-27T16:30:00.000Z",
+        "Working late"
+      ],
+      [
+        "2026-09-27T17:30:00.000Z",
+        "Working late"
+      ]
+    ]
+  }
+}

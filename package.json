@@ -1,0 +1,31 @@
+{
+  "name": "cpm-application",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "prettier": "@cz/config/prettier",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:admin": "pnpm --filter @cz/admin test",
+    "test:mobile": "cd apps/mobile && flutter test",
+    "test:mobile:goldens": "cd apps/mobile && flutter test test/golden_ui_test.dart",
+    "test:mobile:goldens:update": "cd apps/mobile && flutter test --update-goldens test/golden_ui_test.dart",
+    "gen": "turbo run gen",
+    "gen:dart": "cd apps/mobile && rm -rf lib/core/api/generated && dart run swagger_parser && dart run build_runner build -d",
+    "env:init": "node tools/env-init.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@cz/config": "workspace:*",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

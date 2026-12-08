@@ -1,0 +1,31 @@
+{
+  "voucherType": "App Sales Order",
+  "createAction": "Create",
+  "alterAction": "Alter",
+  "cancelAction": "Cancel",
+  "useIsCancelledTag": false,
+  "matchAlterationBy": "Voucher Number",
+  "dispatchTags": {
+    "transporter": "BASICSHIPPEDBY",
+    "deliveryPlace": "BASICFINALDESTINATION",
+    "agent": "CMPAGENTNAME"
+  },
+  "errorPatterns": [
+    {
+      "code": "LOCKED_PERIOD",
+      "pattern": "locked period|books period|date is out of|voucher date is locked"
+    },
+    {
+      "code": "LEDGER_MISSING",
+      "pattern": "ledger ['\"]?([^'\"]+)['\"]? does not exist|cannot find ledger|unknown ledger|missing ledger"
+    },
+    {
+      "code": "ITEM_MISSING",
+      "pattern": "stock item ['\"]?([^'\"]+)['\"]? does not exist|cannot find stock item|unknown item|missing item"
+    },
+    {
+      "code": "DUPLICATE_NUMBER",
+      "pattern": "duplicate voucher number|voucher number already exists|number already exists"
+    }
+  ]
+}

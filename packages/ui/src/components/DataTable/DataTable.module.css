@@ -1,0 +1,153 @@
+.frame {
+  overflow-x: auto;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-surface);
+  box-shadow: var(--cz-shadow-card);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--cz-font-family);
+}
+
+.th {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--cz-color-border);
+  background: var(--cz-color-bg-subtle);
+  color: var(--cz-color-text-soft);
+  font-size: 11px;
+  font-weight: var(--cz-weight-bold);
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--cz-color-border);
+  color: var(--cz-color-text);
+  font-size: 12.8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tr:last-child .td {
+  border-bottom: none;
+}
+
+.right {
+  text-align: right;
+}
+
+.sort {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.sort:hover,
+.sorted {
+  color: var(--cz-color-text);
+}
+
+.arrow {
+  display: inline-flex;
+  transition: transform 0.15s ease;
+}
+
+.up {
+  transform: rotate(180deg);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.tr.clickable:hover {
+  background: var(--cz-color-bg-subtle);
+}
+
+.clickable:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--cz-color-primary-tint);
+}
+
+.cards {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card,
+.emptyCard {
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-surface);
+}
+
+.card {
+  padding: 13px;
+  box-shadow: var(--cz-shadow-card);
+}
+
+.cardHead {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: var(--cz-color-text);
+  font-size: 13.5px;
+  font-weight: var(--cz-weight-bold);
+}
+
+.cardTitle {
+  min-width: 0;
+}
+
+.pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pair {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.pairLabel {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--cz-color-text-soft);
+}
+
+.pairValue {
+  min-width: 0;
+  font-size: 12.5px;
+  text-align: right;
+  color: var(--cz-color-text);
+  overflow-wrap: anywhere;
+}
+
+@media (width < 720px) {
+  .frame {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+  }
+}

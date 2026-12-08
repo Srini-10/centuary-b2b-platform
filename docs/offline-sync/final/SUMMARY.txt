@@ -1,0 +1,36 @@
+================================================================================
+OFFLINE SYNC V2 & CONNECTOR HARDENING: FINAL SUMMARY
+================================================================================
+TEST TOTALS:
+- API Tests: 16/17 files passed (219 passed, 1 skipped, 2 failed).
+  Failed: only the 2 known baseline order-flow tests (size/GSM & company sweep).
+- Connector Tests: 23 suites, 108 tests passed, 0 failed.
+- Rollback: Schema before Phase 1 and after rollback are IDENTICAL.
+- Prohibited Hooks: 0 test hooks, test headers, or crash flags in production.
+
+GIT LOG (-8):
+154bfc5 test(api): capture full raw evidence in 04e-real-crash-recovery.txt with stderr and retry log lines
+1e5587b test(api): Step 5 scenario (e2) orders A (create), A (alter), B (create) across no-company cycles and live recovery
+3258ad0 docs(offline-sync): clarify cancelled voucher lookup, alter/cancel idempotency, and duplicate create checks
+259b91d test(api): isolate real-legacy-connector company and assert expected writes and zero refusals
+080122e fix(tally-connector): harden pending-results.json persistence, dataDir resolution, and isolate test reports
+894b979 test(tally-connector): ensure verify-tally report files are cleaned up in after hook
+e45f3f6 test(api): port scenarios (c) and (f) to real connector crash recovery e2e harness
+b9f66a6 test(api): real connector crash recovery e2e suite covering lease re-claim, proactive lookup, disk persistence, and 503 retry budget
+
+DIFFSTAT (vs origin/main):
+143 files changed, 21931 insertions(+), 115 deletions(-)
+
+FINDINGS HEADLINES:
+- (a) Env vars: safe defaults, Windows service uses ProgramData, never cwd.
+- (b) Test hooks: zero hooks/headers reachable in shipped bundle.
+- (c) Legacy default: mode: 'legacy' default verified by unit tests.
+- (d) pending-results.json: atomic temp-rename; invalid/corrupt auto-recovery.
+- (e) Proactive lookup: prevents duplicate vouchers on retry; not_ready on timeout.
+- (f) Result statuses: clean mapping; failed NEVER reported for unreachability.
+- (g) Security audit: bearer tokens and credentials never logged.
+- (h) Unknown items: none.
+
+CRITICAL DEPLOYMENT BLOCKER:
+- Drop index app.tally_outbox_pending_status_idx BEFORE enabling offline_sync_v2.
+================================================================================

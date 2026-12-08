@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "Centuary x TallyPrime",
+    "description": "Test what the Centuary app sends to and reads from TallyPrime. Set the variables (Tally URL and company name) first. Run the folders in order. Written from the standard Tally XML format and not yet run against the client Tally: step \"DISCOVER\" confirms the field names.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "tallyUrl",
+      "value": "http://localhost:9000"
+    },
+    {
+      "key": "company",
+      "value": "Century Clothing Demo"
+    },
+    {
+      "key": "voucherNo",
+      "value": "2/26-27"
+    },
+    {
+      "key": "voucherDate",
+      "value": "20261011"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Is Tally reachable? (should say TallyPrime Server is Running)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{tallyUrl}}",
+          "host": [
+            "{{tallyUrl}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Read from Tally",
+      "item": [
+        {
+          "name": "Company details (seller details)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Company</TYPE><FETCH>Name,Address,StateName,Pincode,PhoneNumber,Email,IncomeTaxNumber,GSTRegistrationNumber</FETCH></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Feeds the Seller details card on the Tally page."
+          }
+        },
+        {
+          "name": "Sales ledgers (seller ledger dropdown)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Ledger</TYPE><CHILDOF>Sales Accounts</CHILDOF><BELONGSTO>Yes</BELONGSTO><FETCH>Name,Parent</FETCH></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Ledgers under Sales Accounts. \"Intra State Sales\" should be in the list."
+          }
+        },
+        {
+          "name": "Stock items (product \"Tally item\" dropdown)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Stock Item</TYPE><FETCH>Name,Parent,Category,BaseUnits</FETCH></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Item names must match exactly, e.g. \"Prince-91 (P)\"."
+          }
+        },
+        {
+          "name": "Stock categories (product \"Category\" dropdown)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Stock Category</TYPE><FETCH>Name,Parent</FETCH></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Feeds the Category dropdown on the product form."
+          }
+        },
+        {
+          "name": "Party ledgers",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Ledger</TYPE><FETCH>Name,Parent,Address,LedgerMobile,PartyGSTIN</FETCH></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Customer names in the app must equal a ledger name here, e.g. \"Jain Textiles\"."
+          }
+        },
+        {
+          "name": "DISCOVER: every field Tally holds on Sales Orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Voucher</TYPE><CHILDOF>Sales Order</CHILDOF><BELONGSTO>Yes</BELONGSTO><NATIVEMETHOD>*</NATIVEMETHOD></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Run this first. In the answer find your existing order (1/26-27) and note the exact tag names for Order no., Transporter Name, Delivery Place, Line / Agent Name. If they differ from TALLY_TAGS in packages/domain/src/tally-xml.ts, tell me."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Send to Tally",
+      "item": [
+        {
+          "name": "Create Sales Order ORD-TEST-001 (what the app sends on approval)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER>\n  <BODY><IMPORTDATA>\n    <REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME><STATICVARIABLES><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES></REQUESTDESC>\n    <REQUESTDATA><TALLYMESSAGE xmlns:UDF=\"TallyUDF\">\n      <VOUCHER VCHTYPE=\"Sales Order\" ACTION=\"Create\" OBJVIEW=\"Invoice Voucher View\">\n        <DATE>20261011</DATE>\n        <VOUCHERTYPENAME>Sales Order</VOUCHERTYPENAME>\n        \n        <PARTYLEDGERNAME>Jain Textiles</PARTYLEDGERNAME>\n        <BASICBUYERNAME>Jain Textiles</BASICBUYERNAME>\n        <PERSISTEDVIEW>Invoice Voucher View</PERSISTEDVIEW>\n        <ISINVOICE>Yes</ISINVOICE>\n        <REFERENCE>ORD-TEST-001</REFERENCE>\n        <BASICORDERREF>ORD-TEST-001</BASICORDERREF>\n        <BASICSHIPPEDBY>TEST Transport Co</BASICSHIPPEDBY>\n        <BASICFINALDESTINATION>TEST Godown, Salem</BASICFINALDESTINATION>\n        <BASICAGENTNAME>Jinesh Jain</BASICAGENTNAME>\n        <NARRATION>Delivery: Ready Delivery | Transport: TEST Transport Co | Customer remarks: Test order sent from the Centuary app | Volume discount (2%)</NARRATION>\n      <ALLINVENTORYENTRIES.LIST>\n        <STOCKITEMNAME>Prince-91 (P)</STOCKITEMNAME>\n        <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n        <RATE>75.00/Mtr</RATE>\n        <AMOUNT>75000.00</AMOUNT>\n        <ACTUALQTY> 1000.00 Mtr</ACTUALQTY>\n        <BILLEDQTY> 1000.00 Mtr</BILLEDQTY>\n        <BATCHALLOCATIONS.LIST>\n          <GODOWNNAME>Main Location</GODOWNNAME>\n          <BATCHNAME>&#4; Any</BATCHNAME>\n          <ORDERNO>ORD-TEST-001</ORDERNO>\n          <ORDERDUEDATE>20261011</ORDERDUEDATE>\n          <AMOUNT>75000.00</AMOUNT>\n          <ACTUALQTY> 1000.00 Mtr</ACTUALQTY>\n          <BILLEDQTY> 1000.00 Mtr</BILLEDQTY>\n        </BATCHALLOCATIONS.LIST>\n        <ACCOUNTINGALLOCATIONS.LIST>\n          <LEDGERNAME>Intra State Sales</LEDGERNAME>\n          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n          <AMOUNT>75000.00</AMOUNT>\n        </ACCOUNTINGALLOCATIONS.LIST>\n      </ALLINVENTORYENTRIES.LIST>\n      </VOUCHER>\n    </TALLYMESSAGE></REQUESTDATA>\n  </IMPORTDATA></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Tally auto-numbers the voucher. Then open it in Tally: Order no., Transporter Name, Delivery Place, Line / Agent Name and Narration should be filled."
+          }
+        },
+        {
+          "name": "Create Receipt (a payment recorded in the app)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER>\n  <BODY><IMPORTDATA>\n    <REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME><STATICVARIABLES><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES></REQUESTDESC>\n    <REQUESTDATA><TALLYMESSAGE xmlns:UDF=\"TallyUDF\">\n      <VOUCHER VCHTYPE=\"Receipt\" ACTION=\"Create\">\n        <DATE>20261011</DATE>\n        <VOUCHERTYPENAME>Receipt</VOUCHERTYPENAME>\n        \n        <PARTYLEDGERNAME>Jain Textiles</PARTYLEDGERNAME>\n        <NARRATION>UPI/TEST0001 - recorded in Centuary app</NARRATION>\n        <ALLLEDGERENTRIES.LIST>\n          <LEDGERNAME>Jain Textiles</LEDGERNAME>\n          <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n          <AMOUNT>5000.00</AMOUNT>\n          <BILLALLOCATIONS.LIST>\n            <NAME>INV-TEST-1</NAME>\n            <BILLTYPE>Agst Ref</BILLTYPE>\n            <AMOUNT>5000.00</AMOUNT>\n          </BILLALLOCATIONS.LIST>\n        </ALLLEDGERENTRIES.LIST>\n        <ALLLEDGERENTRIES.LIST>\n          <LEDGERNAME>Cash</LEDGERNAME>\n          <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n          <AMOUNT>-5000.00</AMOUNT>\n        </ALLLEDGERENTRIES.LIST>\n      </VOUCHER>\n    </TALLYMESSAGE></REQUESTDATA>\n  </IMPORTDATA></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Posts Rs. 5,000 from Jain Textiles against reference INV-TEST-1 into the Cash ledger. Change the ledger if you bank differently."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check and clean up",
+      "item": [
+        {
+          "name": "Check: list Sales Orders (is ORD-TEST-001 there?)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Voucher</TYPE><CHILDOF>Sales Order</CHILDOF><BELONGSTO>Yes</BELONGSTO><NATIVEMETHOD>*</NATIVEMETHOD></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Same request as the discover step. Look for ORD-TEST-001 and the voucher number Tally gave it."
+          }
+        },
+        {
+          "name": "Check: list Receipts (is the test receipt there?)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><VERSION>1</VERSION><TALLYREQUEST>Export</TALLYREQUEST><TYPE>Collection</TYPE><ID>CZ Collection</ID></HEADER>\n  <BODY><DESC>\n    <STATICVARIABLES><SVEXPORTFORMAT>$$SysName:XML</SVEXPORTFORMAT><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES>\n    <TDL><TDLMESSAGE>\n      <COLLECTION NAME=\"CZ Collection\" ISMODIFY=\"No\"><TYPE>Voucher</TYPE><CHILDOF>Receipt</CHILDOF><BELONGSTO>Yes</BELONGSTO><NATIVEMETHOD>*</NATIVEMETHOD></COLLECTION>\n    </TDLMESSAGE></TDL>\n  </DESC></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Receipts entered in Tally come back to the app the same way."
+          }
+        },
+        {
+          "name": "Clean up: delete the test Sales Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "<ENVELOPE>\n  <HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER>\n  <BODY><IMPORTDATA>\n    <REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME><STATICVARIABLES><SVCURRENTCOMPANY>{{company}}</SVCURRENTCOMPANY></STATICVARIABLES></REQUESTDESC>\n    <REQUESTDATA><TALLYMESSAGE xmlns:UDF=\"TallyUDF\">\n      <VOUCHER DATE=\"{{voucherDate}}\" TAGNAME=\"Voucher Number\" TAGVALUE=\"{{voucherNo}}\" VCHTYPE=\"Sales Order\" ACTION=\"Delete\">\n        <DATE>{{voucherDate}}</DATE>\n        <VOUCHERTYPENAME>Sales Order</VOUCHERTYPENAME>\n        <VOUCHERNUMBER>{{voucherNo}}</VOUCHERNUMBER>\n      </VOUCHER>\n    </TALLYMESSAGE></REQUESTDATA>\n  </IMPORTDATA></BODY>\n</ENVELOPE>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{tallyUrl}}",
+              "host": [
+                "{{tallyUrl}}"
+              ]
+            },
+            "description": "Set voucherNo and voucherDate (YYYYMMDD) to what step 20 shows, then run."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.section {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.stacked {
+  margin-top: 0;
+}
+
+.flush {
+  margin-top: 0;
+  padding-top: 12px;
+}
+
+.dashed {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top-style: dashed;
+}

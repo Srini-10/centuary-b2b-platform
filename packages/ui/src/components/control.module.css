@@ -1,0 +1,41 @@
+.control {
+  width: 100%;
+  height: var(--cz-space-control-h);
+  padding: 0 12px;
+  border: 1px solid var(--cz-color-border-strong);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-color-text);
+  font-family: var(--cz-font-family);
+  font-size: 13px;
+  outline: none;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+.control:focus,
+.open {
+  border-color: var(--cz-color-primary);
+  box-shadow: 0 0 0 3px var(--cz-color-primary-tint);
+}
+
+.control:disabled {
+  opacity: 0.55;
+}
+
+.invalid,
+.invalid:focus {
+  border-color: var(--cz-color-error);
+}
+
+.invalid:focus {
+  box-shadow: 0 0 0 3px var(--cz-color-error-bg);
+}
+
+@media (width < 1024px) {
+  .control {
+    height: 44px;
+    font-size: 14px;
+  }
+}

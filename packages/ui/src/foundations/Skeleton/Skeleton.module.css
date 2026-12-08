@@ -1,0 +1,145 @@
+.skeleton {
+  flex-shrink: 0;
+  width: var(--sk-w);
+  height: var(--sk-h);
+  border-radius: var(--sk-r);
+  background: linear-gradient(90deg, var(--cz-color-skeleton) 25%, var(--cz-color-skeleton-hi) 37%, var(--cz-color-skeleton) 63%);
+  background-size: 400% 100%;
+  animation: czshimmer 1.4s ease-in-out infinite;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: var(--sk-card-h, auto);
+  padding: var(--cz-space-card-pad);
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-surface);
+  box-shadow: var(--cz-shadow-card);
+}
+
+.head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+:global([data-theme='modern']) .tile > * {
+  border-radius: 12px;
+}
+
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--min), 1fr));
+  gap: var(--cz-space-gap);
+}
+
+.tableFrame {
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-surface);
+  box-shadow: var(--cz-shadow-card);
+  overflow: hidden;
+}
+
+.tableHead,
+.tableRow {
+  display: grid;
+  grid-template-columns: repeat(var(--sk-cols, 6), minmax(0, 1fr));
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.tableHead {
+  border-bottom: 1px solid var(--cz-color-border);
+  background: var(--cz-color-bg-subtle);
+}
+
+.tableRow {
+  border-bottom: 1px solid var(--cz-color-border);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.queueHead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.queueRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.queueText {
+  display: flex;
+  flex: 1;
+  min-width: 180px;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.queueActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.detailStack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tallyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (width < 1024px) {
+  .tallyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width < 720px) {
+  .detailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tableHead,
+  .tableRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tableHead > :nth-child(n + 4),
+  .tableRow > :nth-child(n + 4) {
+    display: none;
+  }
+}

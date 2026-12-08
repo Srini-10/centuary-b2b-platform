@@ -1,0 +1,489 @@
+.pad {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  padding: 2px 0;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 720px;
+  min-height: 980px;
+  padding: 12px 14px;
+  border: 1px solid var(--cz-extra-paper-rule);
+  background: var(--cz-extra-white);
+  box-shadow: var(--cz-extra-shadow-paper);
+  color: var(--cz-extra-pad-ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topTitle {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.einvoiceBar {
+  display: grid;
+  grid-template-columns: 116px 1fr 116px;
+  align-items: end;
+  margin-bottom: 2px;
+}
+
+.einvoiceTitle {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.einvoiceBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.einvoiceMetaRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+.einvoiceMetaLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.irnRow {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  word-break: break-all;
+}
+
+.qrBox {
+  flex: 0 0 auto;
+  background: var(--cz-extra-white);
+}
+
+.qrImg {
+  display: block;
+  width: 116px;
+  height: 116px;
+}
+
+.frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border: 1px solid var(--cz-extra-paper-rule);
+  background: var(--cz-extra-white);
+}
+
+.headerSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+}
+
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+}
+
+.sellerCell {
+  padding: 5px 8px 6px;
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.sellerWithLogo {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.logoCol {
+  flex: 0 0 46px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.logoImg {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.logoBrand {
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.sellerBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.sellerName {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.buyerCell {
+  flex: 1;
+  padding: 5px 8px 6px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.buyerName {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.kvLine {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.metaCell {
+  min-width: 0;
+  padding: 2px 6px 3px;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+}
+
+.splitInvCell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lastRight {
+  border-right: none;
+}
+
+.cellLabel {
+  color: var(--cz-extra-pad-ink);
+  font-size: 8.5px;
+  line-height: 1.2;
+}
+
+.metaVal {
+  overflow: hidden;
+  min-height: 16px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.metaBold {
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--cz-extra-pad-soft);
+  font-weight: 400;
+}
+
+.input {
+  width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--cz-extra-pad-ink);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.inputBold {
+  font-weight: 700;
+}
+
+.agentCell {
+  padding: 3px 6px 4px;
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+}
+
+.agentVal {
+  min-height: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.rightSpacer {
+  flex: 1;
+}
+
+.goodsWrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.goodsHead,
+.goodsRow,
+.goodsFiller,
+.totalRow {
+  display: grid;
+  grid-template-columns: 26px 42px 32px minmax(160px, 1fr) 56px 76px 54px 32px 82px;
+}
+
+.goodsHead {
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+}
+
+.th {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 4px;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.td {
+  min-width: 0;
+  padding: 2px 4px;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.goodsFiller {
+  flex: 1;
+  min-height: 60px;
+}
+
+.totalRow {
+  border-top: 1px solid var(--cz-extra-paper-rule);
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+}
+
+.grandTotal {
+  font-size: 11px;
+}
+
+.empty {
+  padding: 18px 8px;
+  color: var(--cz-extra-pad-soft);
+  font-size: 11px;
+  text-align: center;
+}
+
+.ctr {
+  text-align: center;
+}
+
+.rt {
+  text-align: right;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.boldItalic {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.subTotalRule {
+  border-top: 1px solid var(--cz-extra-paper-rule);
+}
+
+.lessLabel {
+  float: left;
+  font-weight: 400;
+}
+
+.packedNote {
+  margin-top: 3px;
+  color: var(--cz-extra-pad-soft);
+  font-size: 9px;
+}
+
+.advanceSummaryLine {
+  margin-top: 3px;
+  font-size: 9.5px;
+}
+
+.jurisdiction {
+  margin-top: 5px;
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.wordsBlock {
+  padding: 4px 8px 6px;
+}
+
+.wordsTop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+}
+
+.eoe {
+  font-style: italic;
+}
+
+.wordsVal {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.hsnTableIgst {
+  display: grid;
+  grid-template-columns: 1fr 90px 56px 80px 90px;
+  border-top: 1px solid var(--cz-extra-paper-rule);
+}
+
+.hsnTableCgst {
+  display: grid;
+  grid-template-columns: 1fr 86px 52px 76px 52px 76px 88px;
+  border-top: 1px solid var(--cz-extra-paper-rule);
+}
+
+.hsnTh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 4px;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.hsnSpan2 {
+  grid-row: span 2;
+}
+
+.hsnColSpan2 {
+  grid-column: span 2;
+}
+
+.hsnTd {
+  padding: 2px 4px;
+  border-right: 1px solid var(--cz-extra-paper-rule);
+  border-bottom: 1px solid var(--cz-extra-paper-rule);
+  font-size: 9.5px;
+}
+
+.taxWords {
+  padding: 4px 8px;
+  font-size: 9.5px;
+}
+
+.narration {
+  padding: 4px 8px;
+  border-top: 1px solid var(--cz-extra-paper-rule);
+  font-size: 9.5px;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 4px;
+}
+
+.footerLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3px 8px 6px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.panRow {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  margin-bottom: 6px;
+}
+
+.declLabel {
+  text-decoration: underline;
+}
+
+.footerRight {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.bankBox {
+  padding: 0 8px 4px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.bankRow {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+}
+
+.signBox {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--cz-extra-paper-rule);
+  border-left: 1px solid var(--cz-extra-paper-rule);
+  font-size: 9.5px;
+  text-align: right;
+}
+
+.signLabel {
+  padding-top: 14px;
+}
+
+.computerGen {
+  margin-top: 4px;
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.settlementStrip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px dashed var(--cz-extra-paper-rule);
+  font-size: 11px;
+}

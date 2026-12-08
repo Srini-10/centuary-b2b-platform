@@ -1,0 +1,29 @@
+appId: com.centuary.business
+---
+# Centuary B2B Mobile App — Agent Journey Subflow
+- launchApp
+- tapOn: "Agent"
+- tapOn: "Agent login ID"
+- inputText: "AGT-1001"
+- hideKeyboard
+- tapOn: "Password"
+- inputText: "Agent@123"
+- hideKeyboard
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "Centuary Agent"
+    timeout: 15000
+- assertVisible: "New order"
+- tapOn: "Orders"
+- extendedWaitUntil:
+    visible: "Orders"
+    timeout: 8000
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Centuary Agent"
+    timeout: 8000
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Agent login ID"
+    timeout: 8000
+

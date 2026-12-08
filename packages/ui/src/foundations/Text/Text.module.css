@@ -1,0 +1,56 @@
+.text {
+  font-size: var(--size);
+  color: var(--cz-color-text);
+}
+
+.mid {
+  color: var(--cz-color-text-mid);
+}
+
+.soft {
+  color: var(--cz-color-text-soft);
+}
+
+.faint {
+  color: var(--cz-color-text-faint);
+}
+
+.primary {
+  color: var(--cz-color-primary);
+}
+
+.medium {
+  font-weight: var(--cz-weight-med);
+}
+
+.semi {
+  font-weight: var(--cz-weight-semi);
+}
+
+.bold {
+  font-weight: var(--cz-weight-bold);
+}
+
+.snug {
+  line-height: 1.45;
+}
+
+.relaxed {
+  line-height: 1.5;
+}
+
+.loose {
+  line-height: 1.6;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+}
+
+.pending {
+  color: var(--cz-color-pending);
+}
+
+.wrap {
+  white-space: normal;
+}

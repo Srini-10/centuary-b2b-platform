@@ -1,0 +1,932 @@
+{
+ "role": "customer",
+ "session": {
+  "user": {
+   "id": "2ff785f3-621d-5f2e-aac1-375fcbd8a062",
+   "kind": "customer",
+   "role": "customer",
+   "roleLabel": "Customer",
+   "name": "Sri Lakshmi Textiles",
+   "loginId": "CUST-2001",
+   "mustChangePassword": false,
+   "nav": [],
+   "can": [],
+   "companies": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Centuary Processing Mills"
+    },
+    {
+     "id": "c00ead41-00b3-4623-bcc6-2a44eda56b1c",
+     "name": "Centuary Weaving Mills"
+    }
+   ],
+   "defaultCompanyId": "00000000-0000-4000-8000-000000000001"
+  },
+  "accessToken": "test-access",
+  "refreshToken": "test-refresh",
+  "expiresIn": 900
+ },
+ "company": "00000000-0000-4000-8000-000000000001",
+ "responses": {
+  "GET /v1/auth/me": {
+   "status": 200,
+   "body": {
+    "user": {
+     "id": "2ff785f3-621d-5f2e-aac1-375fcbd8a062",
+     "kind": "customer",
+     "role": "customer",
+     "roleLabel": "Customer",
+     "name": "Sri Lakshmi Textiles",
+     "loginId": "CUST-2001",
+     "mustChangePassword": false,
+     "nav": [],
+     "can": [],
+     "companies": [
+      {
+       "id": "00000000-0000-4000-8000-000000000001",
+       "name": "Centuary Processing Mills"
+      },
+      {
+       "id": "c00ead41-00b3-4623-bcc6-2a44eda56b1c",
+       "name": "Centuary Weaving Mills"
+      }
+     ],
+     "defaultCompanyId": "00000000-0000-4000-8000-000000000001"
+    }
+   }
+  },
+  "GET /v1/catalog": {
+   "status": 200,
+   "body": {
+    "categories": [
+     {
+      "id": "2bb8cc2d-6516-59f3-aa72-e252c4cae0d8",
+      "name": "Cotton Poplin"
+     },
+     {
+      "id": "380ec53b-a63a-4188-b854-a2c8adfc4a68",
+      "name": "Greige Fabrics"
+     },
+     {
+      "id": "5de1db11-c89f-4931-a4e7-4c3fcf3ee5a8",
+      "name": "Sheeting"
+     },
+     {
+      "id": "019b1c23-577e-5fa1-8698-35f40e46fa05",
+      "name": "Voile"
+     },
+     {
+      "id": "d43bf9ee-8d26-538e-8b8f-c9d38977d58d",
+      "name": "Linen Blend"
+     },
+     {
+      "id": "554af6ff-2d92-5e33-8f70-36886af86c83",
+      "name": "Rayon"
+     },
+     {
+      "id": "b700c6b3-d098-53ed-8cba-9d31f5622b3b",
+      "name": "Grey Fabric"
+     },
+     {
+      "id": "dd3dcabb-5e52-5bd1-8daf-02aae758d482",
+      "name": "Shirting"
+     },
+     {
+      "id": "e224d231-6117-58e9-9215-f0992ba2c7c5",
+      "name": "Suiting"
+     }
+    ],
+    "products": [
+     {
+      "id": "ff8d6b96-d07f-5f2e-9018-ac08f3850e95",
+      "shortNo": "CP-40-PRM",
+      "name": "Premium Cotton Poplin 40s",
+      "categoryId": "2bb8cc2d-6516-59f3-aa72-e252c4cae0d8",
+      "wth": 2.4,
+      "unit": "Meters",
+      "price": 118,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5208",
+      "colors": [
+       "White",
+       "Sky Blue",
+       "Beige"
+      ],
+      "sizes": [
+       "44\"",
+       "58\""
+      ],
+      "gsm": [
+       95,
+       105
+      ],
+      "description": "Combed 40s count poplin with soft finish, ideal for shirting and kurtas.",
+      "imageUrl": null
+     },
+     {
+      "id": "37abf414-5207-508d-b32b-069a9dd50558",
+      "shortNo": "CP-60-FIN",
+      "name": "Cotton Poplin 60s Fine",
+      "categoryId": "2bb8cc2d-6516-59f3-aa72-e252c4cae0d8",
+      "wth": 2.2,
+      "unit": "Meters",
+      "price": 142,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5208",
+      "colors": [
+       "White",
+       "Ivory",
+       "Powder Pink"
+      ],
+      "sizes": [
+       "44\"",
+       "58\""
+      ],
+      "gsm": [
+       88,
+       96
+      ],
+      "description": "Fine 60s poplin with a smooth drape for premium apparel.",
+      "imageUrl": null
+     },
+     {
+      "id": "de23e225-fd10-5043-89cd-4f3110297093",
+      "shortNo": "VL-80",
+      "name": "Cotton Voile 80s",
+      "categoryId": "019b1c23-577e-5fa1-8698-35f40e46fa05",
+      "wth": 1.8,
+      "unit": "Meters",
+      "price": 96,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5208",
+      "colors": [
+       "White",
+       "Cream"
+      ],
+      "sizes": [
+       "44\""
+      ],
+      "gsm": [
+       68,
+       74
+      ],
+      "description": "Sheer 80s voile, loom finished, suited to dupattas and linings.",
+      "imageUrl": null
+     },
+     {
+      "id": "7e3171d1-c2b9-5375-b03a-6963d1344c94",
+      "shortNo": "VL-DP",
+      "name": "Dyed Voile Prints",
+      "categoryId": "019b1c23-577e-5fa1-8698-35f40e46fa05",
+      "wth": 1.8,
+      "unit": "Meters",
+      "price": 124,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5208",
+      "colors": [
+       "Indigo",
+       "Rust",
+       "Olive"
+      ],
+      "sizes": [
+       "44\""
+      ],
+      "gsm": [
+       72
+      ],
+      "description": "Reactive dyed printed voile in seasonal shades.",
+      "imageUrl": null
+     },
+     {
+      "id": "29d100c6-6b81-54ea-a9da-7cb8bcd8cb13",
+      "shortNo": "LB-25",
+      "name": "Linen Blend 25 Lea",
+      "categoryId": "d43bf9ee-8d26-538e-8b8f-c9d38977d58d",
+      "wth": 2.9,
+      "unit": "Meters",
+      "price": 210,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5309",
+      "colors": [
+       "Natural",
+       "Ecru",
+       "Charcoal"
+      ],
+      "sizes": [
+       "58\""
+      ],
+      "gsm": [
+       135
+      ],
+      "description": "25 lea linen-viscose blend with slub texture.",
+      "imageUrl": null
+     },
+     {
+      "id": "024a1c62-05af-509c-a7a5-8aa0a6b7c6df",
+      "shortNo": "LB-40",
+      "name": "Linen Cotton 40 Lea",
+      "categoryId": "d43bf9ee-8d26-538e-8b8f-c9d38977d58d",
+      "wth": 2.7,
+      "unit": "Meters",
+      "price": 265,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5309",
+      "colors": [
+       "Natural",
+       "White"
+      ],
+      "sizes": [
+       "58\""
+      ],
+      "gsm": [
+       128
+      ],
+      "description": "40 lea linen-cotton, enzyme washed for softness.",
+      "imageUrl": null
+     },
+     {
+      "id": "ed9916e8-5dfe-5f5e-9b83-3298a9e469aa",
+      "shortNo": "RY-140",
+      "name": "Rayon Challis 140 GSM",
+      "categoryId": "554af6ff-2d92-5e33-8f70-36886af86c83",
+      "wth": 2,
+      "unit": "Meters",
+      "price": 88,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5408",
+      "colors": [
+       "Mustard",
+       "Teal",
+       "Maroon",
+       "Black"
+      ],
+      "sizes": [
+       "44\""
+      ],
+      "gsm": [
+       140
+      ],
+      "description": "Fluid rayon challis for dresses and ethnic wear.",
+      "imageUrl": null
+     },
+     {
+      "id": "8d75992c-2f1c-56da-8293-038c77ca4f7b",
+      "shortNo": "RY-SLB",
+      "name": "Rayon Slub Dyed",
+      "categoryId": "554af6ff-2d92-5e33-8f70-36886af86c83",
+      "wth": 2.1,
+      "unit": "Meters",
+      "price": 104,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5408",
+      "colors": [
+       "Bottle Green",
+       "Wine",
+       "Navy"
+      ],
+      "sizes": [
+       "44\"",
+       "58\""
+      ],
+      "gsm": [
+       150
+      ],
+      "description": "Slub-textured dyed rayon with matte finish.",
+      "imageUrl": null
+     },
+     {
+      "id": "21f1d365-0bc8-56e2-825f-39aa6ea6a13e",
+      "shortNo": "GF-63",
+      "name": "Grey Fabric 63\" PC",
+      "categoryId": "b700c6b3-d098-53ed-8cba-9d31f5622b3b",
+      "wth": 3.1,
+      "unit": "Meters",
+      "price": 72,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5210",
+      "colors": [
+       "Grey (loom state)"
+      ],
+      "sizes": [
+       "63\""
+      ],
+      "gsm": [
+       110
+      ],
+      "description": "Poly-cotton grey fabric for processing and job work.",
+      "imageUrl": null
+     },
+     {
+      "id": "c7411654-27e0-50d9-a0d3-c74f4304d1c1",
+      "shortNo": "GF-96",
+      "name": "Grey Sheeting 96\"",
+      "categoryId": "b700c6b3-d098-53ed-8cba-9d31f5622b3b",
+      "wth": 3.4,
+      "unit": "Meters",
+      "price": 85,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5210",
+      "colors": [
+       "Grey (loom state)"
+      ],
+      "sizes": [
+       "96\""
+      ],
+      "gsm": [
+       125
+      ],
+      "description": "Wide-width grey sheeting for home textiles.",
+      "imageUrl": null
+     },
+     {
+      "id": "0157d383-9878-53ca-a4b6-dbb2e75f74dc",
+      "shortNo": "SH-OXF",
+      "name": "Oxford Shirting",
+      "categoryId": "dd3dcabb-5e52-5bd1-8daf-02aae758d482",
+      "wth": 2.5,
+      "unit": "Meters",
+      "price": 156,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5513",
+      "colors": [
+       "Sky",
+       "Lilac",
+       "Mint"
+      ],
+      "sizes": [
+       "58\""
+      ],
+      "gsm": [
+       130
+      ],
+      "description": "Classic oxford weave shirting with two-tone effect.",
+      "imageUrl": null
+     },
+     {
+      "id": "0020087a-1a7e-5f20-b49e-7fc20c08a7c8",
+      "shortNo": "SH-YDC",
+      "name": "Yarn Dyed Checks Shirting",
+      "categoryId": "dd3dcabb-5e52-5bd1-8daf-02aae758d482",
+      "wth": 2.5,
+      "unit": "Meters",
+      "price": 172,
+      "gstRate": 5,
+      "batchEnabled": true,
+      "batch": "5513",
+      "colors": [
+       "Blue Check",
+       "Green Check"
+      ],
+      "sizes": [
+       "58\""
+      ],
+      "gsm": [
+       125
+      ],
+      "description": "Yarn-dyed twill checks for premium shirting lines.",
+      "imageUrl": null
+     },
+     {
+      "id": "6374a0e7-7312-58cc-b430-b18ce40fa813",
+      "shortNo": "ST-PV",
+      "name": "Poly Viscose Suiting",
+      "categoryId": "e224d231-6117-58e9-9215-f0992ba2c7c5",
+      "wth": 3,
+      "unit": "Meters",
+      "price": 198,
+      "gstRate": 12,
+      "batchEnabled": true,
+      "batch": "5515",
+      "colors": [
+       "Charcoal",
+       "Navy",
+       "Steel Grey"
+      ],
+      "sizes": [
+       "58\""
+      ],
+      "gsm": [
+       210
+      ],
+      "description": "PV suiting with crease-resistant finish.",
+      "imageUrl": null
+     },
+     {
+      "id": "e0e86f81-696c-46e7-8131-bc2c6b323d58",
+      "shortNo": "WV-GR-60",
+      "name": "Greige Cambric 60s",
+      "categoryId": "380ec53b-a63a-4188-b854-a2c8adfc4a68",
+      "wth": 1.1,
+      "unit": "Meters",
+      "price": 64,
+      "gstRate": 5,
+      "batchEnabled": false,
+      "batch": "5208",
+      "colors": [
+       "Natural"
+      ],
+      "sizes": [
+       "44\"",
+       "63\""
+      ],
+      "gsm": [
+       80
+      ],
+      "description": "Loom-state cambric for dyeing and printing.",
+      "imageUrl": null
+     },
+     {
+      "id": "d93bb52b-1fa8-4605-81e9-aded6876eb63",
+      "shortNo": "WV-GR-2020",
+      "name": "Greige Sheeting 20s × 20s",
+      "categoryId": "380ec53b-a63a-4188-b854-a2c8adfc4a68",
+      "wth": 1.6,
+      "unit": "Meters",
+      "price": 72,
+      "gstRate": 5,
+      "batchEnabled": false,
+      "batch": "5209",
+      "colors": [
+       "Natural"
+      ],
+      "sizes": [
+       "63\"",
+       "90\""
+      ],
+      "gsm": [
+       140
+      ],
+      "description": "Heavy greige sheeting in 20s count.",
+      "imageUrl": null
+     },
+     {
+      "id": "499aa846-b80c-4c80-b70c-c3ef4b0baa47",
+      "shortNo": "WV-SH-90",
+      "name": "Double Bed Sheeting 90\"",
+      "categoryId": "5de1db11-c89f-4931-a4e7-4c3fcf3ee5a8",
+      "wth": 2.3,
+      "unit": "Meters",
+      "price": 168,
+      "gstRate": 5,
+      "batchEnabled": false,
+      "batch": "6302",
+      "colors": [
+       "White",
+       "Ivory"
+      ],
+      "sizes": [
+       "90\"",
+       "108\""
+      ],
+      "gsm": [
+       150,
+       170
+      ],
+      "description": "Wide sheeting woven for double bed linen.",
+      "imageUrl": null
+     }
+    ],
+    "widths": [
+     "1.1",
+     "1.6",
+     "1.8",
+     "2",
+     "2.1",
+     "2.2",
+     "2.3",
+     "2.4",
+     "2.5",
+     "2.7",
+     "2.9",
+     "3",
+     "3.1",
+     "3.4"
+    ]
+   }
+  },
+  "GET /v1/cart": {
+   "status": 200,
+   "body": {
+    "lines": [],
+    "checkout": {
+     "customerId": null,
+     "payMode": "Normal",
+     "deliveryMode": "Ready Delivery",
+     "deliveryDate": null,
+     "transport": "",
+     "deliveryPlace": "",
+     "remarks": ""
+    },
+    "offers": [
+     {
+      "id": "07f29474-e80c-5b2c-8c84-e6b4923bd46a",
+      "label": "Proforma advance — 5% off",
+      "minAmount": 100000,
+      "pct": 5
+     },
+     {
+      "id": "d58caeea-c7eb-52ac-a1e6-6e4a44a34790",
+      "label": "Bulk proforma — 7% off",
+      "minAmount": 300000,
+      "pct": 7
+     }
+    ],
+    "editing": null
+   }
+  },
+  "GET /v1/me/orders": {
+   "status": 200,
+   "body": {
+    "items": [
+     {
+      "id": "d3cd4708-a78d-5b0f-a079-df9ecf1d9871",
+      "ref": "ORD-1041",
+      "placedAt": "2026-08-12T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 2,
+      "value": 112367,
+      "status": "Approved"
+     },
+     {
+      "id": "6bc44c13-f6b3-5023-a9ab-1584455d8684",
+      "ref": "ORD-1040",
+      "placedAt": "2026-08-11T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 1,
+      "value": 81497,
+      "status": "Pending Approval"
+     },
+     {
+      "id": "9e38b0d2-c137-522b-8156-f332fa9dc043",
+      "ref": "ORD-1037",
+      "placedAt": "2026-08-06T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 3,
+      "value": 149210,
+      "status": "Approved"
+     },
+     {
+      "id": "850ea0e7-fed3-5cf8-943f-5d973a0f9bb6",
+      "ref": "ORD-1034",
+      "placedAt": "2026-07-30T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 1,
+      "value": 76064,
+      "status": "Dispatched"
+     },
+     {
+      "id": "26afe2aa-6d68-512e-9a7f-43626c13bdea",
+      "ref": "ORD-1031",
+      "placedAt": "2026-07-15T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 2,
+      "value": 157562,
+      "status": "Invoice Generated"
+     },
+     {
+      "id": "3a37c780-605d-59dc-95bf-aaee0f6e52e1",
+      "ref": "ORD-1025",
+      "placedAt": "2026-06-09T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 1,
+      "value": 85613,
+      "status": "Closed"
+     }
+    ],
+    "total": 6
+   }
+  },
+  "GET /v1/me/requests": {
+   "status": 200,
+   "body": {
+    "samples": [
+     {
+      "id": "f7405411-0016-549d-9654-13daa6fb0b97",
+      "ref": "SMP-3012",
+      "createdAt": "2026-08-12T04:30:00.000Z",
+      "forSelf": false,
+      "customerId": "ae534dde-f19e-5bf9-bf01-8c124d70dc60",
+      "business": "Sri Lakshmi Textiles",
+      "agentId": "e5b38a0b-8145-5a4f-900b-9db15d4c2e87",
+      "agentName": "Ramesh Kumar",
+      "notes": "Buyer wants to check the shade before a bulk order.",
+      "raisedBy": "Sri Lakshmi Textiles",
+      "products": [
+       {
+        "id": "0157d383-9878-53ca-a4b6-dbb2e75f74dc",
+        "name": "Oxford Shirting"
+       },
+       {
+        "id": "ed9916e8-5dfe-5f5e-9b83-3298a9e469aa",
+        "name": "Rayon Challis 140 GSM"
+       }
+      ],
+      "colour": "",
+      "status": "Requested"
+     }
+    ],
+    "pricelists": []
+   }
+  },
+  "GET /v1/me/customer-home": {
+   "status": 200,
+   "body": {
+    "activeOrders": 5,
+    "outstanding": 78781,
+    "recentOrders": [
+     {
+      "id": "d3cd4708-a78d-5b0f-a079-df9ecf1d9871",
+      "ref": "ORD-1041",
+      "placedAt": "2026-08-12T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 2,
+      "value": 112367,
+      "status": "Approved"
+     },
+     {
+      "id": "6bc44c13-f6b3-5023-a9ab-1584455d8684",
+      "ref": "ORD-1040",
+      "placedAt": "2026-08-11T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 1,
+      "value": 81497,
+      "status": "Pending Approval"
+     },
+     {
+      "id": "9e38b0d2-c137-522b-8156-f332fa9dc043",
+      "ref": "ORD-1037",
+      "placedAt": "2026-08-06T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 3,
+      "value": 149210,
+      "status": "Approved"
+     },
+     {
+      "id": "850ea0e7-fed3-5cf8-943f-5d973a0f9bb6",
+      "ref": "ORD-1034",
+      "placedAt": "2026-07-30T04:30:00.000Z",
+      "business": "Sri Lakshmi Textiles",
+      "itemCount": 1,
+      "value": 76064,
+      "status": "Dispatched"
+     }
+    ]
+   }
+  },
+  "GET /v1/me/customer-profile": {
+   "status": 200,
+   "body": {
+    "loginId": "CUST-2001",
+    "business": "Sri Lakshmi Textiles",
+    "contact": "Venkatesh R",
+    "mobile": "+91 94433 18276",
+    "email": "srilakshmitex@gmail.com",
+    "gstNo": "33AABFS1429B1Z5",
+    "address": "12/4 Brough Road, Erode – 638001",
+    "city": "Erode – 638001",
+    "memberSince": "2025-02-14T00:00:00.000Z",
+    "agent": {
+     "name": "Ramesh Kumar",
+     "agency": "Ramesh Textile Agency",
+     "mobile": "+91 98430 12345",
+     "territory": "Erode"
+    }
+   }
+  },
+  "GET /v1/me/invoices": {
+   "status": 200,
+   "body": {
+    "items": [
+     {
+      "id": "179929e5-c3af-5bc0-9244-0410b7e6ca85",
+      "number": "INV-8805",
+      "date": "2026-07-17T04:30:00.000Z",
+      "orderRef": "ORD-1031",
+      "customerId": "ae534dde-f19e-5bf9-bf01-8c124d70dc60",
+      "business": "Sri Lakshmi Textiles",
+      "total": 157562,
+      "paid": 78781,
+      "payStatus": "Partially Paid",
+      "reminder": {
+       "days": 30,
+       "left": -56,
+       "tone": "overdue",
+       "text": "56 days overdue",
+       "dueAt": "2026-08-16T04:30:00.000Z",
+       "amount": 78781
+      }
+     },
+     {
+      "id": "ae1e13c9-e431-5567-8caa-c0e715c48931",
+      "number": "INV-8801",
+      "date": "2026-06-11T04:30:00.000Z",
+      "orderRef": "ORD-1025",
+      "customerId": "ae534dde-f19e-5bf9-bf01-8c124d70dc60",
+      "business": "Sri Lakshmi Textiles",
+      "total": 85613,
+      "paid": 85613,
+      "payStatus": "Verified",
+      "reminder": null
+     }
+    ],
+    "remindersOn": true
+   }
+  },
+  "GET /v1/me/orders/d3cd4708-a78d-5b0f-a079-df9ecf1d9871": {
+   "status": 200,
+   "body": {
+    "id": "d3cd4708-a78d-5b0f-a079-df9ecf1d9871",
+    "ref": "ORD-1041",
+    "requestNo": "REQ-1041",
+    "version": 3,
+    "status": "Approved",
+    "placedAt": "2026-08-12T04:30:00.000Z",
+    "placedBy": "Customer",
+    "partial": false,
+    "payMode": "Normal",
+    "proforma": null,
+    "rejectReason": "",
+    "holdReason": "",
+    "lr": "",
+    "cutLength": 30,
+    "deliveryMode": "Ready Delivery",
+    "deliveryDate": null,
+    "expectedDelivery": null,
+    "transport": "",
+    "deliveryPlace": "",
+    "remarks": "",
+    "withdrawn": false,
+    "tally": null,
+    "slips": [],
+    "documents": [],
+    "proformaSlipId": null,
+    "proformaDue": 112367,
+    "advance": null,
+    "customer": {
+     "id": "ae534dde-f19e-5bf9-bf01-8c124d70dc60",
+     "business": "Sri Lakshmi Textiles",
+     "contact": "Venkatesh R",
+     "mobile": "+91 94433 18276",
+     "gstNo": "33AABFS1429B1Z5",
+     "address": "12/4 Brough Road, Erode – 638001"
+    },
+    "agent": {
+     "id": "e5b38a0b-8145-5a4f-900b-9db15d4c2e87",
+     "name": "Ramesh Kumar",
+     "territory": "Erode"
+    },
+    "lines": [
+     {
+      "id": "68d3d8d0-1e3f-4164-87c4-3383a89120fe",
+      "productId": "ff8d6b96-d07f-5f2e-9018-ac08f3850e95",
+      "name": "Premium Cotton Poplin 40s",
+      "shortNo": "CP-40-PRM",
+      "unit": "Meters",
+      "color": "White",
+      "size": "58\"",
+      "gsm": 105,
+      "qty": 600,
+      "price": 118,
+      "tan": null,
+      "cutPiece": null,
+      "cutLen": null,
+      "lineStatus": "approved",
+      "rejectReason": ""
+     },
+     {
+      "id": "8e57236b-41b1-463a-b741-f8158f375e48",
+      "productId": "de23e225-fd10-5043-89cd-4f3110297093",
+      "name": "Cotton Voile 80s",
+      "shortNo": "VL-80",
+      "unit": "Meters",
+      "color": "Cream",
+      "size": "44\"",
+      "gsm": 74,
+      "qty": 400,
+      "price": 96,
+      "tan": null,
+      "cutPiece": null,
+      "cutLen": null,
+      "lineStatus": "approved",
+      "rejectReason": ""
+     }
+    ],
+    "totals": {
+     "subtotal": 109200,
+     "discountPct": 2,
+     "discount": 2184,
+     "taxable": 107016,
+     "cgst": 2676,
+     "sgst": 2675,
+     "gst": 5351,
+     "total": 112367,
+     "proformaPct": 0,
+     "proformaDiscount": 0
+    },
+    "timeline": [
+     {
+      "state": "Pending Approval",
+      "done": true,
+      "current": false,
+      "at": "2026-08-12T04:30:00.000Z",
+      "notes": []
+     },
+     {
+      "state": "Approved",
+      "done": true,
+      "current": true,
+      "at": "2026-10-11T15:10:26.707Z",
+      "notes": []
+     },
+     {
+      "state": "Packed",
+      "done": false,
+      "current": false,
+      "at": null,
+      "notes": []
+     },
+     {
+      "state": "Invoice Generated",
+      "done": false,
+      "current": false,
+      "at": null,
+      "notes": []
+     },
+     {
+      "state": "Dispatched",
+      "done": false,
+      "current": false,
+      "at": null,
+      "notes": []
+     },
+     {
+      "state": "Closed",
+      "done": false,
+      "current": false,
+      "at": null,
+      "notes": []
+     }
+    ]
+   }
+  },
+  "GET /v1/me/invoices/179929e5-c3af-5bc0-9244-0410b7e6ca85": {
+   "status": 200,
+   "body": {
+    "id": "179929e5-c3af-5bc0-9244-0410b7e6ca85",
+    "number": "INV-8805",
+    "date": "2026-07-17T04:30:00.000Z",
+    "orderRef": "ORD-1031",
+    "customerId": "ae534dde-f19e-5bf9-bf01-8c124d70dc60",
+    "business": "Sri Lakshmi Textiles",
+    "total": 157562,
+    "paid": 78781,
+    "payStatus": "Partially Paid",
+    "reminder": {
+     "days": 30,
+     "left": -56,
+     "tone": "overdue",
+     "text": "56 days overdue",
+     "dueAt": "2026-08-16T04:30:00.000Z",
+     "amount": 78781
+    },
+    "gstNo": "33AABFS1429B1Z5",
+    "totals": {
+     "subtotal": 154700,
+     "discountPct": 3,
+     "discount": 4641,
+     "proformaPct": 0,
+     "proformaDiscount": 0,
+     "taxable": 150059,
+     "cgst": 3752,
+     "sgst": 3751,
+     "igst": 0,
+     "total": 157562
+    },
+    "remindersOn": true,
+    "seller": {
+     "name": "CENTUARY PROCESSIING MILL (INDIA) PVT. LTD.",
+     "office": "Regd. Office \"CENTUARY BHAVAN\"",
+     "addr": "19, Thirunagar Colony, 4th Street, Erode – 638 003 (TN)",
+     "gstin": "33AACCC6966G1ZM",
+     "phone": "0424 - 2211943, 2211963",
+     "mobile": "94433 63369, 98940 11196",
+     "offMobile": "86678 88296",
+     "email": "centuaryprocessingmills@gmail.com",
+     "jurisdiction": "Subject to Erode Jurisdiction"
+    }
+   }
+  }
+ }
+}

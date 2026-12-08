@@ -1,0 +1,112 @@
+[PROC OUT] 2026-11-21T18:21:16.750Z [INFO] Starting Centuary Tally Connector v2 (PID 89758) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:16.776Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:16.811Z [INFO] Starting Centuary Tally Connector v2 (PID 89759) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:16.832Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC ERR] 2026-11-21T18:21:16.833Z [WARN] [SyncV2] Duplicate voucher number detected for APP/26-27/WEB-A01. Running targeted single-voucher lookup...
+[PROC OUT] 2026-11-21T18:21:16.835Z [INFO] [SyncV2] Voucher APP/26-27/WEB-A01 exists with matching GUID. Treating as synced.
+[PROC OUT] 2026-11-21T18:21:16.837Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:16.884Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (a)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ '8a400a72-39b9-4bba-9e65-25c73dd29376' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-A01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+▶ 4d: Crash/Recovery E2E Real Database & Child Process Tests
+  ✔ (a) kill AFTER Tally created voucher but BEFORE result reported: finds by lookup, reports synced, no duplicate (180.228625ms)
+[PROC OUT] 2026-11-21T18:21:16.937Z [INFO] Starting Centuary Tally Connector v2 (PID 89761) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:16.955Z [INFO] [SyncV2] Claimed 2 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:16.958Z [INFO] [SyncV2] Successfully pushed order b0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-B01)
+[PROC OUT] 2026-11-21T18:21:16.960Z [INFO] [SyncV2] Successfully pushed order b0000002-0000-0000-0000-000000000002 seq 1 (APP/26-27/WEB-B02)
+[PROC OUT] 2026-11-21T18:21:16.960Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 2 | Synced: 2 | NeedsReview: 0 | Retryable: 0
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (b)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ 'fce303a7-a07e-4785-a152-727a92bc8aa4' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-B01' │ 'Synchronized to Tally' │
+│ 1       │ '47988c10-067d-4b22-a042-1cf741a9519c' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-B02' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (b) kill mid-batch with claimed rows: lease expires, rows return to pending and complete (2378.141625ms)
+[PROC OUT] 2026-11-21T18:21:19.325Z [INFO] Starting Centuary Tally Connector v2 (PID 89791) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:19.348Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:19.351Z [INFO] [SyncV2] Successfully pushed order c0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-C01)
+[PROC ERR] 2026-11-21T18:21:19.352Z [WARN] [SyncV2] Tally error for order c0000002-0000-0000-0000-000000000002 seq 1: [ITEM_MISSING] Stock Item 'Unknown Silk Fabric' does not exist
+[PROC OUT] 2026-11-21T18:21:19.355Z [INFO] [SyncV2] Successfully pushed order c0000003-0000-0000-0000-000000000003 seq 1 (APP/26-27/WEB-C03)
+[PROC OUT] 2026-11-21T18:21:19.355Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 2 | NeedsReview: 1 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:19.386Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (c)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬────────────────┬────────────────┬──────────┬─────────────────────┬───────────────────────────────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status         │ error_code     │ action   │ voucher_no          │ result                                            │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼────────────────┼────────────────┼──────────┼─────────────────────┼───────────────────────────────────────────────────┤
+│ 0       │ 'f1c1f09d-92c0-4395-934e-07181f8fb88b' │ 1         │ 'create'   │ 'synced'       │ null           │ 'create' │ 'APP/26-27/WEB-C01' │ 'Synchronized to Tally'                           │
+│ 1       │ '4bb75232-e249-4c2b-85a5-8ca4efa02c8f' │ 1         │ 'create'   │ 'needs_review' │ 'ITEM_MISSING' │ 'create' │ 'APP/26-27/WEB-C02' │ "Stock Item 'Unknown Silk Fabric' does not exist" │
+│ 2       │ '37cf5a17-5258-4bb3-8428-58992b55292c' │ 1         │ 'create'   │ 'synced'       │ null           │ 'create' │ 'APP/26-27/WEB-C03' │ 'Synchronized to Tally'                           │
+│ 3       │ '9fe14367-3c4b-4788-a88d-8156874c4a7a' │ 2         │ 'alter'    │ 'pending'      │ null           │ 'alter'  │ 'APP/26-27/WEB-C02' │ ''                                                │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴────────────────┴────────────────┴──────────┴─────────────────────┴───────────────────────────────────────────────────┘
+  ✔ (c) order 2 fails (missing item) and later alter stays held while others complete (123.001375ms)
+[PROC OUT] 2026-11-21T18:21:19.434Z [INFO] Starting Centuary Tally Connector v2 (PID 89792) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:19.455Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:20.453Z [INFO] [SyncV2] Successfully pushed order d0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-D01)
+[PROC OUT] 2026-11-21T18:21:20.453Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:20.472Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (d)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ '74e813af-0724-4f7b-ab47-5e31c7864e17' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-D01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (d) API unavailable when result reported: retries, result not lost (1091.863584ms)
+[PROC OUT] 2026-11-21T18:21:20.548Z [INFO] Starting Centuary Tally Connector v2 (PID 89794) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC ERR] 2026-11-21T18:21:20.566Z [WARN] [SyncV2] Tally Prime is not ready: wrong_company. Sleeping until next cycle.
+[PROC OUT] 2026-11-21T18:21:20.567Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (wrong_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC ERR] 2026-11-21T18:21:21.066Z [WARN] [SyncV2] Tally Prime is not ready: wrong_company. Sleeping until next cycle.
+[PROC OUT] 2026-11-21T18:21:21.066Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (wrong_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:21.092Z [INFO] Received shutdown signal. Releasing lock and exiting...
+[PROC OUT] 2026-11-21T18:21:21.147Z [INFO] Starting Centuary Tally Connector v2 (PID 89796) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:21.167Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:21.170Z [INFO] [SyncV2] Successfully pushed order e0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-E01)
+[PROC OUT] 2026-11-21T18:21:21.170Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:21.209Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (e)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ '7201dc03-c9b3-4f2a-b2ef-3de835e5e42c' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-E01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (e) Tally off for whole run: nothing claimed, nothing failed; syncs when Tally returns (730.301958ms)
+[PROC OUT] 2026-11-21T18:21:21.250Z [INFO] Starting Centuary Tally Connector v2 (PID 89797) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-21T18:21:21.271Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-21T18:21:21.274Z [INFO] [SyncV2] Successfully pushed order f0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-777)
+[PROC OUT] 2026-11-21T18:21:21.274Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-21T18:21:21.322Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (f)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ '1d264393-399e-4625-849a-2d4f028f415c' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-777' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (f) a web-admin-assigned voucher number flows through claim, XML and result (113.366584ms)
+✔ 4d: Crash/Recovery E2E Real Database & Child Process Tests (4651.260042ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4737.149208

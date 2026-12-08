@@ -1,0 +1,7 @@
+{
+  "extends": "@cz/config/tsconfig/lib.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src"]
+}

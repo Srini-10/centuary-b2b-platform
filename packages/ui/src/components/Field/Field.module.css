@@ -1,0 +1,33 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: var(--cz-weight-semi);
+  color: var(--cz-color-text-mid);
+}
+
+.required {
+  color: var(--cz-color-primary);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--cz-color-text-soft);
+}
+
+.error {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--cz-color-error);
+}

@@ -1,0 +1,68 @@
+.toasts {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  max-width: 360px;
+  padding: 10px 15px;
+  border-radius: calc(var(--cz-radius-button) + 2px);
+  background: var(--cz-color-toast-bg);
+  color: var(--cz-color-toast-text);
+  box-shadow: var(--cz-shadow-pop);
+  font-family: var(--cz-font-family);
+  font-size: 12.5px;
+  font-weight: var(--cz-weight-med);
+}
+
+.icon {
+  display: flex;
+}
+
+.ok .icon {
+  color: var(--cz-extra-toast-ok);
+}
+
+.err .icon {
+  color: var(--cz-extra-toast-err);
+}
+
+.info .icon {
+  color: var(--cz-extra-toast-info);
+}
+
+:global([data-theme='modern']) .toast {
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-card);
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-color-text);
+  font-weight: var(--cz-weight-semi);
+}
+
+:global([data-theme='modern']) .ok .icon {
+  color: var(--cz-color-success);
+}
+
+:global([data-theme='modern']) .err .icon {
+  color: var(--cz-color-error);
+}
+
+:global([data-theme='modern']) .info .icon {
+  color: var(--cz-color-info);
+}
+
+.confirm {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--cz-color-text-mid);
+}

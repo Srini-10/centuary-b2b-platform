@@ -1,0 +1,16 @@
+
+ RUN  v4.1.11 /Users/srini/Desktop/cpm_application/apps/api
+
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 1. Sequential approvals assign consecutive counters APP/<FY>/WEB-1, APP/<FY>/WEB-2 58ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 2. Concurrent approvals assign unique consecutive counters without collision 37ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 3. Financial Year rollover uses separate counter starting at 1 30ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 4. When offlineSyncV2 is false (flag off), voucherNo is not assigned (exact main parity) 14ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 5. Edit and cancel reuse existing voucherNo (immutable) 34ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 6. Rejected orders leave gaps and numbers are never reused 52ms
+ ✓ src/modules/orders/web-voucher-numbering.test.ts > Web Admin Server-Assigned Voucher Numbering (Step 3) > 7. Rejects registering a device with reserved code "WEB" 1ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  23:05:52
+   Duration  1.48s (transform 402ms, setup 0ms, import 1.11s, tests 303ms, environment 0ms)
+

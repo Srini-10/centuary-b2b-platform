@@ -1,0 +1,116 @@
+
+ RUN  v4.1.11 /private/tmp/cpm-origin-main/apps/api
+
+ ✓ test/order-flow.e2e-spec.ts > cart > merges the same fabric and cut, turns a stepped tan line into metres and removes a line at 0 24ms
+ ✓ test/order-flow.e2e-spec.ts > cart > starts with full checkout defaults and no longer asks for a colour, size or GSM 22ms
+ ✓ test/order-flow.e2e-spec.ts > placing orders > stores the documented totals: ₹1,72,466, or ₹1,63,843 with the proforma offer 71ms
+ ✓ test/order-flow.e2e-spec.ts > placing orders > answers a retried placement with the order it already made 25ms
+ ✓ test/order-flow.e2e-spec.ts > placing orders > needs a dispatch date from today on for a scheduled order 23ms
+ ✓ test/order-flow.e2e-spec.ts > placing orders > lets an agent order only for their own customers, in the agent's name 23ms
+ × test/order-flow.e2e-spec.ts > placing orders > gives a salesperson's order the best proforma offer and the chosen size and GSM 24ms
+   → expected { …(15) } to match object { qty: 1000, tan: 10, …(3) }
+(10 matching properties omitted from actual)
+ ✓ test/order-flow.e2e-spec.ts > order transitions > approves, part-approves with restated totals, and refuses a stale screen 57ms
+ ✓ test/order-flow.e2e-spec.ts > order transitions > rejects an order whose every line is rejected, and holds, resumes and rejects with reasons 50ms
+ ✓ test/order-flow.e2e-spec.ts > order transitions > keeps rejected requests on their own list and re-requests one whole 59ms
+ ✓ test/order-flow.e2e-spec.ts > order transitions > tags only after approval, restates edited lines, and closes only a dispatched order 45ms
+ ✓ test/order-flow.e2e-spec.ts > order transitions > withdraws an order into the cart, places it again under the same number, and cancels it 81ms
+ ✓ test/order-flow.e2e-spec.ts > packing and invoicing > fills a slip from the order, completes packing and prices an office copy from the slip 112ms
+ ✓ test/order-flow.e2e-spec.ts > packing and invoicing > restates an office copy when its slip changes, unless the office corrected the copy 98ms
+ ✓ test/order-flow.e2e-spec.ts > packing and invoicing > raises a proforma against a packed slip, confirms the advance and credits it to the office copy 84ms
+ ✓ test/order-flow.e2e-spec.ts > packing and invoicing > dispatches an invoiced order by its LR number and settles it through payments 129ms
+ ✓ test/order-flow.e2e-spec.ts > sample and pricelist requests > takes requests from both apps and lets the office work them one step at a time 52ms
+ ✓ test/order-flow.e2e-spec.ts > offers, reminders and party figures > keeps proforma offers and the credit period 15ms
+ ✓ test/order-flow.e2e-spec.ts > offers, reminders and party figures > reads the documented figures from the invoice book 18ms
+ ✓ test/order-flow.e2e-spec.ts > figures read for one party or one page > match the figures read for the whole company 39ms
+ ✓ test/order-flow.e2e-spec.ts > figures read for one party or one page > total packing slips in SQL exactly as slipTotals does 15ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > pulls a Tally invoice onto its order once, dispatches the order on its LR, and leaves other parties alone 78ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > holds a proforma invoice until its advance is confirmed and logs vouchers it cannot place 366ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > records receipts as payments without doubling one the office typed in 315ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > merges an invoice typed in from its PDF when Tally sends it 179ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > queues Sync now for the connector and follows the run it starts 127ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > sets stock from Tally's closing quantity against each product's benchmark 29ms
+ ✓ test/order-flow.e2e-spec.ts > tally sync > imports the years of Sales Orders, invoices and payments a company's books already hold 113ms
+ ✓ test/order-flow.e2e-spec.ts > companies > files a customer's cart as one order per company, each seen only in its own company 28ms
+ ✓ test/order-flow.e2e-spec.ts > companies > keeps an agent's cart and parties to the company they work in 27ms
+ ✓ test/order-flow.e2e-spec.ts > companies > pulls each company's vouchers apart: numbers repeat safely and receipts settle only their own company 146ms
+ ✓ test/order-flow.e2e-spec.ts > companies > queues platform changes for Tally, folds edits together and keeps what Tally made of them 45ms
+ ✓ test/order-flow.e2e-spec.ts > companies > takes Tally's masters: parties by GUID or GSTIN, unknown ones staged, stock items by alias, new ones switched off 49ms
+ × test/order-flow.e2e-spec.ts > companies > sweeps a company switched on before its whole book was read, then reads from its cursor again 9ms
+   → expected { …(8) } to deeply equal { …(7) }
+ ✓ test/order-flow.e2e-spec.ts > companies > asks for a company's whole book to be read again, queuing nothing for Tally 6ms
+ ✓ test/order-flow.e2e-spec.ts > companies > learns companies from the connector and syncs only those switched on 15ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > sends an approved order to Tally with its dispatch details and a narration of the fulfilment details and discount 115ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > takes an Order No. renumbered in Tally onto the order's own number, beside the voucher number 69ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > takes the party's own address when no delivery place was typed, and leaves a pickup or no-preference transporter blank 39ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > lets the office type a delivery place when placing for a party, with no colour needed 8ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > answers a retried office placement with its first order, notifying the office once 11ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > writes a payment recorded in the app to Tally as a receipt against its invoice, and never twice 92ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > keeps the ledgers Tally reported and reads its stock categories as masters a rename can follow 40ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > keeps the ledger group each party is filed under and lets the office filter its customers and agents by it 72ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > keeps a product's Sort no., Tally category and batch switch, and sends them to Tally without the Short number 27ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > writes a Tally stock category the office adds, then a rename of it, with Tally's own identity kept 27ms
+ ✓ test/order-flow.e2e-spec.ts > tally hand-off > prints the order's fulfilment details and discounts as the invoice narration 65ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/order-flow.e2e-spec.ts > placing orders > gives a salesperson's order the best proforma offer and the chosen size and GSM
+AssertionError: expected { …(15) } to match object { qty: 1000, tan: 10, …(3) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "cutPiece": 100,
++   "cutPiece": 10,
+    "gsm": 105,
+    "qty": 1000,
+    "size": "58\"",
+-   "tan": 10,
++   "tan": 100,
+  }
+
+ ❯ test/order-flow.e2e-spec.ts:377:28
+    375|       proforma: { pct: 5 },
+    376|     });
+    377|     expect(order.lines[0]).toMatchObject({
+       |                            ^
+    378|       qty: 1000,
+    379|       tan: 10,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/order-flow.e2e-spec.ts > companies > sweeps a company switched on before its whole book was read, then reads from its cursor again
+AssertionError: expected { …(8) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,8 @@
+  {
+-   "Centuary Processing Mills:ledger": 0,
++   "Centuary Processing Mills:ledger": 3,
++   "Centuary Processing Mills:ledger@2": 0,
+    "Centuary Processing Mills:receipt@2": 0,
+    "Centuary Processing Mills:sales@2": 0,
+    "Centuary Processing Mills:sales_order@4": 0,
+    "Centuary Processing Mills:stockcategory": 0,
+    "Centuary Processing Mills:stockgroup": 0,
+
+ ❯ test/order-flow.e2e-spec.ts:1753:36
+    1751|     // categories, Sales Orders, invoices and payments, under the keys…
+    1752|     // because this company was last read under an older list of item …
+    1753|     expect((await beat()).cursors).toEqual({
+       |                                    ^
+    1754|       [`${name}:ledger`]: 0,
+    1755|       [`${name}:stockgroup`]: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 45 passed (47)
+   Start at  22:20:22
+   Duration  4.54s (transform 432ms, setup 0ms, import 1.10s, tests 3.36s, environment 0ms)
+

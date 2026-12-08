@@ -1,0 +1,13 @@
+.switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 10px 8px;
+}
+
+.label {
+  font-size: 10px;
+  font-weight: var(--cz-weight-bold);
+  letter-spacing: 0.08em;
+  color: var(--cz-color-text-faint);
+}

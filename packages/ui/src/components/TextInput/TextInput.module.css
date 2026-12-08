@@ -1,0 +1,51 @@
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.password:is(input) {
+  padding-right: 38px;
+}
+
+.reveal {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cz-color-text-soft);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+@media (width < 1024px) {
+  .password:is(input) {
+    padding-right: 46px;
+  }
+
+  .reveal {
+    right: 2px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .reveal svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.sized:is(input) {
+  width: var(--w);
+}
+
+.small:is(input) {
+  font-size: 12px;
+}

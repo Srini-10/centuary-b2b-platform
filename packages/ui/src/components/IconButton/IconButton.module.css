@@ -1,0 +1,33 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--cz-radius-button) - 2px);
+  background: transparent;
+  color: var(--cz-color-text-mid);
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: var(--cz-color-bg-inset);
+}
+
+.danger {
+  color: var(--cz-color-error);
+}
+
+.danger:hover {
+  background: var(--cz-color-error-bg);
+}
+
+@media (width < 1024px) {
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+}

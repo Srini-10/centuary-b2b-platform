@@ -1,0 +1,432 @@
+
+ RUN  v4.1.11 /Users/srini/Desktop/cpm_application/apps/api
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 1 Smoke Test: real order -> real API -> connector child process -> synced
+
+=== [OUTBOX ROWS: Smoke Test (Before Start)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '3776a595-19ed-483e-b7d2-84b16dd65e62' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0001' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22505 OUT] 2026-11-22T17:08:15.492Z [INFO] Starting Centuary Tally Connector v2 (PID 22505) for company 468101cf-db8e-4169-a8d9-510c6c33a89e
+[PID 22505 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22505 OUT] 2026-11-22T17:08:15.529Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22505 OUT] 2026-11-22T17:08:15.538Z [INFO] [SyncV2] Successfully pushed order 3776a595-19ed-483e-b7d2-84b16dd65e62 seq 1 (APP/26-27/D01-0001)
+[PID 22505 OUT] 2026-11-22T17:08:15.539Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22505 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 1 Smoke Test: real order -> real API -> connector child process -> synced
+
+=== [OUTBOX ROWS: Smoke Test (After Sync)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '3776a595-19ed-483e-b7d2-84b16dd65e62' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0001' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - Before Connector Start] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bb6292f3-b363-46fb-8c60-a472c25f4845' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22533 OUT] 2026-11-22T17:08:18.004Z [INFO] Starting Centuary Tally Connector v2 (PID 22533) for company da0c20ac-c6a0-42e0-a423-a48971bf139e
+[PID 22533 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22533 OUT] 2026-11-22T17:08:18.031Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - After SIGKILL (Mid-Flight)] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬─────────────────────────┬──────────────────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by              │ claimed_until            │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼─────────────────────────┼──────────────────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bb6292f3-b363-46fb-8c60-a472c25f4845' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenarioa-da0c20' │ 2026-11-22T17:13:18.026Z │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴─────────────────────────┴──────────────────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+[SCENARIO (a)] Simulating time passing ONLY by moving row claimed_until into the past via single SQL UPDATE
+
+[PID 22539 OUT] 2026-11-22T17:08:19.111Z [INFO] Starting Centuary Tally Connector v2 (PID 22539) for company da0c20ac-c6a0-42e0-a423-a48971bf139e
+[PID 22539 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22539 OUT] 2026-11-22T17:08:19.142Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22539 OUT] 2026-11-22T17:08:19.142Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0003...
+[PID 22539 OUT] 2026-11-22T17:08:19.143Z [INFO] [SyncV2] Voucher APP/26-27/D01-0003 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 22539 OUT] 2026-11-22T17:08:19.151Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22539 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [OUTBOX ROWS: Scenario (a) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bb6292f3-b363-46fb-8c60-a472c25f4845' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0003' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release
+
+=== [TIMELINE: Scenario (a)] ===
+┌─────────┬────────────────────────────┬────────────────────┬───────┬────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ time                       │ src                │ pid   │ msg                                                                                │
+├─────────┼────────────────────────────┼────────────────────┼───────┼────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ '2026-11-22T17:08:15.449Z' │ 'TEST'             │ 22505 │ 'Spawned connector child process PID 22505'                                        │
+│ 1       │ '2026-11-22T17:08:15.494Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '2026-11-22T17:08:15.492Z [INFO] Starting Centuary Tally Connector v2 (PID 22505)' │
+│ 2       │ '2026-11-22T17:08:15.494Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 3       │ '2026-11-22T17:08:15.529Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '2026-11-22T17:08:15.529Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 4       │ '2026-11-22T17:08:15.538Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '2026-11-22T17:08:15.538Z [INFO] [SyncV2] Successfully pushed order 3776a595-19ed' │
+│ 5       │ '2026-11-22T17:08:15.539Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '2026-11-22T17:08:15.539Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claime' │
+│ 6       │ '2026-11-22T17:08:15.841Z' │ 'CONNECTOR_STDOUT' │ 22505 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 7       │ '2026-11-22T17:08:15.853Z' │ 'TEST'             │ 22505 │ 'Sending SIGKILL to PID 22505'                                                     │
+│ 8       │ '2026-11-22T17:08:15.860Z' │ 'TEST'             │ 22505 │ 'PID 22505 confirmed terminated (ESRCH)'                                           │
+│ 9       │ '2026-11-22T17:08:15.862Z' │ 'TEST'             │ 22505 │ 'Sending SIGKILL to PID 22505'                                                     │
+│ 10      │ '2026-11-22T17:08:17.864Z' │ 'TEST'             │ 22505 │ 'PID 22505 confirmed terminated (ESRCH)'                                           │
+│ 11      │ '2026-11-22T17:08:17.903Z' │ 'API'              │ '-'   │ 'Calling real /v1/connector/tally/outbox/claim HTTP endpoint'                      │
+│ 12      │ '2026-11-22T17:08:17.962Z' │ 'TEST'             │ 22533 │ 'Spawned connector child process PID 22533'                                        │
+│ 13      │ '2026-11-22T17:08:18.005Z' │ 'CONNECTOR_STDOUT' │ 22533 │ '2026-11-22T17:08:18.004Z [INFO] Starting Centuary Tally Connector v2 (PID 22533)' │
+│ 14      │ '2026-11-22T17:08:18.006Z' │ 'CONNECTOR_STDOUT' │ 22533 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 15      │ '2026-11-22T17:08:18.031Z' │ 'CONNECTOR_STDOUT' │ 22533 │ '2026-11-22T17:08:18.031Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 16      │ '2026-11-22T17:08:18.044Z' │ 'TEST'             │ 22533 │ 'Sending SIGKILL to PID 22533'                                                     │
+│ 17      │ '2026-11-22T17:08:18.046Z' │ 'TEST'             │ 22533 │ 'PID 22533 confirmed terminated (ESRCH)'                                           │
+│ 18      │ '2026-11-22T17:08:19.047Z' │ 'TEST'             │ '-'   │ 'Verified 1000ms post-kill silence: 0 requests arrived'                            │
+│ 19      │ '2026-11-22T17:08:19.054Z' │ 'TEST'             │ 22539 │ 'Spawned connector child process PID 22539'                                        │
+│ 20      │ '2026-11-22T17:08:19.113Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '2026-11-22T17:08:19.111Z [INFO] Starting Centuary Tally Connector v2 (PID 22539)' │
+│ 21      │ '2026-11-22T17:08:19.113Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 22      │ '2026-11-22T17:08:19.142Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '2026-11-22T17:08:19.142Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing..' │
+│ 23      │ '2026-11-22T17:08:19.142Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '2026-11-22T17:08:19.142Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Run' │
+│ 24      │ '2026-11-22T17:08:19.143Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '2026-11-22T17:08:19.143Z [INFO] [SyncV2] Voucher APP/26-27/D01-0003 already exis' │
+│ 25      │ '2026-11-22T17:08:19.151Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '2026-11-22T17:08:19.151Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claime' │
+│ 26      │ '2026-11-22T17:08:19.453Z' │ 'CONNECTOR_STDOUT' │ 22539 │ '[TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0' │
+│ 27      │ '2026-11-22T17:08:19.455Z' │ 'TEST'             │ 22539 │ 'Sending SIGKILL to PID 22539'                                                     │
+│ 28      │ '2026-11-22T17:08:19.462Z' │ 'TEST'             │ 22539 │ 'PID 22539 confirmed terminated (ESRCH)'                                           │
+└─────────┴────────────────────────────┴────────────────────┴───────┴────────────────────────────────────────────────────────────────────────────────────┘
+
+[PID 22567 OUT] 2026-11-22T17:08:23.567Z [INFO] Starting Centuary Tally Connector v2 (PID 22567) for company 1ddc333e-72b7-4c9b-ae96-7a9b6f4af265
+[PID 22567 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22567 OUT] 2026-11-22T17:08:23.597Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22569 OUT] 2026-11-22T17:08:24.675Z [INFO] Starting Centuary Tally Connector v2 (PID 22569) for company 1ddc333e-72b7-4c9b-ae96-7a9b6f4af265
+[PID 22569 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22569 OUT] 2026-11-22T17:08:24.709Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22569 OUT] 2026-11-22T17:08:24.709Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0004...
+[PID 22569 OUT] 2026-11-22T17:08:24.710Z [INFO] [SyncV2] Voucher APP/26-27/D01-0004 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 22569 OUT] 2026-11-22T17:08:24.717Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22569 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 3. Scenario (a2): duplicate-number rejection DISABLED in mock Tally -> restart still results in exactly 1 voucher
+
+=== [OUTBOX ROWS: Scenario (a2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '9c340b94-b85e-4f96-9df5-6396f1786254' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0004' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22617 OUT] 2026-11-22T17:08:29.086Z [INFO] Starting Centuary Tally Connector v2 (PID 22617) for company 577e63da-939c-4a9b-9bb1-1ee971d1be2d
+[PID 22617 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22617 OUT] 2026-11-22T17:08:29.114Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22617 OUT] 2026-11-22T17:08:29.122Z [INFO] [SyncV2] Successfully pushed order 43368857-ab8a-40b7-a090-efe58c56a64e seq 1 (APP/26-27/D01-0005)
+[PID 22617 OUT] 2026-11-22T17:08:29.122Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22617 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22618 OUT] 2026-11-22T17:08:29.507Z [INFO] Starting Centuary Tally Connector v2 (PID 22618) for company 577e63da-939c-4a9b-9bb1-1ee971d1be2d
+[PID 22618 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22618 OUT] 2026-11-22T17:08:29.536Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22622 OUT] 2026-11-22T17:08:30.615Z [INFO] Starting Centuary Tally Connector v2 (PID 22622) for company 577e63da-939c-4a9b-9bb1-1ee971d1be2d
+[PID 22622 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22622 OUT] 2026-11-22T17:08:30.642Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22622 OUT] 2026-11-22T17:08:30.642Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0005...
+[PID 22622 OUT] 2026-11-22T17:08:30.643Z [INFO] [SyncV2] Voucher APP/26-27/D01-0005 already cancelled in Tally. Treating as synced without re-cancelling.
+[PID 22622 OUT] 2026-11-22T17:08:30.649Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22622 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 3. Scenario (a3): kill after CANCEL was stored in mock Tally before result reached API -> restart syncs without needs_review
+
+=== [OUTBOX ROWS: Scenario (a3) - Cancel Event Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '43368857-ab8a-40b7-a090-efe58c56a64e' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0005' │ ''     │
+│ 1       │ '43368857-ab8a-40b7-a090-efe58c56a64e' │ 2         │ 'cancel'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0005' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Before Connector Start] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '237983dd-c800-4ed0-9491-0312affdce26' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ea3325da-6624-41a0-92f0-0e1636d681d4' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '63e8dea6-b4b0-4872-99fb-b6f4eb8d5266' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22652 OUT] 2026-11-22T17:08:37.109Z [INFO] Starting Centuary Tally Connector v2 (PID 22652) for company 43aa5839-6346-4085-8739-d2fddaa647b8
+[PID 22652 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22652 OUT] 2026-11-22T17:08:37.159Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Mid-Batch After SIGKILL] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬─────────────────────────┬──────────────────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by              │ claimed_until            │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼─────────────────────────┼──────────────────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '237983dd-c800-4ed0-9491-0312affdce26' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-43aa58' │ 2026-11-22T17:13:37.133Z │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ea3325da-6624-41a0-92f0-0e1636d681d4' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-43aa58' │ 2026-11-22T17:13:37.133Z │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '63e8dea6-b4b0-4872-99fb-b6f4eb8d5266' │ 1         │ 'create'   │ 'syncing' │ 1        │ 0           │ 'conn-scenariob-43aa58' │ 2026-11-22T17:13:37.133Z │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴─────────────────────────┴──────────────────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+[SCENARIO (b)] Simulating time passing ONLY by moving row claimed_until into the past via single SQL UPDATE
+
+[PID 22673 OUT] 2026-11-22T17:08:38.227Z [INFO] Starting Centuary Tally Connector v2 (PID 22673) for company 43aa5839-6346-4085-8739-d2fddaa647b8
+[PID 22673 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22673 OUT] 2026-11-22T17:08:38.260Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PID 22673 OUT] 2026-11-22T17:08:38.260Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0006...
+[PID 22673 OUT] 2026-11-22T17:08:38.262Z [INFO] [SyncV2] Voucher APP/26-27/D01-0006 already exists in Tally with matching GUID. Treating as synced without duplicate create.
+[PID 22673 OUT] 2026-11-22T17:08:38.268Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0007...
+[PID 22673 OUT] 2026-11-22T17:08:38.274Z [INFO] [SyncV2] Successfully pushed order ea3325da-6624-41a0-92f0-0e1636d681d4 seq 1 (APP/26-27/D01-0007)
+[PID 22673 OUT] 2026-11-22T17:08:38.274Z [INFO] [SyncV2] Event has retryCount=0, attempts=2. Running pre-send voucher lookup for APP/26-27/D01-0008...
+[PID 22673 OUT] 2026-11-22T17:08:38.280Z [INFO] [SyncV2] Successfully pushed order 63e8dea6-b4b0-4872-99fb-b6f4eb8d5266 seq 1 (APP/26-27/D01-0008)
+[PID 22673 OUT] 2026-11-22T17:08:38.280Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 3 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (b) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '237983dd-c800-4ed0-9491-0312affdce26' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0006' │ ''     │
+│ 1       │ 'ea3325da-6624-41a0-92f0-0e1636d681d4' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0007' │ ''     │
+│ 2       │ '63e8dea6-b4b0-4872-99fb-b6f4eb8d5266' │ 1         │ 'create'   │ 'synced' │ 2        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0008' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22702 OUT] 2026-11-22T17:08:42.487Z [INFO] Starting Centuary Tally Connector v2 (PID 22702) for company 66831548-245a-4fee-9754-381f789dbb6c
+[PID 22702 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22702 OUT] 2026-11-22T17:08:42.522Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22702 ERR] 2026-11-22T17:08:42.524Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 1: The platform answered 503). Retrying in 476ms...
+[PID 22702 ERR] 2026-11-22T17:08:43.006Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 2: The platform answered 503). Retrying in 837ms...
+[PID 22702 ERR] 2026-11-22T17:08:45.511Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 3: The platform answered 503). Retrying in 2033ms...
+[PID 22702 OUT] 2026-11-22T17:08:48.529Z [INFO] [SyncV2] Successfully pushed order 4bf99fa9-a1da-4d47-aa4c-bfe67d8eda04 seq 1 (APP/26-27/D01-0009)
+[PID 22702 OUT] 2026-11-22T17:08:48.530Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs
+
+=== [SCENARIO (d1) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ '2026-11-22T17:08:42.524Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ '2026-11-22T17:08:43.005Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 503    │ '2026-11-22T17:08:45.511Z' │
+│ 3       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 4       │ 200    │ '2026-11-22T17:08:48.528Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴────────────────────────────┘
+
+=== [SCENARIO (d1) CONNECTOR RETRY LOG LINES] ===
+2026-11-22T17:08:42.524Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 1: The platform answered 503). Retrying in 476ms...
+2026-11-22T17:08:43.006Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 2: The platform answered 503). Retrying in 837ms...
+2026-11-22T17:08:45.511Z [WARN] [ApiClient] Transient error reporting result for outbox d6b13e1b-9efb-4a04-af64-cb7356a58703 (attempt 3: The platform answered 503). Retrying in 2033ms...
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs
+
+=== [OUTBOX ROWS: Scenario (d1) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '4bf99fa9-a1da-4d47-aa4c-bfe67d8eda04' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0009' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22760 OUT] 2026-11-22T17:08:50.694Z [INFO] Starting Centuary Tally Connector v2 (PID 22760) for company 0d82d06d-e54e-4cb0-bf07-7e582628b00e
+[PID 22760 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22760 OUT] 2026-11-22T17:08:50.719Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22760 ERR] 2026-11-22T17:08:50.721Z [WARN] [ApiClient] Transient error reporting result for outbox ba28a194-155c-4125-8a5a-1bd0dc31d5f2 (attempt 1: The platform answered 503). Retrying in 448ms...
+[PID 22760 ERR] 2026-11-22T17:08:51.209Z [WARN] [ApiClient] Transient error reporting result for outbox ba28a194-155c-4125-8a5a-1bd0dc31d5f2 (attempt 2: The platform answered 503). Retrying in 1092ms...
+[PID 22760 ERR] 2026-11-22T17:08:53.716Z [WARN] [ApiClient] Transient error reporting result for outbox ba28a194-155c-4125-8a5a-1bd0dc31d5f2 (attempt 3: The platform answered 503). Retrying in 1795ms...
+[PID 22760 OUT] 2026-11-22T17:08:56.736Z [INFO] [SyncV2] Successfully pushed order b2ff515b-5613-46ab-8397-bf1cf54e2845 seq 1 (APP/26-27/D01-0010)
+[PID 22760 OUT] 2026-11-22T17:08:56.736Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs
+
+=== [SCENARIO (d-5s) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬───────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ elapsedMs │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼───────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ 92        │ '2026-11-22T17:08:50.721Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ 578       │ '2026-11-22T17:08:51.207Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 503    │ 3086      │ '2026-11-22T17:08:53.715Z' │
+│ 3       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 4       │ 200    │ 6106      │ '2026-11-22T17:08:56.735Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴───────────┴────────────────────────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs
+
+=== [OUTBOX ROWS: Scenario (d-5s) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'b2ff515b-5613-46ab-8397-bf1cf54e2845' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0010' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22819 OUT] 2026-11-22T17:08:58.908Z [INFO] Starting Centuary Tally Connector v2 (PID 22819) for company edc3b5e7-0619-4dfc-8008-5a515fc37080
+[PID 22819 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22819 OUT] 2026-11-22T17:08:58.943Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22819 ERR] 2026-11-22T17:08:58.946Z [WARN] [ApiClient] Transient error reporting result for outbox d4c0f7ba-5a7d-421d-a28e-b548cc51af22 (attempt 1: The platform answered 503). Retrying in 503ms...
+[PID 22819 ERR] 2026-11-22T17:09:01.943Z [WARN] [ApiClient] Result report failed for outbox d4c0f7ba-5a7d-421d-a28e-b548cc51af22 (attempt 2: The platform answered 503). Retry budget (3000ms) exhausted (elapsed 2997ms). Queued for next cycle.
+[PID 22819 ERR] 2026-11-22T17:09:01.943Z [ERROR] [SyncV2] Error in sync cycle #1: The platform answered 503
+[PID 22819 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22819 OUT] 2026-11-22T17:09:02.445Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 22819 ERR] 2026-11-22T17:09:04.948Z [WARN] [ApiClient] Transient error reporting result for outbox d4c0f7ba-5a7d-421d-a28e-b548cc51af22 (attempt 1: The platform answered 503). Retrying in 429ms...
+[PID 22819 ERR] 2026-11-22T17:09:05.449Z [WARN] [ApiClient] Result report failed for outbox d4c0f7ba-5a7d-421d-a28e-b548cc51af22 (attempt 2: The platform answered 503). Retry budget (3000ms) exhausted (elapsed 3003ms). Queued for next cycle.
+[PID 22819 ERR] 2026-11-22T17:09:05.450Z [WARN] [ApiClient] Could not flush pending result for d4c0f7ba-5a7d-421d-a28e-b548cc51af22: The platform answered 503
+[PID 22819 OUT] 2026-11-22T17:09:05.465Z [INFO] [Heartbeat] Cycle #2 | Status: Tally OK | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 22819 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22819 OUT] 2026-11-22T17:09:05.967Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 22819 OUT] 2026-11-22T17:09:07.969Z [INFO] [ApiClient] Successfully flushed pending result for outbox d4c0f7ba-5a7d-421d-a28e-b548cc51af22 (status=synced)
+[PID 22819 OUT] 2026-11-22T17:09:07.981Z [INFO] [Heartbeat] Cycle #3 | Status: Tally OK | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)
+
+=== [SCENARIO (d2) TEST PROXY REQUEST LOG] ===
+┌─────────┬────────┬─────────────────────────────────────┬─────────┬────────┬───────────┬────────────────────────────┐
+│ (index) │ method │ path                                │ attempt │ status │ elapsedMs │ timestamp                  │
+├─────────┼────────┼─────────────────────────────────────┼─────────┼────────┼───────────┼────────────────────────────┤
+│ 0       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 1       │ 503    │ 105       │ '2026-11-22T17:08:58.945Z' │
+│ 1       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 2       │ 503    │ 3099      │ '2026-11-22T17:09:01.939Z' │
+│ 2       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 3       │ 503    │ 6107      │ '2026-11-22T17:09:04.947Z' │
+│ 3       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 4       │ 503    │ 6607      │ '2026-11-22T17:09:05.447Z' │
+│ 4       │ 'POST' │ '/v1/connector/tally/outbox/result' │ 5       │ 200    │ 9127      │ '2026-11-22T17:09:07.967Z' │
+└─────────┴────────┴─────────────────────────────────────┴─────────┴────────┴───────────┴────────────────────────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)
+
+=== [OUTBOX ROWS: Scenario (d2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'bdfa7955-e179-433c-a36d-c6e75817a3af' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0011' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22873 OUT] 2026-11-22T17:09:10.174Z [INFO] Starting Centuary Tally Connector v2 (PID 22873) for company c2b5152a-6bab-4941-a319-8f69ca3d726b
+[PID 22873 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22873 OUT] 2026-11-22T17:09:10.207Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22873 ERR] 2026-11-22T17:09:10.210Z [WARN] [ApiClient] Transient error reporting result for outbox a37a3242-4970-4764-8d91-a27580c955fc (attempt 1: The platform answered 503). Retrying in 503ms...
+[PID 22873 ERR] 2026-11-22T17:09:13.199Z [WARN] [ApiClient] Result report failed for outbox a37a3242-4970-4764-8d91-a27580c955fc (attempt 2: The platform answered 503). Retry budget (1500ms) exhausted (elapsed 2990ms). Queued for next cycle.
+[PID 22873 ERR] 2026-11-22T17:09:13.200Z [ERROR] [SyncV2] Error in sync cycle #1: The platform answered 503
+[PID 22898 OUT] 2026-11-22T17:09:14.270Z [INFO] Starting Centuary Tally Connector v2 (PID 22898) for company c2b5152a-6bab-4941-a319-8f69ca3d726b
+[PID 22898 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22898 OUT] 2026-11-22T17:09:14.272Z [INFO] [ApiClient] Flushing 1 pending unreported outbox result(s)...
+[PID 22898 OUT] 2026-11-22T17:09:14.299Z [INFO] [ApiClient] Successfully flushed pending result for outbox a37a3242-4970-4764-8d91-a27580c955fc (status=synced)
+[PID 22898 OUT] 2026-11-22T17:09:14.307Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > 2. Disk Persistence Test: kill connector while result is pending -> restart -> result delivered from JSON
+
+=== [OUTBOX ROWS: Disk Persistence Test - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ '8e052a57-ac53-42af-8c63-0c5f8985ff08' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0012' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22924 OUT] 2026-11-22T17:09:18.435Z [INFO] Starting Centuary Tally Connector v2 (PID 22924) for company a0a71c02-76e7-4480-ab57-a0f4f158bb04
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 ERR] 2026-11-22T17:09:18.456Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 22924 OUT] 2026-11-22T17:09:18.456Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 ERR] 2026-11-22T17:09:18.952Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 22924 OUT] 2026-11-22T17:09:18.952Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 ERR] 2026-11-22T17:09:19.453Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 22924 OUT] 2026-11-22T17:09:19.454Z [INFO] [Heartbeat] Cycle #3 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 ERR] 2026-11-22T17:09:19.954Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 22924 OUT] 2026-11-22T17:09:19.955Z [INFO] [Heartbeat] Cycle #4 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 ERR] 2026-11-22T17:09:20.455Z [WARN] [SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[PID 22924 OUT] 2026-11-22T17:09:20.456Z [INFO] [Heartbeat] Cycle #5 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [OUTBOX ROWS: Scenario (e2) - Rows Over >= 5 No-Company Cycles] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬───────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status    │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼───────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'c196eb9a-d727-4263-a8b1-c98829ec3fa5' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+│ 1       │ 'e608add9-e929-4ffd-8bf5-202d10c2e38e' │ 1         │ 'create'   │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0021' │ ''     │
+│ 2       │ 'c196eb9a-d727-4263-a8b1-c98829ec3fa5' │ 2         │ 'alter'    │ 'pending' │ 0        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴───────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [HEARTBEAT LINES: Scenario (e2)] ===
+2026-11-22T17:09:18.456Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-22T17:09:18.952Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-22T17:09:19.454Z [INFO] [Heartbeat] Cycle #3 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-22T17:09:19.955Z [INFO] [Heartbeat] Cycle #4 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+2026-11-22T17:09:20.456Z [INFO] [Heartbeat] Cycle #5 | Status: Not Ready (no_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 OUT] 2026-11-22T17:09:20.991Z [INFO] [SyncV2] Claimed 2 outbox event(s). Processing...
+[PID 22924 OUT] 2026-11-22T17:09:21.008Z [INFO] [SyncV2] Successfully pushed order c196eb9a-d727-4263-a8b1-c98829ec3fa5 seq 1 (APP/26-27/D01-0020)
+[PID 22924 OUT] 2026-11-22T17:09:21.020Z [INFO] [SyncV2] Successfully pushed order e608add9-e929-4ffd-8bf5-202d10c2e38e seq 1 (APP/26-27/D01-0021)
+[PID 22924 OUT] 2026-11-22T17:09:21.020Z [INFO] [Heartbeat] Cycle #6 | Status: Tally OK | Claimed: 2 | Synced: 2 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22924 OUT] 2026-11-22T17:09:21.476Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22924 OUT] 2026-11-22T17:09:21.489Z [INFO] [SyncV2] Successfully pushed order c196eb9a-d727-4263-a8b1-c98829ec3fa5 seq 2 (APP/26-27/D01-0020)
+[PID 22924 OUT] 2026-11-22T17:09:21.490Z [INFO] [Heartbeat] Cycle #7 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22924 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart
+
+=== [OUTBOX ROWS: Scenario (e2) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'c196eb9a-d727-4263-a8b1-c98829ec3fa5' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+│ 1       │ 'e608add9-e929-4ffd-8bf5-202d10c2e38e' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0021' │ ''     │
+│ 2       │ 'c196eb9a-d727-4263-a8b1-c98829ec3fa5' │ 2         │ 'alter'    │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0020' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+[PID 22976 OUT] 2026-11-22T17:09:23.942Z [INFO] Starting Centuary Tally Connector v2 (PID 22976) for company e91c081c-e707-4fa7-b1ba-0a64b0426152
+[PID 22976 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22976 OUT] 2026-11-22T17:09:23.990Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PID 22976 OUT] 2026-11-22T17:09:24.001Z [INFO] [SyncV2] Successfully pushed order 77eca017-b1a3-428f-91c0-5a81ab2a63a0 seq 1 (APP/26-27/D01-0014)
+[PID 22976 ERR] 2026-11-22T17:09:24.002Z [WARN] [SyncV2] Tally error for order cb414b1d-59ea-42e6-8286-3684852b524d seq 1: [ITEM_MISSING] Stock Item 'Unknown Silk Fabric' does not exist
+[PID 22976 OUT] 2026-11-22T17:09:24.011Z [INFO] [SyncV2] Successfully pushed order 64c563d5-520b-4283-b08d-9e87a2be81e8 seq 1 (APP/26-27/D01-0016)
+[PID 22976 OUT] 2026-11-22T17:09:24.011Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 2 | NeedsReview: 1 | Retryable: 0
+[PID 22976 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 6 Scenario (c): order 2 fails (missing item) and later alter stays held while others complete
+
+=== [OUTBOX ROWS: Scenario (c) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬────────────────┬──────────┬─────────────┬────────────┬───────────────┬────────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status         │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code     │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼────────────────┼──────────┼─────────────┼────────────┼───────────────┼────────────────┼──────────────────────┼────────┤
+│ 0       │ '77eca017-b1a3-428f-91c0-5a81ab2a63a0' │ 1         │ 'create'   │ 'synced'       │ 1        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0014' │ ''     │
+│ 1       │ 'cb414b1d-59ea-42e6-8286-3684852b524d' │ 1         │ 'create'   │ 'needs_review' │ 1        │ 0           │ null       │ null          │ 'ITEM_MISSING' │ 'APP/26-27/D01-0015' │ ''     │
+│ 2       │ '64c563d5-520b-4283-b08d-9e87a2be81e8' │ 1         │ 'create'   │ 'synced'       │ 1        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0016' │ ''     │
+│ 3       │ 'cb414b1d-59ea-42e6-8286-3684852b524d' │ 2         │ 'alter'    │ 'pending'      │ 0        │ 0           │ null       │ null          │ null           │ 'APP/26-27/D01-0015' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴────────────────┴──────────┴─────────────┴────────────┴───────────────┴────────────────┴──────────────────────┴────────┘
+
+[PID 22980 OUT] 2026-11-22T17:09:26.509Z [INFO] Starting Centuary Tally Connector v2 (PID 22980) for company 7dfc76de-cfc8-4743-8dab-15a0ad6dc5fd
+[PID 22980 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+[PID 22980 OUT] 2026-11-22T17:09:26.540Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PID 22980 OUT] 2026-11-22T17:09:26.548Z [INFO] [SyncV2] Successfully pushed order e65552eb-4477-4b7f-950d-024d3e9c853a seq 1 (APP/26-27/D01-0017)
+[PID 22980 OUT] 2026-11-22T17:09:26.548Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PID 22980 OUT] [TallyMapping] Loaded mapping configuration from /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-real-crash-wD4sup/tally-mapping.json
+stdout | test/connector-crash-recovery.e2e-spec.ts > Real Connector Crash-Recovery E2E (apps/api/test/connector-crash-recovery.e2e-spec.ts) > Step 6 Scenario (f): a web-admin-assigned voucher number flows through claim, XML and result
+
+=== [OUTBOX ROWS: Scenario (f) - Final End Result] ===
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬──────────┬─────────────┬────────────┬───────────────┬────────────┬──────────────────────┬────────┐
+│ (index) │ order_id                               │ event_seq │ event_type │ status   │ attempts │ retry_count │ claimed_by │ claimed_until │ error_code │ voucher_no           │ result │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼──────────┼─────────────┼────────────┼───────────────┼────────────┼──────────────────────┼────────┤
+│ 0       │ 'e65552eb-4477-4b7f-950d-024d3e9c853a' │ 1         │ 'create'   │ 'synced' │ 1        │ 0           │ null       │ null          │ null       │ 'APP/26-27/D01-0017' │ ''     │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴──────────┴─────────────┴────────────┴───────────────┴────────────┴──────────────────────┴────────┘
+
+ ✓ test/connector-crash-recovery.e2e-spec.ts (13 tests) 73739ms
+     ✓ Step 1 Smoke Test: real order -> real API -> connector child process -> synced  2471ms
+     ✓ Step 2 Scenario (a): kill after Tally created voucher, before result reported -> lease expires -> restart claims & syncs without manual release  5537ms
+     ✓ 3. Scenario (a2): duplicate-number rejection DISABLED in mock Tally -> restart still results in exactly 1 voucher  5556ms
+     ✓ 3. Scenario (a3): kill after CANCEL was stored in mock Tally before result reached API -> restart syncs without needs_review  7944ms
+     ✓ Step 3 Scenario (b): kill mid-batch with claimed rows -> lease expires -> restart claims and syncs all three (0 duplicates)  5412ms
+     ✓ Step 4 Scenario (d1): API unavailable when result reported -> proxy returns 503 for first 3 requests -> retries and syncs  8204ms
+     ✓ Step 4 Scenario (d, 5s): API unavailable for 5 seconds -> proxy returns 503 for 5s -> connector retries and syncs  8214ms
+     ✓ Step 4 Scenario (d2): apiRetryBudgetMs low (3000ms), proxy returns 503 for 8s -> flushed in next cycle -> synced (0 duplicates)  11258ms
+     ✓ 2. Disk Persistence Test: kill connector while result is pending -> restart -> result delivered from JSON  8257ms
+     ✓ Step 5 Scenario (e2): no company open -> cycles peacefully -> company opens -> claims and syncs without restart  5487ms
+     ✓ Step 6 Scenario (c): order 2 fails (missing item) and later alter stays held while others complete  2596ms
+     ✓ Step 6 Scenario (f): a web-admin-assigned voucher number flows through claim, XML and result  2552ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  22:38:14
+   Duration  74.95s (transform 447ms, setup 0ms, import 1.13s, tests 73.74s, environment 0ms)
+

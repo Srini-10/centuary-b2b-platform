@@ -1,0 +1,48 @@
+.badge {
+  padding: 2px 9px;
+  border-radius: var(--cz-radius-chip);
+  font-size: 10.5px;
+  font-weight: var(--cz-weight-bold);
+  white-space: nowrap;
+}
+
+.icon {
+  display: inline-flex;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+.brand {
+  background: var(--cz-color-primary-soft);
+  color: var(--cz-color-brand-text);
+}
+
+.solid {
+  background: var(--cz-color-primary);
+  color: var(--cz-color-on-primary);
+}
+
+.ok {
+  background: var(--cz-color-success-bg);
+  color: var(--cz-color-success);
+}
+
+.warn {
+  background: var(--cz-color-pending-bg);
+  color: var(--cz-color-pending);
+}
+
+.info {
+  background: var(--cz-color-info-bg);
+  color: var(--cz-color-info);
+}
+
+.err {
+  background: var(--cz-color-error-bg);
+  color: var(--cz-color-error);
+}
+
+.mute {
+  background: var(--cz-color-bg-inset);
+  color: var(--cz-color-text-mid);
+}

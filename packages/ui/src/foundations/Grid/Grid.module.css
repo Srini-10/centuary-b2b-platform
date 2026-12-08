@@ -1,0 +1,20 @@
+.grid {
+  display: grid;
+  grid-template-columns: var(--template);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.stretch {
+  align-items: stretch;
+}
+
+@media (width < 720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phonePairs {
+    grid-template-columns: 1fr 1fr;
+  }
+}

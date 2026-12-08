@@ -1,0 +1,48 @@
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.sized {
+  font-size: var(--size);
+}
+
+.semi {
+  font-weight: var(--cz-weight-semi);
+}
+
+.bold {
+  font-weight: var(--cz-weight-bold);
+}
+
+.primary {
+  color: var(--cz-color-primary);
+}
+
+.mid {
+  color: var(--cz-color-text-mid);
+}
+
+.soft {
+  color: var(--cz-color-text-soft);
+}
+
+.hero {
+  display: block;
+  font-size: calc(var(--cz-type-kpi-size) + 4px);
+  font-weight: var(--cz-type-kpi-weight);
+  color: var(--cz-color-primary);
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  height: var(--cz-space-control-h);
+}
+
+.pending {
+  color: var(--cz-color-pending);
+}
+
+.success {
+  color: var(--cz-color-success);
+}

@@ -1,0 +1,457 @@
+$ node --test src/*.test.ts
+▶ Connector Configuration & Legacy Mode Default
+  ✔ DEFAULTS has mode set to legacy (0.425625ms)
+  ✔ with no mode set in config file, loadConfig returns mode: "legacy" (1.394792ms)
+  ✔ with mode explicitly set to v2, loadConfig returns mode: "v2" (1.184083ms)
+✔ Connector Configuration & Legacy Mode Default (3.7175ms)
+[PROC OUT] 2026-11-23T05:37:50.746Z [INFO] Starting Centuary Tally Connector v2 (PID 12383) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:50.774Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-23T05:37:50.812Z [INFO] Starting Centuary Tally Connector v2 (PID 12384) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:50.833Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC ERR] 2026-11-23T05:37:50.835Z [WARN] [SyncV2] Duplicate voucher number detected for APP/26-27/WEB-A01. Running targeted single-voucher lookup...
+[PROC OUT] 2026-11-23T05:37:50.836Z [INFO] [SyncV2] Voucher APP/26-27/WEB-A01 exists with matching GUID. Treating as synced.
+[PROC OUT] 2026-11-23T05:37:50.838Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-23T05:37:50.881Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (a)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ 'cd9c756e-8d7c-4710-b2c9-4ab700550574' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-A01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+▶ 4d: Crash/Recovery E2E Real Database & Child Process Tests
+  ✔ (a) kill AFTER Tally created voucher but BEFORE result reported: finds by lookup, reports synced, no duplicate (190.480333ms)
+[PROC OUT] 2026-11-23T05:37:50.925Z [INFO] Starting Centuary Tally Connector v2 (PID 12385) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:50.945Z [INFO] [SyncV2] Claimed 2 outbox event(s). Processing...
+[PROC OUT] 2026-11-23T05:37:50.948Z [INFO] [SyncV2] Successfully pushed order b0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-B01)
+[PROC OUT] 2026-11-23T05:37:50.950Z [INFO] [SyncV2] Successfully pushed order b0000002-0000-0000-0000-000000000002 seq 1 (APP/26-27/WEB-B02)
+[PROC OUT] 2026-11-23T05:37:50.950Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 2 | Synced: 2 | NeedsReview: 0 | Retryable: 0
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (b)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ 'c29d5398-4ce5-439b-b361-60b9caa20af5' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-B01' │ 'Synchronized to Tally' │
+│ 1       │ '3c1f9019-fd4b-42c8-9da3-69fa3621fcf8' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-B02' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (b) kill mid-batch with claimed rows: lease expires, rows return to pending and complete (2369.551ms)
+[PROC OUT] 2026-11-23T05:37:53.301Z [INFO] Starting Centuary Tally Connector v2 (PID 12400) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:53.320Z [INFO] [SyncV2] Claimed 3 outbox event(s). Processing...
+[PROC OUT] 2026-11-23T05:37:53.323Z [INFO] [SyncV2] Successfully pushed order c0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-C01)
+[PROC ERR] 2026-11-23T05:37:53.324Z [WARN] [SyncV2] Tally error for order c0000002-0000-0000-0000-000000000002 seq 1: [ITEM_MISSING] Stock Item 'Unknown Silk Fabric' does not exist
+[PROC OUT] 2026-11-23T05:37:53.328Z [INFO] [SyncV2] Successfully pushed order c0000003-0000-0000-0000-000000000003 seq 1 (APP/26-27/WEB-C03)
+[PROC OUT] 2026-11-23T05:37:53.330Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 3 | Synced: 2 | NeedsReview: 1 | Retryable: 0
+[PROC OUT] 2026-11-23T05:37:53.368Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (c)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬────────────────┬────────────────┬──────────┬─────────────────────┬───────────────────────────────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status         │ error_code     │ action   │ voucher_no          │ result                                            │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼────────────────┼────────────────┼──────────┼─────────────────────┼───────────────────────────────────────────────────┤
+│ 0       │ '36dc5e33-252b-4df8-ad9b-77644fb06063' │ 1         │ 'create'   │ 'synced'       │ null           │ 'create' │ 'APP/26-27/WEB-C01' │ 'Synchronized to Tally'                           │
+│ 1       │ 'd4e88d9d-be53-4876-a404-cf9ed2ab4d0b' │ 1         │ 'create'   │ 'needs_review' │ 'ITEM_MISSING' │ 'create' │ 'APP/26-27/WEB-C02' │ "Stock Item 'Unknown Silk Fabric' does not exist" │
+│ 2       │ '9383ca37-cf2b-47a6-8269-a61f9d952c3a' │ 1         │ 'create'   │ 'synced'       │ null           │ 'create' │ 'APP/26-27/WEB-C03' │ 'Synchronized to Tally'                           │
+│ 3       │ '04018940-2c45-4c12-a096-1a45531973c6' │ 2         │ 'alter'    │ 'pending'      │ null           │ 'alter'  │ 'APP/26-27/WEB-C02' │ ''                                                │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴────────────────┴────────────────┴──────────┴─────────────────────┴───────────────────────────────────────────────────┘
+  ✔ (c) order 2 fails (missing item) and later alter stays held while others complete (117.209542ms)
+[PROC OUT] 2026-11-23T05:37:53.407Z [INFO] Starting Centuary Tally Connector v2 (PID 12401) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:53.425Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC ERR] 2026-11-23T05:37:53.427Z [WARN] [ApiClient] Transient error reporting result for outbox e6fe774f-ca6f-4cf3-99f8-0fa4097409ef (attempt 1: The platform answered 503). Retrying in 423ms...
+[PROC ERR] 2026-11-23T05:37:53.922Z [WARN] [ApiClient] Transient error reporting result for outbox e6fe774f-ca6f-4cf3-99f8-0fa4097409ef (attempt 2: The platform answered 503). Retrying in 827ms...
+[PROC OUT] 2026-11-23T05:37:56.432Z [INFO] [SyncV2] Successfully pushed order d0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-D01)
+[PROC OUT] 2026-11-23T05:37:56.432Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-23T05:37:56.449Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (d)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ 'e6fe774f-ca6f-4cf3-99f8-0fa4097409ef' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-D01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (d) API unavailable when result reported: retries, result not lost (3084.204667ms)
+[PROC OUT] 2026-11-23T05:37:56.515Z [INFO] Starting Centuary Tally Connector v2 (PID 12427) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC ERR] 2026-11-23T05:37:56.533Z [WARN] [SyncV2] Tally Prime is not ready: wrong_company. Sleeping until next cycle.
+[PROC OUT] 2026-11-23T05:37:56.533Z [INFO] [Heartbeat] Cycle #1 | Status: Not Ready (wrong_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC ERR] 2026-11-23T05:37:57.032Z [WARN] [SyncV2] Tally Prime is not ready: wrong_company. Sleeping until next cycle.
+[PROC OUT] 2026-11-23T05:37:57.033Z [INFO] [Heartbeat] Cycle #2 | Status: Not Ready (wrong_company) | Claimed: 0 | Synced: 0 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-23T05:37:57.067Z [INFO] Received shutdown signal. Releasing lock and exiting...
+[PROC OUT] 2026-11-23T05:37:57.126Z [INFO] Starting Centuary Tally Connector v2 (PID 12428) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:57.153Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-23T05:37:57.156Z [INFO] [SyncV2] Successfully pushed order e0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-E01)
+[PROC OUT] 2026-11-23T05:37:57.157Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] 2026-11-23T05:37:57.185Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (e)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ '0fe7f0db-ff9e-4fa8-a05f-48a63b966f27' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-E01' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (e) Tally off for whole run: nothing claimed, nothing failed; syncs when Tally returns (732.974583ms)
+[PROC OUT] 2026-11-23T05:37:57.224Z [INFO] Starting Centuary Tally Connector v2 (PID 12429) for company 00000000-0000-4000-8000-00000000004d
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:57.246Z [INFO] [SyncV2] Claimed 1 outbox event(s). Processing...
+[PROC OUT] 2026-11-23T05:37:57.249Z [INFO] [SyncV2] Successfully pushed order f0000001-0000-0000-0000-000000000001 seq 1 (APP/26-27/WEB-777)
+[PROC OUT] 2026-11-23T05:37:57.249Z [INFO] [Heartbeat] Cycle #1 | Status: Tally OK | Claimed: 1 | Synced: 1 | NeedsReview: 0 | Retryable: 0
+[PROC OUT] [TallyMapping] No custom mapping configured, using built-in defaults
+[PROC OUT] 2026-11-23T05:37:57.300Z [INFO] Received shutdown signal. Releasing lock and exiting...
+
+[DB OUTBOX ROWS AFTER SCENARIO: Scenario (f)]
+┌─────────┬────────────────────────────────────────┬───────────┬────────────┬──────────┬────────────┬──────────┬─────────────────────┬─────────────────────────┐
+│ (index) │ id                                     │ event_seq │ event_type │ status   │ error_code │ action   │ voucher_no          │ result                  │
+├─────────┼────────────────────────────────────────┼───────────┼────────────┼──────────┼────────────┼──────────┼─────────────────────┼─────────────────────────┤
+│ 0       │ 'ea24573a-f74e-4270-a2fb-82b0293fe221' │ 1         │ 'create'   │ 'synced' │ null       │ 'create' │ 'APP/26-27/WEB-777' │ 'Synchronized to Tally' │
+└─────────┴────────────────────────────────────────┴───────────┴────────────┴──────────┴────────────┴──────────┴─────────────────────┴─────────────────────────┘
+  ✔ (f) a web-admin-assigned voucher number flows through claim, XML and result (115.675833ms)
+✔ 4d: Crash/Recovery E2E Real Database & Child Process Tests (6667.869125ms)
+▶ Sort No. and Dimension by their label
+  ✔ reads a customised Tally's own fields by the label its screen shows (1.585167ms)
+  ✔ reads native fields too (0.228917ms)
+  ✔ takes the labels the platform sends (0.161959ms)
+  ✔ writes a value back in exactly the shape Tally exported it (1.789708ms)
+  ✔ writes nothing for a blank value, so Tally keeps its own (0.176125ms)
+  ✔ remembers each company’s shapes between runs (0.712708ms)
+  ✔ takes a label that holds the wanted words, but never a field name that merely contains them (0.100709ms)
+  ✔ reads an unlabelled user-defined field once the platform names its element (0.089166ms)
+  ✔ lists every field the export carries, for the platform to see where a Tally keeps what (0.153917ms)
+  ✔ reads the client's CenturySortNo and CenturyDim once the platform names them (0.137666ms)
+  ✔ reads the Re-order Level Tally holds natively, and writes the benchmark back to that same element (0.096625ms)
+  ✔ reads a Re-order Level a Tally keeps as a field of its own by its label, and hands it back in that shape (0.080917ms)
+  ✔ writes no benchmark at all when the platform has none, so Tally keeps its own (0.06575ms)
+  ✔ asks for Tally's own stock item masters export for the company (0.048375ms)
+✔ Sort No. and Dimension by their label (8.621333ms)
+▶ The rates an item holds in Tally, read and written back the same way
+  ✔ reads the item's own selling price and each price level with its slab, and leaves the purchase rate alone (0.069834ms)
+  ✔ keeps the shape each rate sits in, so a write hands Tally back what it exported (0.033333ms)
+  ✔ writes the platform’s rate into the level these books were read holding (0.118792ms)
+  ✔ writes no rate where there is none, and never a shape this Tally was not read with (0.070666ms)
+✔ The rates an item holds in Tally, read and written back the same way (0.353417ms)
+[ApiClient] Pending results file at /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/pending-empty-1795412270651.json is empty. Renaming to .corrupt and starting clean.
+[ApiClient] Pending results file at /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/pending-truncated-1795412270653.json is invalid/truncated (Expected ',' or '}' after property value in JSON at position 59 (line 1 column 60)). Renaming to .corrupt and starting clean.
+[ApiClient] Pending results file at /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/pending-invalid-1795412270653.json is invalid/truncated (Unexpected token 'N', "NOT_JSON_AT_ALL" is not valid JSON). Renaming to .corrupt and starting clean.
+▶ B4 Hardening: pending-results.json persistence & corruption recovery
+  ✔ data folder resolution respects config.dataDir, Windows standard, and never process.cwd() (1.157709ms)
+  ✔ missing file: starts cleanly with zero pending results without creating corrupt file (0.926708ms)
+  ✔ empty file: logs warning, moves file to pending-results.json.corrupt and starts cleanly (1.663959ms)
+  ✔ truncated file: logs warning, moves file to pending-results.json.corrupt and starts cleanly (0.814375ms)
+  ✔ invalid JSON: logs warning, moves file to pending-results.json.corrupt and starts cleanly (0.718125ms)
+  ✔ atomic write: saves results to disk and loads correctly across client instances (0.440875ms)
+✔ B4 Hardening: pending-results.json persistence & corruption recovery (6.670292ms)
+▶ TASK 3: Preflight Enable V2 Script Tests (scripts/preflight-enable-v2.cjs)
+  ✔ 1. parseArgs correctly extracts positional companyId and flags (0.54775ms)
+  ✔ 2. isLocalHost accurately classifies local vs remote hosts (0.064083ms)
+  ✔ 3. Refuses to run if company ID argument is missing (78.141833ms)
+  ✔ 4. Refuses to run if PREFLIGHT_DATABASE_URL is missing (42.426917ms)
+  ✔ 5. Refuses to run against non-local host unless --allow-remote is passed (45.814084ms)
+✔ TASK 3: Preflight Enable V2 Script Tests (scripts/preflight-enable-v2.cjs) (167.606125ms)
+▶ B1: Tally Readiness Check before batches
+  ✔ 1. Returns ready: true when EXPECTED company is open in Tally (34.433166ms)
+  ✔ 2. Returns ready: false with reason wrong_company when a different company is open (1.590375ms)
+  ✔ 3. Returns ready: false with reason no_company when no company is open (0.936792ms)
+  ✔ 4. Returns ready: false with reason error when Tally replies with LINEERROR (0.899166ms)
+  ✔ 5. Returns ready: false with reason timeout when Tally does not reply in time (302.141042ms)
+  ✔ 6. Returns ready: false with reason unreachable when Tally port is closed (1.263166ms)
+  ✔ 7. Not ready state does NOT throw and does NOT mark orders failed (1.1595ms)
+✔ B1: Tally Readiness Check before batches (353.647459ms)
+2026-11-23T05:37:50.617Z [WARN] [TOKEN EXPIRY WARNING] Connector token expires in 2 day(s) on 2026-11-25T05:37:50.000Z. Please generate and rotate a new token in CPM Admin to avoid sync disruption.
+[TallyMapping] No custom mapping configured, using built-in defaults
+▶ TASK 1: Secret-Logging Audit (apps/tally-connector)
+  ✔ 1. Token-expiry warning does not leak token string (2.120792ms)
+  ✔ 2. Normal sync cycle does not leak token string (55.082709ms)
+[MUTATION LEAK] token: eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJraW5kIjoiY29ubmVjdG9yIiwiY29ubmVjdG9ySWQiOiJhdWRpdC1jb25uLTEiLCJjb21wYW55SWQiOiJhdWRpdC1jb21wLTEiLCJzZWNyZXRDbGFpbSI6IkNaLVRFU1QtU0VDUkVULTlmM2ExYyIsImV4cCI6MTc5NTU4NTA3MH0.CZ-TEST-SECRET-9f3a1c
+2026-11-23T05:37:50.699Z [ERROR] Claim caught expected 401:
+  Error: Authentication failed (401 Unauthorized): The connector token is invalid or expired. Please request a new connector token from CPM Admin. (The connector key is invalid or has expired.)
+Error: Authentication failed (401 Unauthorized): The connector token is invalid or expired. Please request a new connector token from CPM Admin. (The connector key is invalid or has expired.)
+    at ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:422:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:171:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ✖ 3. 401 Unauthorized response does not leak token string (26.460333ms)
+2026-11-23T05:37:50.701Z [ERROR] Claim caught expected 500:
+  Error: Internal server error
+Error: Internal server error
+    at ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:427:13)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:192:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ✖ 4. 500 Server Error response does not leak token string (3.848417ms)
+2026-11-23T05:37:50.708Z [ERROR] Claim caught expected network failure:
+  Error: the connection was refused
+Error: the connection was refused
+    at file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:416:13
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ApiClient.call (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/api-client.ts:410:22)
+    at async TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:213:9)
+    at async Test.run (node:internal/test_runner/test:1404:7)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+2026-11-23T05:37:50.709Z [ERROR] Startup validation failed:
+  Error: [Startup Error] "companyId" is required in connector configuration for v2 sync.
+Error: [Startup Error] "companyId" is required in connector configuration for v2 sync.
+    at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:243:17)
+    at Test.runInAsyncScope (node:async_hooks:226:14)
+    at Test.run (node:internal/test_runner/test:1397:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7)
+[ApiClient] Pending results file at /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/cz-secret-audit-Z0HoZ7/corrupt-pending.json is invalid/truncated (Expected ',' or '}' after property value in JSON at position 69 (line 1 column 70)). Renaming to .corrupt and starting clean.
+  ✖ 5. Network failure / connection refused does not leak token string (4.424625ms)
+  ✔ 6. Startup with bad/custom config containing secret does not leak token string (1.371709ms)
+  ✔ 7. Corrupt pending-results file recovery does not leak token string (1.282542ms)
+✖ TASK 1: Secret-Logging Audit (apps/tally-connector) (103.743916ms)
+▶ B3: App Sales Order XML Builders
+  ✔ Builds valid Create XML with App Sales Order voucher type, voucher number, GUID, and XML escaping (1.960041ms)
+  ✔ Builds valid Alter XML matching by Voucher Number with storedDay date (0.262167ms)
+  ✔ Builds valid Cancel XML with ACTION="Cancel" and reason in narration (0.093917ms)
+✔ B3: App Sales Order XML Builders (4.256791ms)
+▶ B3.1: V2 XML Character Encoding, Numeric Entities & Mock Tally Round-Trip
+  ✔ Create XML: encodes non-ASCII as numeric character references, well-formed XML with UTF-8 declaration (0.724834ms)
+  ✔ Alter XML: encodes non-ASCII in attributes (TAGVALUE) and text elements, round-trips cleanly (0.26175ms)
+  ✔ Cancel XML: encodes non-ASCII in cancel reason narration and TAGVALUE, round-trips cleanly (0.080917ms)
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ Mock Tally end-to-end: receives encoded XML, stores decoded original text, and supports lookup by voucher number (46.878875ms)
+✔ B3.1: V2 XML Character Encoding, Numeric Entities & Mock Tally Round-Trip (48.092875ms)
+[SyncV2] Tally Prime is not ready: no_company. Sleeping until next cycle.
+[TallyMapping] No custom mapping configured, using built-in defaults
+▶ B2: Outbox V2 Poll Loop & Push Engine
+  ✔ Readiness failure: logs reason, sleeps, NEVER claims outbox, NEVER marks failed (6.816791ms)
+[SyncV2] Claimed 2 outbox event(s). Processing...
+[SyncV2] Successfully pushed order 11111111-1111-1111-1111-111111111111 seq 1 (APP/26-27/D01-1001)
+[SyncV2] Successfully pushed order 11111111-1111-1111-1111-111111111111 seq 2 (APP/26-27/D01-1001)
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ Happy path: processes claimed order events in strict event_seq order and reports synced (5.062167ms)
+[SyncV2] Claimed 3 outbox event(s). Processing...
+[SyncV2] Duplicate voucher number detected for APP/26-27/D01-2001. Running targeted single-voucher lookup...
+[SyncV2] Voucher APP/26-27/D01-2001 has different GUID or was not matched. Transitioning to needs_review.
+[SyncV2] Order aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa earlier event failed; skipping subsequent event seq 2 this cycle.
+[SyncV2] Successfully pushed order bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb seq 1 (APP/26-27/D01-3001)
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ Failure isolation: if Order A event fails, Order A subsequent events are skipped, but Order B succeeds (4.487584ms)
+[SyncV2] Claimed 2 outbox event(s). Processing...
+[SyncV2] Received 409 on result reporting. Dropping batch to re-claim.
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 409 lease conflict handling: drops batch immediately on 409 ApiError to re-claim (3.843708ms)
+  ✔ Error classification: maps Tally error messages to structured codes (0.224958ms)
+✔ B2: Outbox V2 Poll Loop & Push Engine (20.69ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Duplicate voucher number detected for APP/26-27/D01-7001. Running targeted single-voucher lookup...
+[SyncV2] Voucher APP/26-27/D01-7001 exists with matching GUID. Treating as synced.
+[TallyMapping] No custom mapping configured, using built-in defaults
+▶ B4, B5, B6: Conflict resolution, dropped responses, validation, and reconciliation
+  ✔ 1. Duplicate voucher number with SAME GUID -> marks synced (5.434125ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Duplicate voucher number detected for APP/26-27/D01-7002. Running targeted single-voucher lookup...
+[SyncV2] Voucher APP/26-27/D01-7002 has different GUID or was not matched. Transitioning to needs_review.
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 2. Duplicate voucher number with DIFFERENT GUID -> marks needs_review DUPLICATE_NUMBER (2.792125ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Network failure/timeout sending XML for APP/26-27/D01-7003: fetch failed. Running targeted lookup...
+[SyncV2] Targeted lookup found voucher APP/26-27/D01-7003 with matching GUID 11111111-7003-7003-7003-111111111111 in Tally!
+[SyncV2] Successfully pushed order order-drop-found seq 1 (APP/26-27/D01-7003)
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 3. Response dropped after create: targeted lookup finds it -> marks synced (104.880542ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Network failure/timeout sending XML for APP/26-27/D01-7004: fetch failed. Running targeted lookup...
+[SyncV2] Voucher APP/26-27/D01-7004 not found in Tally after connection drop. Transient failure.
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 4. Response dropped and lookup finds nothing -> transient failure retry, NEVER marked failed (145.195ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Tally error for order order-locked seq 1: [LOCKED_PERIOD] Date is before locked period for company
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 5. Locked period: Tally returns locked period error -> marks needs_review LOCKED_PERIOD (1.746792ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Tally error for order order-missing-ledger seq 1: [LEDGER_MISSING] Ledger 'Special Output CGST' does not exist
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 6. Missing ledger: Tally returns missing ledger error -> marks needs_review LEDGER_MISSING (1.181041ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Tally error for order order-missing-item seq 1: [ITEM_MISSING] Stock Item 'Unknown Silk Fabric' does not exist
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 7. Missing item: Tally returns missing stock item error -> marks needs_review ITEM_MISSING (1.027334ms)
+[SyncV2] Claimed 1 outbox event(s). Processing...
+[SyncV2] Pre-flight validation failed for order order-preflight-fail seq 1: Stock item "Nonexistent Fabric 100s" at line 1 does not exist in master cache
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ 8. Unknown master caught by pre-flight validation -> marks needs_review before sending to Tally (0.751042ms)
+[SyncV2] Tally Prime is not ready: wrong_company. Sleeping until next cycle.
+  ✔ 9. Wrong company open -> not_ready, cycle skipped, outbox never claimed, no fail (0.566084ms)
+[Reconciliation] Status: discrepancy_detected, App Count: 3, Tally Count: 3, Discrepancies: 3
+  ✔ 10. Reconciliation mismatch both ways -> discrepancies detected and reported to API (0.838875ms)
+✔ B4, B5, B6: Conflict resolution, dropped responses, validation, and reconciliation (264.648375ms)
+▶ An invoice read from Tally
+  ✔ carries the goods it bills, so an invoice raised without a Sales Order becomes an order with its real lines (1.103667ms)
+✔ An invoice read from Tally (3.427417ms)
+▶ Sales Order read back from Tally
+  ✔ carries the Dispatch Details Tally holds, so an edit there reaches the platform (0.324917ms)
+  ✔ reads the voucher's own Order No. apart from the number Tally gave the voucher (0.188375ms)
+  ✔ reads the discount and tax rows the office typed on the voucher, so an imported order shows Tally amounts (0.192166ms)
+  ✔ treats the sales ledger the goods are booked to as goods, not as a charge (0.081ms)
+  ✔ falls back to BASICAGENTNAME and leaves dispatch details Tally never filled (0.415583ms)
+✔ Sales Order read back from Tally (1.341375ms)
+▶ Reading a company history
+  ✔ slices the books from their first day into one year of vouchers each (1.149542ms)
+  ✔ slices a current-year window only where it crosses into the post-dated horizon (0.150833ms)
+  ✔ passes an unreadable start date through as one slice (0.102459ms)
+✔ Reading a company history (1.59325ms)
+▶ A party ledger read from Tally
+  ✔ takes Delivery Place and Transport Name from Mailing Details, not the address lines (1.134625ms)
+  ✔ reads the same two fields when the books keep them as user-defined fields (0.188625ms)
+  ✔ reads them from the ledger itself when Mailing Details holds neither, keeping them for a later read (0.221792ms)
+  ✔ prefers Mailing Details when the ledger holds both (0.122875ms)
+  ✔ asks Tally for both fields at the ledger level too, or they could never come back (0.18425ms)
+  ✔ leaves both undefined when the ledger carries neither, and keeps every mailing value for a later read (0.151708ms)
+  ✔ never mistakes the address for the delivery place when the ledger has no Mailing Details block (0.08175ms)
+  ✔ reports empty strings (not undefined) when tags are present but empty (0.063375ms)
+  ✔ reports set values when tags are present with content (0.365417ms)
+✔ A party ledger read from Tally (2.785542ms)
+▶ The ledger request Tally is sent
+  ✔ names both fields as user-defined and declares their namespace, or a book keeping them that way sends nothing (21.042167ms)
+✔ The ledger request Tally is sent (21.091791ms)
+▶ Stock item read back from Tally
+  ✔ takes the Sort No. and Dimension for the platform, leaving the accountant's Part No. in its own field (0.327917ms)
+  ✔ leaves the Sort No. and Dimension blank when Tally holds none (0.074792ms)
+  ✔ reads them under whichever name the item carries them, plain or user-defined (0.061625ms)
+  ✔ reports every value under the names the platform asked for, so a new name needs no new connector (0.053666ms)
+  ✔ reads the Re-order Level, which the platform shows as the Stock benchmark (0.097208ms)
+  ✔ reads opening rate as a price when no price list is configured (0.082166ms)
+  ✔ sends the item's GUID with its closing balance, so the platform matches the product it linked (0.074083ms)
+✔ Stock item read back from Tally (0.847916ms)
+▶ Sales Order voucher
+  ✔ carries the ORD number as the order reference, the dispatch details and the narration (2.17ms)
+  ✔ leaves blank dispatch details out instead of clearing what Tally has (0.765833ms)
+  ✔ carries buyer and consignee address lines, state, pin and gstin (0.540125ms)
+  ✔ does not number the voucher: Tally does (0.351708ms)
+  ✔ alters the Sales Order Tally already has, naming its voucher number and GUID (0.912667ms)
+  ✔ cancels a Sales Order by naming it the way an alteration does, with no lines of its own (0.199584ms)
+✔ Sales Order voucher (5.996417ms)
+▶ Stock item
+  ✔ files the item under its stock category and sends its Sort no. and Width to their own Tally fields (0.965959ms)
+  ✔ sets ISBATCHWISEON to Yes when batchEnabled is true (0.091875ms)
+  ✔ never sends a short number: with no alias the item has only its own name (0.106125ms)
+  ✔ leaves the category, Part No., Sort No. and Dimension out when blank (0.080125ms)
+✔ Stock item (1.379416ms)
+▶ Stock category
+  ✔ is a master of its own name, addressed by the name Tally holds it under (0.06375ms)
+✔ Stock category (0.097083ms)
+▶ Receipt voucher
+  ✔ credits the party against the invoice and debits the bank or cash ledger for the same amount (0.457625ms)
+✔ Receipt voucher (0.492958ms)
+▶ Missing ledgers Tally names
+  ✔ files the tax ledgers a refused Sales Order names under their Tally groups (0.253709ms)
+  ✔ leaves the party and any ledger the voucher does not name to the platform and the office (0.0595ms)
+  ✔ reports a ledger whose name gives no group instead of guessing one (0.091375ms)
+✔ Missing ledgers Tally names (0.444084ms)
+▶ XML character encoding and numeric entities
+  ✔ escapes Unicode em dash to numeric character reference and round-trips cleanly (0.12275ms)
+✔ XML character encoding and numeric entities (0.144542ms)
+================================================================
+ Centuary Tally Prime Verification Tool (verify-tally)           
+ Mode: READ-ONLY (safe)
+================================================================
+================================================================
+ Centuary Tally Prime Verification Tool (verify-tally)           
+ Mode: READ-ONLY (safe)
+================================================================
+[TallyMapping] No custom mapping configured, using built-in defaults
+▶ B7: verify-tally CLI mode
+  ✔ Safety Guard 1: Refuses to run if config does not have verifyMode: true (0.834ms)
+[VERIFY-TALLY SAFETY] Refusing to execute against open company "".
+================================================================
+ Centuary Tally Prime Verification Tool (verify-tally)           
+ Mode: READ-ONLY (safe)
+================================================================
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ Safety Guard 2: Refuses to run if open company in Tally does NOT match testCompanyName (15.483916ms)
+[verify-tally] Saved verification reports to:
+  JSON: /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/test-verify-report.json
+  Text: /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/test-verify-report.txt
+================================================================
+ Centuary Tally Prime Verification Tool (verify-tally)           
+ Mode: READ + WRITE (--write enabled)
+================================================================
+[TallyMapping] No custom mapping configured, using built-in defaults
+  ✔ Read-only verification: passes all read checks and lookup timing without touching data (9.424875ms)
+--- Running Write Verification Tests against Test Company ---
+[verify-tally] Saved verification reports to:
+  JSON: /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/test-verify-report.json
+  Text: /var/folders/k_/syz8xf_11nb7qk0p28pyms7m0000gn/T/test-verify-report.txt
+  ✔ Write verification (--write): runs create, duplicate check, alter, lookup, and cancel (6.855541ms)
+✔ B7: verify-tally CLI mode (33.184542ms)
+ℹ tests 120
+ℹ suites 25
+ℹ pass 117
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6910.590083
+
+✖ failing tests:
+
+test at src/secret-logging-audit.test.ts:163:3
+✖ 3. 401 Unauthorized response does not leak token string (26.460333ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in 401 Response] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:180:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/secret-logging-audit.test.ts:184:3
+✖ 4. 500 Server Error response does not leak token string (3.848417ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in 500 Response] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:201:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at src/secret-logging-audit.test.ts:205:3
+✖ 5. Network failure / connection refused does not leak token string (4.424625ms)
+  AssertionError [ERR_ASSERTION]: [LEAK DETECTED in Network Failure] Found fake secret "CZ-TEST-SECRET-9f3a1c" in captured logs/output!
+  
+  true !== false
+  
+      at assertNoSecretLeaked (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:114:12)
+      at TestContext.<anonymous> (file:///Users/srini/Desktop/cpm_application/apps/tally-connector/src/secret-logging-audit.test.ts:221:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1404:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+[ELIFECYCLE] Test failed. See above for more details.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/srini/Desktop/cpm_application/apps/
+  │ tally-connector
+

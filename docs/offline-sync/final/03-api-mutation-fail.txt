@@ -1,0 +1,43 @@
+
+ RUN  v4.1.11 /Users/srini/Desktop/cpm_application/apps/api
+
+stderr | test/connector-secret-leak.e2e-spec.ts > API Secret-Logging Audit (apps/api/test/connector-secret-leak.e2e-spec.ts) > 1. Failed connector authentication does not leak token into logs
+[MUTATION LEAK API] invalid token attempted: eyJhbGciOiJFZERTQSJ9.eyJraW5kIjoiY29ubmVjdG9yIiwic2VjcmV0IjoiAPI-SECRET-FAILED-AUTH-9a1b2c"}.API-SECRET-FAILED-AUTH-9a1b2c
+
+ ❯ test/connector-secret-leak.e2e-spec.ts (2 tests | 1 failed) 129ms
+     × 1. Failed connector authentication does not leak token into logs 12ms
+     ✓ 2. Revoked connector token request does not leak token into logs 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/connector-secret-leak.e2e-spec.ts > API Secret-Logging Audit (apps/api/test/connector-secret-leak.e2e-spec.ts) > 1. Failed connector authentication does not leak token into logs
+AssertionError: expected '[MUTATION LEAK API] invalid token att…' not to contain 'API-SECRET-FAILED-AUTH-9a1b2c'
+
+- Expected
++ Received
+
+- API-SECRET-FAILED-AUTH-9a1b2c
++ [MUTATION LEAK API] invalid token attempted: eyJhbGciOiJFZERTQSJ9.eyJraW5kIjoiY29ubmVjdG9yIiwic2VjcmV0IjoiAPI-SECRET-FAILED-AUTH-9a1b2c"}.API-SECRET-FAILED-AUTH-9a1b2c
++
+
+ ❯ test/connector-secret-leak.e2e-spec.ts:121:24
+    119|     } finally {
+    120|       const logs = stopCapture();
+    121|       expect(logs).not.toContain(FAKE_FAIL_SECRET);
+       |                        ^
+    122|       expect(logs.toLowerCase()).not.toContain(`bearer ${FAKE_FAIL_SEC…
+    123|       expect(logs.toLowerCase()).not.toContain('authorization: bearer'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:04:45
+   Duration  1.51s (transform 491ms, setup 0ms, import 1.31s, tests 129ms, environment 0ms)
+
+Error: ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL
+
+  × "pnpm recursive exec" failed in /Users/srini/Desktop/cpm_application/apps/
+  │ api
+

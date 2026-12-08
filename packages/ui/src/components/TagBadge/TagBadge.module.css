@@ -1,0 +1,25 @@
+.tag {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--cz-radius-chip);
+  font-size: 10.5px;
+  font-weight: var(--cz-weight-bold);
+  white-space: nowrap;
+}
+
+.hot {
+  background: var(--cz-color-error-bg);
+  color: var(--cz-color-error);
+}
+
+.calm {
+  background: var(--cz-color-kpi-icon-bg);
+  color: var(--cz-color-kpi-icon-fg);
+}
+
+.small {
+  padding: 1px 7px;
+  font-size: 9.5px;
+}

@@ -1,0 +1,13 @@
+--- Step 1: Re-create cpm_rollback_test on local Supabase ---
+--- Step 2: Apply pre-Phase 1 migrations (up to 20261119120000) ---
+--- Step 3: Snapshot schema PRE Phase 1 ---
+--- Step 4: Apply Phase 1 migrations ---
+--- Step 5: Seed rows with EVERY new status in tally_outbox ---
+Seeded 7 test rows with statuses: synced, syncing, needs_review, pending, failed, picked, done
+--- Step 6: Execute Down-Migration ---
+--- Step 7: Verify status conversions in app.tally_outbox ---
+Statuses remaining in tally_outbox after rollback: [ 'done', 'failed', 'pending', 'picked' ]
+Status conversion check PASSED: only legacy statuses exist and satisfy old CHECK constraint.
+--- Step 8: Snapshot schema POST Rollback ---
+--- Step 9: Diffing schemas ---
+SUCCESS: Schema before Phase 1 and schema after rollback are IDENTICAL!

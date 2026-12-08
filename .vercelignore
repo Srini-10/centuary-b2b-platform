@@ -1,0 +1,22 @@
+# Secrets and signing keys never leave this machine; Vercel gets its settings from the project's environment variables.
+**/.env
+**/.env.*
+**/key.properties
+**/*.jks
+**/*.p12
+**/*.keystore
+# Database dumps and backups.
+/*.sql
+*.dump
+backups/
+# Local builds, the Flutter app and the Tally connector's release are not part of any Vercel deployment.
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/.dart_tool
+**/build
+apps/mobile
+packages/cz_ui
+apps/tally-connector/release
+supabase/.temp

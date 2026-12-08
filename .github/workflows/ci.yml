@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - uses: supabase/setup-cli@v3
+      - run: supabase start
+      - run: pnpm install --frozen-lockfile
+      # Throwaway signing keys for this run only.
+      - run: pnpm env:init
+      - run: pnpm turbo run lint typecheck build
+      - run: pnpm --filter @cz/api db:seed
+      - run: pnpm turbo run test
+      # Tokens, golden fixtures and OpenAPI are generated and committed; any drift fails the build.
+      - run: pnpm gen && git status --porcelain && test -z "$(git status --porcelain)"

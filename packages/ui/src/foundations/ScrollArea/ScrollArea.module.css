@@ -1,0 +1,4 @@
+.area {
+  max-height: var(--max-h);
+  overflow-y: auto;
+}

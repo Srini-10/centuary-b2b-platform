@@ -1,0 +1,297 @@
+.specRow {
+  margin-top: 8px;
+}
+
+.brandColor {
+  flex: 1;
+  min-width: 220px;
+}
+
+.note,
+.noteTight,
+.darkText,
+.dialogText {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-soft);
+}
+
+.note {
+  margin-top: 10px;
+}
+
+.brandColor .note {
+  margin-top: 8px;
+  line-height: 1.55;
+}
+
+.colorsNote {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--cz-color-text-soft);
+}
+
+.darkText {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.dialogText {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--cz-color-text-mid);
+}
+
+.typeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--cz-color-border);
+}
+
+.typeLabel {
+  flex-shrink: 0;
+  width: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cz-color-text-soft);
+}
+
+.specimen {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--cz-font-display);
+  font-size: var(--type-size);
+  font-weight: var(--type-weight);
+  line-height: var(--type-lh);
+  color: var(--cz-color-text);
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width < 720px) {
+  .typeRow {
+    row-gap: 6px;
+  }
+
+  .specimen {
+    flex-basis: auto;
+  }
+}
+
+.addDemo {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  margin-left: 8px;
+}
+
+.controlRow {
+  display: flex;
+  align-items: center;
+  height: var(--cz-space-control-h);
+}
+
+.productCard {
+  max-width: 210px;
+}
+
+.badges {
+  margin-top: 7px;
+}
+
+.productName {
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.price {
+  font-size: 14px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.cardHead {
+  padding: var(--cz-space-card-pad) var(--cz-space-card-pad) 4px;
+}
+
+.cardBody {
+  padding: 0 var(--cz-space-card-pad) var(--cz-space-card-pad);
+}
+
+.cardFoot {
+  padding: 0 var(--cz-space-card-pad) var(--cz-space-card-pad);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-soft);
+}
+
+.stateRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 7px var(--cz-space-card-pad);
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.stateSpecs {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+
+.iconTile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: 12px 4px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-bg-subtle);
+}
+
+.iconName {
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--cz-color-text-soft);
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--cz-color-border);
+  background: var(--cz-color-bg-subtle);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  color: var(--cz-color-text-soft);
+}
+
+.groupCell {
+  padding: 10px 16px 4px;
+  border-bottom: 1px solid var(--cz-color-border);
+  background: var(--cz-color-bg-surface);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cz-color-primary);
+}
+
+.labelCell,
+.valueCell {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--cz-color-border);
+}
+
+.labelCell {
+  font-size: 12px;
+  font-weight: var(--cz-weight-semi);
+  white-space: nowrap;
+  color: var(--cz-color-text);
+}
+
+.active {
+  background: var(--cz-color-primary-soft);
+}
+
+.colorValue {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.colorDot {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--cz-color-text);
+}
+
+.fontValue {
+  font-size: 11.5px;
+  color: var(--cz-color-text);
+}
+
+.tableNote {
+  padding: 10px 16px;
+  font-size: 11px;
+  color: var(--cz-color-text-soft);
+}
+
+.woven {
+  height: 5px;
+  margin: 8px 0 10px;
+  opacity: 0.55;
+  background-image:
+    repeating-linear-gradient(90deg, var(--cz-brand-200) 0 3px, transparent 3px 9px),
+    repeating-linear-gradient(0deg, var(--cz-neutral-200) 0 1px, transparent 1px 4px);
+}
+
+.darkChip {
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+
+.roleRow {
+  padding: 8px var(--cz-space-card-pad);
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.roleName {
+  font-size: 12.5px;
+  font-weight: var(--cz-weight-bold);
+  color: var(--cz-color-text);
+}
+
+.roleDesc {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--cz-color-text-soft);
+}

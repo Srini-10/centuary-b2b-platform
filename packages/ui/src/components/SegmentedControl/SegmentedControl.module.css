@@ -1,0 +1,45 @@
+.track {
+  display: inline-flex;
+  gap: 3px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: calc(var(--cz-radius-button) + 2px);
+  background: var(--cz-color-bg-inset);
+  overflow-x: auto;
+}
+
+.full {
+  display: flex;
+  width: 100%;
+}
+
+.full .item {
+  flex: 1;
+  text-align: center;
+}
+
+.item {
+  padding: 6px 13px;
+  border: none;
+  border-radius: var(--cz-radius-button);
+  background: transparent;
+  color: var(--cz-color-text-mid);
+  font-family: var(--cz-font-family);
+  font-size: 12.5px;
+  font-weight: var(--cz-weight-med);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.on {
+  background: var(--cz-color-bg-surface);
+  color: var(--cz-color-text);
+  font-weight: var(--cz-weight-bold);
+  box-shadow: var(--cz-shadow-card);
+}
+
+@media (width < 1024px) {
+  .item {
+    padding: 10px 15px;
+  }
+}

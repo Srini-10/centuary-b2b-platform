@@ -1,0 +1,43 @@
+.avatar {
+  --size: var(--cz-avatar-size, 32px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  font-size: calc(var(--size) * 0.36);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.tone0 {
+  background: var(--cz-sem-info-bg);
+  color: var(--cz-sem-info);
+}
+
+.tone1 {
+  background: var(--cz-sem-success-bg);
+  color: var(--cz-sem-success);
+}
+
+.tone2 {
+  background: var(--cz-sem-violet-bg);
+  color: var(--cz-sem-violet);
+}
+
+.tone3 {
+  background: var(--cz-sem-teal-bg);
+  color: var(--cz-sem-teal);
+}
+
+.tone4 {
+  background: var(--cz-sem-pending-bg);
+  color: var(--cz-sem-pending);
+}
+
+.tone5 {
+  background: var(--cz-color-primary-soft);
+  color: var(--cz-color-primary);
+}

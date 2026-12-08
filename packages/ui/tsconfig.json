@@ -1,0 +1,4 @@
+{
+  "extends": "@cz/config/tsconfig/react.json",
+  "include": ["src"]
+}

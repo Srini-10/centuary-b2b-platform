@@ -1,0 +1,39 @@
+name: ci-mobile
+
+on:
+  push:
+    branches: [main, dev]
+    paths: &mobile
+      - apps/mobile/**
+      - packages/cz_ui/**
+      - packages/domain/fixtures/**
+      - apps/api/openapi.json
+      - pubspec.*
+      - analysis_options.yaml
+      - .github/workflows/ci-mobile.yml
+  pull_request:
+    paths: *mobile
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.0
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+        working-directory: apps/mobile
+      # Screens compose cz_ui only; colours, text styles, decoration, spacing and icons live in the library.
+      - run: "! grep -rnE 'Color\\(|Colors\\.|TextStyle\\(|BoxDecoration\\(|EdgeInsets\\.|LucideIcons\\.' apps/mobile/lib/features"
+      # The generated Dart client must match the committed OpenAPI document (same command as the root `pnpm gen:dart`; this
+      # job has no Node.js toolchain).
+      - run: rm -rf lib/core/api/generated && dart run swagger_parser && dart run build_runner build -d && git status --porcelain && test -z "$(git status --porcelain)"
+        working-directory: apps/mobile

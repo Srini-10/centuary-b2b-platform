@@ -1,0 +1,21 @@
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 9px 12px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-bg-subtle);
+  color: var(--cz-color-text-mid);
+  font-size: 12px;
+}
+
+.label {
+  color: var(--cz-color-text);
+}
+
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

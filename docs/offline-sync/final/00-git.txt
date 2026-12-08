@@ -1,0 +1,73 @@
+=== 1. git status ===
+On branch offline-sync-work
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	docs/offline-sync/final/
+
+nothing added to commit but untracked files present (use "git add" to track)
+=== 2. git branch backup ===
+Created branch backup-offline-20261123-0951
+=== 3. check delivery-place-fixes commits ===
+6c4fdef fix(tally): persist deliveryPlace and transportName on customerCompanies conflict during sync
+3dabf55 fix(orders): restore party last order delivery place and transport pre-population
+133dde1 fix(admin): restore city and address fallback for party delivery place
+=== git cherry ===
++ 7e57827ae268ddc247a79a3d866606d5adcd8470 fix(migrations): idempotency guards for stock_category_masters and order_number
++ 53fc25ed8a5b1ef993989a21ce807a3edebf9c36 changes
++ b0f2033f4189b778d229a5e417359ba22975847a docs: add offline sync constraints and checklist
++ 59e3a3378b62899baaf1f8b58c19e85ad03a1152 fix(orders): align uploadOffline pricing with placeDirect, reject missing gstRate, and test tax rounding
++ a6d463c6329b9efc0ed5b20112689f1e487985e1 feat(connector): add outbox v2 poll loop, App Sales Order XML builders, and mapping config
++ 8f24e0de5adc767bb14c7c8a746cf7587b2d4e3f docs(runbook): regenerate verification queries and restore operational sections
++ f213e951913ebc7fccc83250965255fe3835676a test(legacy-connector): ensure test loads .env for directClient DB connection
++ b93e719dfcd1e48801a37d63877a989bb39113a5 fix(tests): add parity tests, GST rate validation tests, and split legacy connector tests into 3 steps
++ 18afcacdaa61b35e81b7e26e0d53fdebbecb0961 test(safety): add host and db name safety guard asserting local test database
++ 1c3df1ed8beda121ba1ce82d3bbad846f8769f89 feat(tally-connector): implement targeted conflict lookup, master pre-flight validation, and reconciliation with tests
++ 2c5b07f02b577ddccbfc70b0a8d281f2cce2fb20 test(api): output one-line v2 XML for create, alter and cancel on real order
++ a73d39e166c47c24097e431eaec63ee3a3b1ccea docs(offline-sync): expand client Tally verification checklist with detailed behavioral checks
++ 2f95f98c207e40587656a74c65bb9427dbad7555 feat(connector): add verify-tally pre-flight verification tool and reports
++ e7c3ca944c0e64be9c73ee4d32a779e42e3c38a3 feat(connector): add service packaging, lifecycle guards, install guide, and e2e crash recovery test
++ 6e64bc93b50d9d45b3e1b20c4743fdd5e725b250 docs(offline-sync): update constraints checklist for completed Phase 3 connector deliverables
++ 61715959ccba8361b2e6146a3563935648cfefc7 test(orders): add regression test verifying order approval end-to-end under both offlineSyncV2 flag states
++ a5566766cd1af6051154e697a1f084671ffc3931 fix(offline-sync): incident reproduction, compatibility migration and alignment plans
++ 7a137a9e8c2efbc06da9fff4d28aeedfd0031b1f docs(offline-sync): reconcile earlier reports, audit remote usage, and capture baseline evidence
++ 485e16fedc339f1d30fc38083444df07c771da3b docs: Step 1 and 2 empirical results report from saved evidence
++ 227671b4cf301df35b71806917684b6578922591 feat(api): Step 3 server-assigned voucher numbering for Web Admin (APP/<FY>/WEB-<counter>)
++ 8c07f23f2662e680398e7135a9defe90d249fd1e fix(test): isolate web-voucher-numbering fixtures and clean test db leftovers (Step 3.6)
++ 9830fc7df2f209741d923f2e892ee233f37aa8c4 feat(offline-sync): Step 4 connector finish (WinSW service, mapping, token lifecycle, e2e crash recovery)
++ cd95feb04e71c15997706b33db66e38b7f3545b4 docs(offline-sync): Step 5 operational guides, accountant review, windows test checklist, and go-live runbook
++ 150b22b72d6a869fbbe1685d509c7027c3a0807d docs(offline-sync): Step 6 final engineering report and verification evidence
++ b3232a58b01431b587e9d7bdaf8fb23abf4d343f fix(tally): encode non-ASCII characters as numeric character references and add explicit UTF-8 XML declaration
++ fe1726303cd2257bc84cc35bb4360bc1e29207bb feat(tally-xml): share unicode numeric entity escaping in v2-xml, add UTF-8 declaration and comprehensive tests
++ 9d0a6748811b2a81f3c76d66aa428eb5e693d2b0 test(api): Step 1 real connector crash-recovery e2e harness and smoke test
++ 26b3ccd5abfd74237ddae3aa7537dbdd8347f335 test(api): Step 2 scenario (a) crash recovery after tally store before result
++ d3d5625e2b46e0d63a74344a66f8a9133cd19479 test(api): Step 3 scenario (b) crash recovery mid-batch lease expiration
++ e3d8566ba43892ae2c4c7f69ce10385e724157ec fix(tally-connector): implement retry budget and pending results queue for outbox result reporting
++ 6e94c93a4155761c13fa78b2258f0664517796d5 test(api): add Step 4 crash recovery scenarios (d1, d-5s, d2) verifying result reporting retries and cycle flush
++ 2e520b037c8c63e977d3549038034cf25892152a feat(tally-connector): proactive voucher lookup, pending results disk persistence, and client verify guide
++ b9f66a684e1ffafb575fb6f168a73e1a202a5ca4 test(api): real connector crash recovery e2e suite covering lease re-claim, proactive lookup, disk persistence, and 503 retry budget
++ e45f3f68d9b96fd81f8db5ebfc230839998c57f1 test(api): port scenarios (c) and (f) to real connector crash recovery e2e harness
++ 894b97917a4e3a4518ca6ba77005e44c7ea1b9ea test(tally-connector): ensure verify-tally report files are cleaned up in after hook
+- daafcc3567579319b329cf780b57a008c255306c fix(admin): restore city and address fallback for party delivery place
+- a3d6991e067d981a88e43c41a9d80904f1390d9e fix(orders): restore party last order delivery place and transport pre-population
+- 1305ae5fe5bf1b54dbeb2f2e1bf3ddfd6275ec13 fix(tally): persist deliveryPlace and transportName on customerCompanies conflict during sync
++ bb02c5b090fb7e4389b3081d353e634261fbe325 fix(tally-connector): harden pending-results.json persistence, dataDir resolution, and isolate test reports
++ fcaca59eab6b88529643e5200bdca0e8f91653cc test(api): isolate real-legacy-connector company and assert expected writes and zero refusals
++ 0a158e2eed7d6593138a78cc31e87627f45fa9e4 docs(offline-sync): clarify cancelled voucher lookup, alter/cancel idempotency, and duplicate create checks
++ c186b62e6d94ab96b6a84600d3c154a3ab7a5cea test(api): Step 5 scenario (e2) orders A (create), A (alter), B (create) across no-company cycles and live recovery
++ d943185fc211dda737c4435a41c63b85decc1f68 test(api): capture full raw evidence in 04e-real-crash-recovery.txt with stderr and retry log lines
+=== Running git rebase --onto 894b979 1305ae5 offline-sync-work ===
+=== git log --oneline -14 ===
+154bfc5 test(api): capture full raw evidence in 04e-real-crash-recovery.txt with stderr and retry log lines
+1e5587b test(api): Step 5 scenario (e2) orders A (create), A (alter), B (create) across no-company cycles and live recovery
+3258ad0 docs(offline-sync): clarify cancelled voucher lookup, alter/cancel idempotency, and duplicate create checks
+259b91d test(api): isolate real-legacy-connector company and assert expected writes and zero refusals
+080122e fix(tally-connector): harden pending-results.json persistence, dataDir resolution, and isolate test reports
+894b979 test(tally-connector): ensure verify-tally report files are cleaned up in after hook
+e45f3f6 test(api): port scenarios (c) and (f) to real connector crash recovery e2e harness
+b9f66a6 test(api): real connector crash recovery e2e suite covering lease re-claim, proactive lookup, disk persistence, and 503 retry budget
+2e520b0 feat(tally-connector): proactive voucher lookup, pending results disk persistence, and client verify guide
+6e94c93 test(api): add Step 4 crash recovery scenarios (d1, d-5s, d2) verifying result reporting retries and cycle flush
+e3d8566 fix(tally-connector): implement retry budget and pending results queue for outbox result reporting
+d3d5625 test(api): Step 3 scenario (b) crash recovery mid-batch lease expiration
+26b3ccd test(api): Step 2 scenario (a) crash recovery after tally store before result
+9d0a674 test(api): Step 1 real connector crash-recovery e2e harness and smoke test

@@ -1,0 +1,56 @@
+.head {
+  padding: var(--cz-space-card-pad) var(--cz-space-card-pad) 8px;
+}
+
+.note {
+  margin-top: -6px;
+  color: var(--cz-color-text-soft);
+  font-size: 11.5px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px var(--cz-space-card-pad);
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.settled {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.text {
+  flex: 1;
+  min-width: min(190px, 100%);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: var(--cz-weight-bold);
+}
+
+.settled .title {
+  font-weight: var(--cz-weight-semi);
+}
+
+.meta {
+  color: var(--cz-color-text-soft);
+  font-weight: 400;
+}
+
+.sub {
+  margin-top: 2px;
+  color: var(--cz-color-text-soft);
+  font-size: 11px;
+}
+
+.settled .sub {
+  margin-top: 0;
+}

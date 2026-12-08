@@ -1,0 +1,58 @@
+.logo {
+  --size: var(--cz-logo-size, 40px);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tile {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: max(8px, calc(var(--size) * 0.22));
+  background: var(--cz-color-primary);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.light .tile {
+  border: 1px solid var(--cz-extra-on-dark-border);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-family: var(--cz-font-display);
+  font-weight: var(--cz-weight-bold);
+  font-size: calc(var(--size) * 0.42);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--cz-color-text);
+}
+
+.tagline {
+  font-size: calc(var(--size) * 0.24);
+  font-weight: var(--cz-weight-med);
+  letter-spacing: 0.06em;
+  color: var(--cz-color-text-soft);
+}
+
+.light .name {
+  color: var(--cz-extra-white);
+}
+
+.light .tagline {
+  color: var(--cz-extra-on-dark-text);
+}

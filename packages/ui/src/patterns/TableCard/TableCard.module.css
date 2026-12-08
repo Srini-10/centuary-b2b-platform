@@ -1,0 +1,49 @@
+.head {
+  padding: var(--cz-space-card-pad) var(--cz-space-card-pad) 6px;
+  flex-shrink: 0;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 var(--cz-space-card-pad) 8px;
+  color: var(--cz-color-text-soft);
+  font-size: 11.5px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.body div[class*="frame"] {
+  border: none;
+  border-top: 1px solid var(--cz-color-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.body th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cz-color-bg-subtle);
+}
+
+.body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.body::-webkit-scrollbar-thumb {
+  background: var(--cz-color-border-strong);
+  border-radius: 3px;
+}
+
+.body::-webkit-scrollbar-track {
+  background: transparent;
+}

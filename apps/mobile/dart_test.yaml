@@ -1,0 +1,4 @@
+tags:
+  golden:
+    description: "Visual regression tests that compare UI screenshots against golden master images"
+

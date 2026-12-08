@@ -1,0 +1,37 @@
+appId: com.centuary.business
+---
+# Centuary B2B Mobile App — Customer Journey Subflow
+- launchApp
+- tapOn: "Customer"
+- tapOn: "Customer login ID"
+- inputText: "CUST-2001"
+- hideKeyboard
+- tapOn: "Password"
+- inputText: "Cust@123"
+- hideKeyboard
+- tapOn: "Sign in"
+- extendedWaitUntil:
+    visible: "New order"
+    timeout: 15000
+- tapOn: "Products"
+- extendedWaitUntil:
+    visible: "Prices per metre, GST extra"
+    timeout: 8000
+- tapOn: "Cart"
+- extendedWaitUntil:
+    visible: "Cart"
+    timeout: 8000
+- tapOn: "Orders"
+- extendedWaitUntil:
+    visible: "My orders"
+    timeout: 8000
+- tapOn: "Account"
+- extendedWaitUntil:
+    visible: "Change password"
+    timeout: 8000
+- scroll
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Customer login ID"
+    timeout: 8000
+

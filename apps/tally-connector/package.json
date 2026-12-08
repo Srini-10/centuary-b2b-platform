@@ -1,0 +1,21 @@
+{
+  "name": "@cz/tally-connector",
+  "version": "1.2.73",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/centuary-tally-connector.cjs",
+    "lint": "eslint .",
+    "package": "pnpm build && rm -rf release && mkdir -p release && cp dist/centuary-tally-connector.cjs centuary-tally-connector.cmd README.md release/ && curl -fsSL -o release/node.exe https://nodejs.org/dist/latest-v24.x/win-x64/node.exe",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@cz/config": "workspace:*",
+    "@cz/contracts": "workspace:*",
+    "@types/node": "catalog:",
+    "esbuild": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:"
+  }
+}

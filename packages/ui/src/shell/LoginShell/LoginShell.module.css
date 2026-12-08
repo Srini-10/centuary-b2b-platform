@@ -1,0 +1,21 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.helper {
+  display: flex;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--cz-color-border);
+  border-radius: var(--cz-radius-input);
+  background: var(--cz-color-bg-subtle);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--cz-color-text-mid);
+}
+
+.helper svg {
+  margin-top: 1px;
+}

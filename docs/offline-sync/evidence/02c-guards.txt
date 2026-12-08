@@ -1,0 +1,33 @@
+=== git grep -n assertSafeTestDatabase ===
+apps/api/test/assert-safe-db.ts:1:export function assertSafeTestDatabase(urlStr: string): void {
+apps/api/test/phase1b-real-services.e2e-spec.ts:22:import { assertSafeTestDatabase } from './assert-safe-db.js';
+apps/api/test/phase1b-real-services.e2e-spec.ts:62:      assertSafeTestDatabase(connStr);
+apps/api/test/present-real-postgres.e2e-spec.ts:19:import { assertSafeTestDatabase } from './assert-safe-db.js';
+apps/api/test/present-real-postgres.e2e-spec.ts:20:export { assertSafeTestDatabase };
+apps/api/test/present-real-postgres.e2e-spec.ts:22:describe('assertSafeTestDatabase unit tests', () => {
+apps/api/test/present-real-postgres.e2e-spec.ts:25:    expect(() => assertSafeTestDatabase(supabaseUrl)).toThrow('Host must be localhost or 127.0.0.1');
+apps/api/test/present-real-postgres.e2e-spec.ts:30:    expect(() => assertSafeTestDatabase(prodUrl)).toThrow('Host must be localhost or 127.0.0.1');
+apps/api/test/present-real-postgres.e2e-spec.ts:35:    expect(() => assertSafeTestDatabase(localProd)).toThrow('Database name must contain "test"');
+apps/api/test/present-real-postgres.e2e-spec.ts:39:    expect(() => assertSafeTestDatabase('postgres://srini@localhost:5432/cpm_test_e2e_present')).not.toThrow();
+apps/api/test/present-real-postgres.e2e-spec.ts:40:    expect(() => assertSafeTestDatabase('postgres://postgres:pass@127.0.0.1:5432/my_test_db')).not.toThrow();
+apps/api/test/present-real-postgres.e2e-spec.ts:46:      assertSafeTestDatabase(url);
+apps/api/test/present-real-postgres.e2e-spec.ts:58:  assertSafeTestDatabase(TEST_DB_URL);
+apps/api/test/real-legacy-connector.e2e-spec.ts:14:import { assertSafeTestDatabase } from './assert-safe-db.js';
+apps/api/test/real-legacy-connector.e2e-spec.ts:43:    assertSafeTestDatabase(connStr);
+
+=== Running assertSafeTestDatabase tests in present-real-postgres.e2e-spec.ts ===
+
+ RUN  v4.1.11 /Users/srini/Desktop/cpm_application/apps/api
+
+ ✓ test/present-real-postgres.e2e-spec.ts > assertSafeTestDatabase unit tests > refuses shared Supabase URL 1ms
+ ✓ test/present-real-postgres.e2e-spec.ts > assertSafeTestDatabase unit tests > refuses remote prod-looking URL 0ms
+ ✓ test/present-real-postgres.e2e-spec.ts > assertSafeTestDatabase unit tests > refuses localhost non-test database 0ms
+ ✓ test/present-real-postgres.e2e-spec.ts > assertSafeTestDatabase unit tests > accepts localhost test database 0ms
+ ✓ test/present-real-postgres.e2e-spec.ts > assertSafeTestDatabase unit tests > refuses a non-local DB URL before opening any connection 0ms
+ ↓ test/present-real-postgres.e2e-spec.ts > present() on real Postgres (no mocks) > executes all 6 phases: observation 1, observation 2 (<6h), auto-cancel (>=6h), mass-cancel brake dedup, staff confirm, and deletion-check-disabled recovery
+
+ Test Files  1 passed (1)
+      Tests  5 passed | 1 skipped (6)
+   Start at  22:21:16
+   Duration  719ms (transform 229ms, setup 0ms, import 637ms, tests 2ms, environment 0ms)
+

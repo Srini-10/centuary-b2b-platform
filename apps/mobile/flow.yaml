@@ -1,0 +1,167 @@
+appId: com.centuary.business
+---
+# ==============================================================================
+# Centuary B2B Mobile App — Maestro End-to-End Test Suite
+# Tests: Launch, Auth role switching, Customer journeys, Agent journeys, Logout
+# ==============================================================================
+
+# 1. Fresh App Launch
+- launchApp:
+    clearState: true
+
+# 2. Splash Settlement & Login Screen Verification
+- extendedWaitUntil:
+    visible: "Centuary"
+    timeout: 10000
+
+- assertVisible: "B2B Ordering"
+- assertVisible: "Customer"
+- assertVisible: "Agent"
+- assertVisible: "Customer login ID"
+- assertVisible: "Password"
+- assertVisible: "Sign in"
+
+# 3. Validation: Empty Credentials
+- tapOn: "Sign in"
+- assertVisible: "Enter your customer login id"
+
+# 4. Role Toggle: Switch to Agent
+- tapOn: "Agent"
+- assertVisible: "Centuary Agent"
+- assertVisible: "Field sales for Centuary agents"
+- assertVisible: "Agent login ID"
+
+# 5. Role Toggle: Switch back to Customer
+- tapOn: "Customer"
+- assertVisible: "Centuary"
+- assertVisible: "B2B Ordering"
+- assertVisible: "Customer login ID"
+
+# 6. Customer Authentication
+- tapOn: "Customer login ID"
+- inputText: "CUST-2001"
+- hideKeyboard
+
+- tapOn: "Password"
+- inputText: "Cust@123"
+- hideKeyboard
+
+- tapOn: "Sign in"
+
+- tapOn:
+    text: "Not now"
+    optional: true
+
+# 7. Customer Home Screen
+- extendedWaitUntil:
+    visible: "New order"
+    timeout: 15000
+
+- assertVisible: "Centuary"
+- assertVisible: "Home"
+- assertVisible: "Products"
+- assertVisible: "Cart"
+- assertVisible: "Orders"
+- assertVisible: "Account"
+
+# 8. Customer Products Catalog
+- tapOn: "Products"
+- extendedWaitUntil:
+    visible: "Prices per metre, GST extra"
+    timeout: 8000
+
+- scroll
+- scroll
+
+# 9. Customer Cart
+- tapOn: "Cart"
+- extendedWaitUntil:
+    visible: "Cart"
+    timeout: 8000
+
+# 10. Customer Orders
+- tapOn: "Orders"
+- extendedWaitUntil:
+    visible: "My orders"
+    timeout: 8000
+
+- assertVisible: "Track every order to delivery"
+- assertVisible: "(?s).*All.*"
+
+# 11. Customer Account & Theme / Info Inspection
+- tapOn: "Account"
+- extendedWaitUntil:
+    visible: "Your sales agent"
+    timeout: 8000
+
+- assertVisible: "(?s).*Samples & pricelist.*"
+- assertVisible: "(?s).*Invoices.*"
+- assertVisible: "(?s).*Outstanding.*"
+
+- tapOn: "(?s).*Samples & pricelist.*"
+- extendedWaitUntil:
+    visible: "Sample requests"
+    timeout: 8000
+
+- assertVisible: "Pricelist requests"
+- assertVisible: "Request a sample"
+
+- tapOn: "Pricelist requests"
+- extendedWaitUntil:
+    visible: "Request pricelist"
+    timeout: 8000
+
+- back
+- extendedWaitUntil:
+    visible: "Your sales agent"
+    timeout: 8000
+
+# 12. Customer Sign Out
+- scroll
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Customer login ID"
+    timeout: 8000
+
+# 13. Agent Authentication
+- tapOn: "Agent"
+- assertVisible: "Agent login ID"
+
+- tapOn: "Agent login ID"
+- inputText: "AGT-1001"
+- hideKeyboard
+
+- tapOn: "Password"
+- inputText: "Agent@123"
+- hideKeyboard
+
+- tapOn: "Sign in"
+
+- tapOn:
+    text: "Not now"
+    optional: true
+
+# 14. Agent Home & Orders
+- extendedWaitUntil:
+    visible: "Centuary Agent"
+    timeout: 15000
+
+- assertVisible: "New order"
+
+# 15. Agent Navigation
+- tapOn: "Orders"
+- extendedWaitUntil:
+    visible: "Search order, request or customer"
+    timeout: 8000
+
+# 16. Agent Sign Out & Completion
+- tapOn: "Home"
+- extendedWaitUntil:
+    visible: "Centuary Agent"
+    timeout: 8000
+
+- tapOn: "Sign out"
+- extendedWaitUntil:
+    visible: "Agent login ID"
+    timeout: 8000
+

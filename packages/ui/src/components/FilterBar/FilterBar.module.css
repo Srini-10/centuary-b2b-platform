@@ -1,0 +1,13 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+
+@media (width < 720px) {
+  .bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

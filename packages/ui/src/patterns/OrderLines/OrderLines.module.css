@@ -1,0 +1,71 @@
+.head {
+  padding: var(--cz-space-card-pad) var(--cz-space-card-pad) 6px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px var(--cz-space-card-pad);
+  border-top: 1px solid var(--cz-color-border);
+}
+
+.rejected {
+  opacity: 0.75;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 13px;
+  font-weight: var(--cz-weight-semi);
+}
+
+.detail {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--cz-color-text-soft);
+}
+
+.reason {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--cz-color-error-bg);
+  font-size: 11.5px;
+  color: var(--cz-color-error);
+}
+
+.money {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.rate {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cz-color-text-mid);
+}
+
+.amount {
+  font-size: 13.5px;
+  font-weight: var(--cz-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.rejected .name,
+.rejected .amount {
+  text-decoration: line-through;
+}
+
+.foot {
+  padding: var(--cz-space-card-pad);
+  border-top: 1px solid var(--cz-color-border);
+  background: var(--cz-color-bg-subtle);
+}

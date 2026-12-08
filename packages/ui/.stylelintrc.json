@@ -1,0 +1,4 @@
+{
+  "extends": ["@cz/config/stylelint"],
+  "ignoreFiles": ["src/**/*.gen.css"]
+}
